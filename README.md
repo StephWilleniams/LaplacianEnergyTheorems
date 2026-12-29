@@ -58,8 +58,8 @@ python3 figures/counterexample.py   # needs numpy and matplotlib
 pdflatex main && pdflatex main && pdflatex main
 ```
 
-In the paper, orange text with a line in the margin was first drafted by Claude, and black text was first drafted by the
-author. Blue notes are reminders and prompts. Set `\showtodosfalse` to hide the to-do notes.
+In the paper, orange text with a line in the margin was first drafted by the author, and black text was first drafted by
+Claude. Blue notes are reminders and prompts. Set `\showtodosfalse` to hide the to-do notes.
 
 ## Who did what
 
