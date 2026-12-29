@@ -58,7 +58,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}button[aria-press
 <section class="band" id="spec"><div class="in two">
  <div><h2>Energy is distance from the average</h2>
  <p>A graph with <i>n</i> junctions has <i>n</i> Laplacian eigenvalues. Their average is always the average number of roads per junction. The energy adds up how far each one lies from that average.</p>
- <p>The distances above and below always balance, so the energy is twice the total below the line. A graph with low energy has only a few eigenvalues far below average. The chart follows the graph you chose above.</p></div>
+ <p>The distances above and below always balance, so the energy is twice the total below the line. The chart shows the graph you chose above.</p></div>
  <svg id="bars" role="img" aria-label="Laplacian eigenvalues of the chosen graph against their average"></svg>
 </div></section>
 
@@ -69,7 +69,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}button[aria-press
 </style>
 <section class="band" id="gap"><div class="in">
  <h2>The best multiplier is between 4/3 and 1.6</h2>
- <p>Below 4/3 is impossible: that is the theorem. A graph with 54 junctions reaches exactly 1.6, so nothing above 1.6 can be true for every graph. The exact answer is open.</p>
+ <p>The theorem rules out anything below 4/3. A graph with 54 junctions has exactly 1.6 units of energy per guard, so the best multiplier cannot be larger than 1.6. We do not know its exact value.</p>
  <div class="scale" role="img" aria-label="Scale of energy per guard from 1 to 2.2. Impossible below 1.333, unknown up to 1.6, and achieved by some graph at 1.6.">
   <i style="left:0;width:27.8%;background:var(--low)"></i><i style="left:27.8%;width:22.2%;background:repeating-linear-gradient(135deg,var(--hi) 0 6px,transparent 6px 12px)"></i><i style="left:50%;width:50%;background:var(--hi)"></i>
   <div style="left:0;top:124px">Impossible</div>
@@ -87,8 +87,8 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}button[aria-press
 </style>
 <section class="band" id="proof"><div class="in two">
  <div><h2>Why the bound holds</h2>
- <p>Remove one junction and all its neighbours, and post guards on the neighbours. Then repeat with what is left. The energy has to drop by at least 4/3 for each guard posted.</p>
- <p>Pick the junction where a certain number δ is smallest. After some algebra, in the main case, whatever is left over at that step is at least a sum of three squares. Move the sliders: it never goes below zero.</p>
+ <p>We remove one junction and all its neighbours, post guards on those neighbours, and repeat with what is left. To prove the bound, we have to show that the energy drops by at least 4/3 for each guard posted.</p>
+ <p>We choose the junction where a certain number δ is smallest. In the main case, the energy left over at that step is then at least a sum of three squares, so it cannot be negative. Move the sliders to see how each square contributes.</p>
  <p>It can only reach zero when δ = 1 and every neighbour behaves in the same way. Two junctions joined by a single road do exactly that.</p></div>
  <div>
   <label for="sd">δ, the chosen junction's size: <output id="od"></output></label><input type="range" id="sd" min="0.3" max="2.5" step="0.05" value="1.4">

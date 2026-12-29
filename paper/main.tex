@@ -70,40 +70,35 @@ first draft, not who edited it: both kinds of text were revised by both.}}
 Let $G$ be a finite simple graph with adjacency matrix $A$ and vertex cover number $\tau(G)$. We prove that
 $\nuc{A-W}\ge \tfrac43\,\tau(G)+\tfrac13\tr W$ for every real diagonal matrix $W$, and that the constant
 $\tfrac43$ cannot be improved. It follows that the Laplacian and signless Laplacian energies of every graph are
-at least $\tfrac43\,\tau(G)$. A recent, automatically generated conjecture asked for $2\tau(G)$ in the Laplacian
-case. That is false, as we and, independently, Ke found. The best constant for the Laplacian energy lies between
-$\tfrac43$ and $\tfrac85$. The main theorem and both corollaries are formalised in Lean~4. Most of the
-mathematics was produced by AI models directed by the author, and we describe how.
+at least $\tfrac43\,\tau(G)$. A recent, automatically generated conjecture proposed the larger bound $2\tau(G)$ for
+the Laplacian energy, which was disproved independently by Ke and by us. We also show that the best constant for the
+Laplacian energy lies between $\tfrac43$ and $\tfrac85$. The main theorem and its corollary are formalised in Lean~4.
+Most of the mathematics was produced by AI models under the direction of the author, and we describe that process.
 \end{abstract}
 
 \section{The result in plain language}
-Picture a network of junctions joined by roads. We want to post guards at junctions so that every road has a guard
-at one end or the other. The smallest number of guards that will do is called the \emph{vertex cover number},
-$\tau$. For a large network this number is very hard to compute.
+Picture a network of junctions joined by roads, and suppose that every road must have a guard posted at one of its two
+ends. The smallest number of guards that will do is called the \emph{vertex cover number} of the network, written
+$\tau$. It is easy to describe, but for a large network it is very hard to compute.
 
-A network also has a list of characteristic numbers, its \emph{Laplacian eigenvalues}. They behave a little like
-the natural frequencies of a drum: they describe how something would vibrate, or spread, across the network. They
-are quick to compute. Their average is always the average number of roads per junction. The \emph{Laplacian
-energy} adds up how far each eigenvalue lies from that average.
+The same network has a list of characteristic numbers called its \emph{Laplacian eigenvalues}, one for each junction.
+They are similar to the natural frequencies of a drum, in that they describe how a vibration would spread through the
+network, and a computer can find them quickly. Their average is always equal to the average number of roads per
+junction. If we measure how far each eigenvalue is from this average and add up the distances, we get the
+\emph{Laplacian energy}.
 
-These two quantities look unrelated. One is about placing guards, and the other is about vibrations. This paper is
-about how small the energy can be if we know the number of guards.
+This paper asks how small the energy can be when we know the number of guards. A computer-generated conjecture proposed
+that the energy is always at least twice the number of guards. This is false: there is a network with $20$ junctions
+which needs $16$ guards but has an energy of about $31.66$, slightly less than $32$. We prove that the energy is always
+at least $\tfrac43$ times the number of guards, whatever the network. We do not know the best possible multiplier, but
+we do know that it is somewhere between $\tfrac43$ and $1.6$.
 
-\begin{itemize}[leftmargin=1.4em]
-\item \textbf{The guess.} A computer-generated conjecture said the energy is always at least $2$ times the number
-of guards.
-\item \textbf{The guess is wrong.} There is a network with $20$ junctions that needs $16$ guards but has energy of
-about $31.66$, just below $32$.
-\item \textbf{What is true.} The energy is always at least $\tfrac43$ times the number of guards, for every
-network.
-\item \textbf{What is not known.} The best multiplier is somewhere between $\tfrac43$ and $1.6$.
-\end{itemize}
-
-\textbf{How the proof works.} We take the network apart. At each step we remove one carefully chosen junction and
-all of its neighbours, and post guards on the neighbours. We then have to show that the energy pays for them: it
-must drop by at least $\tfrac43$ for each guard posted. The choice of junction makes this work. After some algebra,
-what is left over at each step is a sum of squares, which can never be negative. Repeating this until nothing is
-left gives the bound.
+To prove this we take the network apart in steps. At each step we choose a junction, post guards on all of its
+neighbours, and then remove the junction and those neighbours. Every road that disappears has a guard at one end, so
+the guards posted along the way are enough for the original network. We then need to show that the energy falls by at
+least $\tfrac43$ for each guard posted. This is not true for every junction, but it is true if we choose the junction by
+a particular rule, because the difference between the two sides can then be written as a sum of squares and so cannot be
+negative.
 
 \todo{Steve: does this read well to a friend outside maths? Mark anything that loses you.}
 
@@ -147,8 +142,9 @@ each $K_2$ its eigenvalues are $0$ and $-2$. Hence $\nuc{A-W}=2a$, while $\tau(G
 $\tfrac43$ as $a\to\infty$.
 \end{proof}
 
-This does not make $\tfrac43$ sharp for the Laplacian energy, because the matrix $W$ in the proof is not of the form
-$D-cI$. For the Laplacian energy itself we know only an upper bound on the constant.
+Proposition~\ref{prop:sharp} does not show that $\tfrac43$ is sharp for the Laplacian energy, because the matrix $W$
+used in its proof is not of the form $D-cI$. For the Laplacian energy we only have the following upper bound on the
+constant.
 
 \begin{proposition}\label{prop:eightfifths}
 There is a graph on $54$ vertices with $\LE(G)=\tfrac85\tau(G)$.
@@ -268,8 +264,8 @@ hypothesis for $G[S]$ and Proposition~\ref{prop:local} give
 The neighbours of $v$ together with a vertex cover of $G[S]$ cover $G$, so $\tau(G)\le\tau(G[S])+d$.
 \end{proof}
 
-The proof removes a vertex and its neighbours, as Kumar and Pragada do for $\nuc A$, but it does not use their
-theorem.
+Kumar and Pragada~\cite{KumarPragada} also delete a vertex and its neighbours in their proof for $\nuc A$. We adapted
+this idea to matrices with a nonzero diagonal, but we do not use their theorem.
 
 \section{Counterexamples to the original conjecture}
 Take the complete tripartite graph $K_{4,4,4}$, add one edge inside each of its three parts, and join it by a single
@@ -285,16 +281,16 @@ of the other two.}
 \label{fig:counterexample}
 \end{figure}
 
-Ke~\cite{Ke} independently published counterexamples on 24~December 2026, a week after we found ours and before we had
-made ours public. Ke's work goes further than ours in this direction. It contains an infinite family, a family for
-which $\LE-2\tau$ is unbounded below, a $20$-vertex example made of the same two pieces, and a $19$-vertex example for
-the signless Laplacian, all formalised in Lean. It does not give a lower bound for the energy. The two results fit
-together: Ke shows that the shortfall $2\tau-\LE$ can be arbitrarily large, and Corollary~\ref{cor:energies} shows that
-it is never more than $\tfrac23\tau$.
+Ke~\cite{Ke} published counterexamples independently on 24~December 2026, a week after we found ours and before we had
+made ours public. Ke gives an infinite family of counterexamples, a family for which $\LE-2\tau$ is unbounded below, a
+$20$-vertex example built from the same two pieces as ours, and a $19$-vertex example for the signless Laplacian, and
+formalises all of them in Lean. Ke does not give a lower bound for the energy. By Ke's result the shortfall $2\tau-\LE$
+can be arbitrarily large, while by Corollary~\ref{cor:energies} it is at most $\tfrac23\tau$.
 
 We also checked by computer that every connected graph with at most $11$ vertices satisfies both $\LE\ge2\tau$ and
-$\QE\ge2\tau$. The smallest connected counterexample therefore has between $12$ and $20$ vertices in the Laplacian
-case, and between $12$ and $19$ in the signless case. This is a floating-point computation and is not formalised.
+$\QE\ge2\tau$. The smallest connected counterexample therefore has between $12$ and $20$ vertices for the Laplacian
+energy, and between $12$ and $19$ for the signless Laplacian energy. This check used floating-point arithmetic and has
+not been formalised.
 
 \todo{Update the ranges if the agent on smallest counterexamples improves them.}
 
@@ -315,9 +311,9 @@ Lean name & Statement\\
 It uses Lean~4.36.0 and Mathlib, contains no \texttt{sorry}, and depends only on Lean's three standard axioms. The
 graph, its Laplacian, its independence number and the eigenvalues are Mathlib's own definitions.
 
-Lean does \emph{not} check Propositions~\ref{prop:sharp} and~\ref{prop:eightfifths}, the search over small graphs, or
-that these results are new. A reader who wants to rely on the formal proof should read the definitions and the three
-statements, which are about twenty lines.
+Propositions~\ref{prop:sharp} and~\ref{prop:eightfifths} and the search over small graphs have not been formalised, and
+Lean cannot tell us whether the results are new. Lean guarantees that the proofs are correct, but a reader still has to
+check that the three statements, and the definitions they use, say what we claim. These take up about twenty lines.
 
 \section{Open questions}
 \begin{question}
@@ -331,7 +327,8 @@ must satisfy
 \[
   \sum_i|\mu_i-9|\;\ge\;\tfrac85\,\tau(H)+\tfrac{19}{45}\,(2m-9n).
 \]
-One graph that fails this would show that $\lambda^*<\tfrac85$. The inequality holds for all $2703$ graphs we tried.
+A single graph for which this fails would show that $\lambda^*<\tfrac85$. We tested the inequality on $2703$ graphs and it
+held for all of them.
 \end{question}
 
 \begin{question}
@@ -343,51 +340,53 @@ What are the smallest connected counterexamples to $\LE\ge2\tau$ and to $\QE\ge2
 \end{question}
 
 \begin{question}
-Which graphs do satisfy $\LE(G)\ge2\tau(G)$? It holds for regular graphs, by the theorem of Kumar and Pragada, and for
+Which graphs satisfy $\LE(G)\ge2\tau(G)$? It holds for regular graphs, by the theorem of Kumar and Pragada, and for
 bipartite graphs.
 \end{question}
 
 \todo{Three agents are working on these. Add what survives review.}
 
 \section{How the result was developed}
-This is an outline of the working conversations. The full logs will be in the repository.
+The following outline summarises the working conversations, and the full logs will be in the repository. All dates are in
+December 2026.
 \begin{itemize}[leftmargin=1.4em]
-\item \textbf{The request.} The author asked Claude to solve a major open problem. Claude said it could not, and
-offered to look for a small one.
-\item \textbf{Choosing a problem.} Erd\H{o}s problems were set aside as too crowded. A first candidate, about an integer
-sequence, turned out to be routine and was dropped. Claude then picked entry~40 of Cazenave's list.
-\item \textbf{First progress.} The conjecture was proved for bipartite and regular graphs.
-\item \textbf{The disproof (by 17 December).} An agent working on the general case found the $20$-vertex
-counterexample. It was checked in exact arithmetic and in Lean, and two further AI reviews compared the Lean statement
-with the conjecture.
-\item \textbf{A weaker bound (17--18 December).} An agent proved $\LE\ge\frac{12}{11}\tau$ and proposed
-Theorem~\ref{thm:main} as a conjecture. Another agent reviewed the proof.
-\item \textbf{Partial proof (18 December).} The conjecture was reduced to an inequality at a single vertex, and proved
-for some sparse graphs. Work paused there.
-\item \textbf{Ke's preprint (24 December).} Ke published independent counterexamples. We found them on 29~December,
-while checking the literature before posting.
-\item \textbf{The $\frac43$ theorem (29 December).} An agent proved Theorem~\ref{thm:main} with a computer-assisted
-step. A second agent, acting as referee, confirmed it and found the short proof in Section~\ref{sec:proof}. Claude then
-formalised that proof in Lean.
+\item The author asked Claude to solve a major open problem in mathematics. Claude replied that it could not, and offered
+to look for a smaller one.
+\item We set Erd\H{o}s problems aside because many people were already working on them. We tried a problem about an
+integer sequence, but dropped it because the answer turned out to be routine. Claude then chose entry~40 of Cazenave's
+list.
+\item Claude proved the conjecture for bipartite graphs and for regular graphs.
+\item By 17~December, an agent working on the general case had found the $20$-vertex counterexample. We checked it in
+exact arithmetic and in Lean, and two AI reviewers compared the Lean statement with the conjecture.
+\item On 17 and 18~December, an agent proved that $\LE\ge\frac{12}{11}\tau$, which a second agent reviewed. The first agent
+also proposed the statement that is now Theorem~\ref{thm:main} as a conjecture.
+\item On 18~December, further agents reduced this new conjecture to an inequality at a single vertex and proved it for
+some sparse graphs. We then stopped for eleven days.
+\item On 24~December, Ke published independent counterexamples. We found them on 29~December, when we searched the
+literature again before posting our own.
+\item On 29~December, an agent proved Theorem~\ref{thm:main}, using a computer calculation for some small cases. A second
+agent refereed the proof, found no errors, and replaced it with the shorter proof in Section~\ref{sec:proof}, which needs
+no computer calculation. Claude then formalised the shorter proof in Lean.
 \end{itemize}
-The author chose the direction at each stage, set limits on time and cost, asked for independent reviews, and
-decided when to stop.
+At each stage the author chose what to work on next, limited the time and cost of each run, and asked for the results to
+be reviewed independently.
 
 \todo{Check every line of this against the chat logs once they are exported.}
 
 \section{Planning, files and the repository}
-\begin{itemize}[leftmargin=1.4em]
-\item The project was run from a chat, not from a repository. Each agent received a written brief with a goal, what was
-already known, what had failed, a time limit and the file it had to produce.
-\item Agents passed results to each other as Markdown reports. Every report had to separate what was proved from what
-was only supported by numerics, and to list failed approaches.
-\item New proofs went to a reviewer that saw the finished argument and not how it was found.
-\item This was fragile. Runs were cut off by usage limits and by a restart, and files made in one chat could not be
-opened from the next, so part of the record had to be recovered from the conversation itself.
-\item The repository was made at the end. It holds the Lean project, this paper, the agents' reports, the logs and an
-interactive companion page. Its address is\\
+We ran the project from a chat and did not use a repository until the end. Each agent was given a written brief, which
+set out the goal, what was already known, which approaches had failed, a time limit, and the report it had to produce.
+The agents passed results to each other through these reports, which were Markdown files. We asked for every report to
+separate proofs from numerical evidence and to list the approaches that had not worked. When a report contained a new
+proof, we gave it to a different agent to review, without the reasoning that had led to it.
+
+This arrangement caused some problems. Several runs were interrupted by usage limits, and one by a server restart. Files
+made in one chat could not be opened in another, so when we resumed on 29~December we had to recover the earlier proofs
+from the text of the first conversation. A repository with a planning file would have avoided this.
+
+The repository now contains the Lean project, this paper, reports from the agents, and an interactive page that explains
+the results. It is available at\\
 \url{https://github.com/StephWilleniams/LaplacianEnergyTheorems}.
-\end{itemize}
 
 \begin{prompts}[Optional additions from Steve]
 \item What would you set up differently next time: a repo from day one, a planning file, fixed review stages?
@@ -431,14 +430,15 @@ weekly limit partway through. Who can and cannot do this kind of work?
 \end{prompts}
 
 \section{Use of AI}
-The theorem, its proof, the counterexample, the Lean code, the figures and the text in black were first
-produced by Claude. The models were Claude Fable~5.2, which found the counterexample and the first proof of
-Theorem~\ref{thm:main}, and Claude Opus, which reviewed the proofs, found the short proof and wrote the Lean file. The
-proofs were reviewed by separate AI agents. No human expert has reviewed them. The author directed the work and takes
-responsibility for the paper.
+Claude produced the theorem, its proof, the counterexample, the Lean code, the figures and the first draft of all the
+text in black. We used Claude Fable~5.2 to find the counterexample and the first proof of Theorem~\ref{thm:main}, and
+Claude Opus to review the proofs, find the short proof and write the Lean file. The reviews were carried out by separate
+AI agents, and no human expert has reviewed the proofs. The author directed the work and takes responsibility for the
+paper.
 
-Usage was not recorded throughout. Two of the runs on 29~December reported their totals: about $263{,}000$ tokens for
-the first proof of Theorem~\ref{thm:main}, and about $166{,}000$ for the review that found the short one.
+We did not record usage throughout the project. Two of the runs on 29~December reported their totals, which were about
+$263{,}000$ tokens for the first proof of Theorem~\ref{thm:main} and about $166{,}000$ tokens for the review that found
+the short proof.
 
 \todo{Confirm from the logs which Opus version was used before 21 December, when Opus 5.6 was released.}
 \todo[After first draft]{Ask Gemini 4 Neon to review the full text, record its comments in \texttt{notes/}, and
