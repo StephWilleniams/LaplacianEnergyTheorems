@@ -102,7 +102,7 @@ negative.
 
 \todo{Steve: does this read well to a friend outside maths? Mark anything that loses you.}
 
-\section{Results}
+\section{Results}\label{sec:results}
 Throughout, $G$ is a finite simple graph with $n$ vertices, $m$ edges, adjacency matrix $A$ and degree matrix $D$.
 Its independence number is $\alpha$, and its vertex cover number is $\tau=n-\alpha$. We write $\nuc{X}$ for the
 trace norm of a symmetric matrix, that is, the sum of the absolute values of its eigenvalues. With $L=D-A$ and
@@ -115,7 +115,11 @@ The Laplacian energy was introduced by Gutman and Zhou~\cite{GutmanZhou}.
 For the ordinary graph energy, Kumar and Pragada~\cite{KumarPragada} proved $\nuc{A}\ge 2\tau$, which had been
 conjectured by Fajtlowicz~\cite{Fajtlowicz}. Cazenave~\cite{Cazenave} lists the Laplacian analogue,
 $\LE(G)\ge 2\tau$ for connected $G$, among automatically generated statements that resisted several AI systems
-(Table~1, entry~40).
+(Table~1, entry~40). Weaker bounds for $\nuc A$ in terms of $\tau$ were known earlier~\cite{WangMa,Akbari}. Abiad et
+al.~\cite{Abiad} approached the problem through semidefinite programming, Mojallal~\cite{Mojallal} studied the case of
+equality, and Samanta, Deepshikha and Das~\cite{Samanta} extended the bound to signed graphs. In our search we found
+bounds of this kind only for matrices with zero diagonal, and we did not find a lower bound for $\LE$ or $\QE$ that is
+proportional to $\tau$.
 
 \begin{theorem}\label{thm:main}
 For every finite simple graph $G$ and every real diagonal matrix $W$,
@@ -125,22 +129,38 @@ For every finite simple graph $G$ and every real diagonal matrix $W$,
 \end{theorem}
 
 \begin{corollary}\label{cor:energies}
-For every finite simple graph, $\LE(G)\ge\tfrac43\tau(G)$ and $\QE(G)\ge\tfrac43\tau(G)$.
+For every finite simple graph, $\LE(G)\ge\tfrac43\tau(G)$ and $\QE(G)\ge\tfrac43\tau(G)$. Both inequalities are strict
+if $G$ has an edge.
 \end{corollary}
 \begin{proof}
 With $c=2m/n$, we have $L-cI=-(A-W)$ for $W=D-cI$, and $Q-cI=A-W$ for $W=cI-D$. Both choices of $W$ have trace
-zero.
+zero. By Proposition~\ref{prop:equality} below, equality would force $W$ to have positive trace if $G$ has an edge.
 \end{proof}
 
 \begin{proposition}\label{prop:sharp}
-The constant $\tfrac43$ in Theorem~\ref{thm:main} is best possible, even for diagonal matrices of trace zero.
+Let $\lambda$ and $\kappa$ be real. The inequality $\nuc{A-W}\ge\lambda\,\tau(G)+\kappa\tr W$ holds for every graph $G$
+and every real diagonal $W$ if and only if $|\kappa|\le1$ and $\lambda\le\min(1+\kappa,\,2-2\kappa)$. In particular, the
+constant $\tfrac43$ in Theorem~\ref{thm:main} is best possible, even for diagonal matrices of trace zero.
 \end{proposition}
 \begin{proof}
-Let $a$ be even and let $G$ be the disjoint union of $K_a$ and $a/2$ copies of $K_2$. Put $W=-I$ on $K_a$ and $W=I$
-on the copies of $K_2$, so $\tr W=0$. On $K_a$ the matrix $A-W$ is the all-ones matrix, with trace norm $a$. On
-each $K_2$ its eigenvalues are $0$ and $-2$. Hence $\nuc{A-W}=2a$, while $\tau(G)=\tfrac32a-1$. The ratio tends to
-$\tfrac43$ as $a\to\infty$.
+For $G=K_1$ and $W=\pm1$ we need $|\kappa|\le1$. For $G=K_2$ and $W=I$ the trace norm is $2$, which gives
+$\lambda\le2-2\kappa$. For $G=K_a$ and $W=-I$ the matrix $A-W$ is the all-ones matrix, with trace norm $a$, so
+$\lambda(a-1)\le(1+\kappa)a$ for every $a$ and hence $\lambda\le1+\kappa$. Conversely, the inequality holds for
+$(\lambda,\kappa)=(0,\pm1)$ because $\nuc Y\ge|\tr Y|$, and for $(\tfrac43,\tfrac13)$ by Theorem~\ref{thm:main}. The set of
+valid pairs is convex, and it remains valid if $\lambda$ is decreased, so it contains the whole region.
+
+For trace zero, let $a$ be even and let $G$ be the disjoint union of $K_a$ and $a/2$ copies of $K_2$, with $W=-I$ on $K_a$
+and $W=I$ on the copies of $K_2$. Then $\nuc{A-W}=2a$ and $\tau(G)=\tfrac32a-1$, and the ratio tends to $\tfrac43$ as
+$a\to\infty$.
 \end{proof}
+
+\begin{proposition}\label{prop:equality}
+Equality holds in Theorem~\ref{thm:main} if and only if $G$ is a disjoint union of copies of $K_2$, on which $W=I$, and
+isolated vertices, on which $W=0$.
+\end{proposition}
+The proof follows the proof of Theorem~\ref{thm:main} and records when each inequality is tight.
+\todo{Write out the proof of Proposition~\ref{prop:equality} in an appendix. It is in
+\texttt{notes/extensions-and-literature.md}, Theorem~5, and has been read once by Claude.}
 
 Proposition~\ref{prop:sharp} does not show that $\tfrac43$ is sharp for the Laplacian energy, because the matrix $W$
 used in its proof is not of the form $D-cI$. For the Laplacian energy we only have the following upper bound on the
@@ -156,7 +176,17 @@ disjoint union of $H$ and three copies of $K_9$. The average degree is $9$. The 
 $9+20\cdot0+6\cdot6=45$, and each $K_9$ contributes $9$, so $\LE(G)=72$. Also $\tau(G)=21+3\cdot8=45$.
 \end{proof}
 
-\todo{Literature check is running. Confirm that Theorem~\ref{thm:main} is new before claiming it.}
+Although $\LE$ and $\QE$ can each be smaller than $2\tau$, this cannot happen for both on the same graph.
+\begin{proposition}
+For every graph, $\LE(G)+\QE(G)\ge2\nuc A\ge4\tau(G)$.
+\end{proposition}
+\begin{proof}
+With $c=2m/n$ we have $(Q-cI)-(L-cI)=2A$, so the first inequality is the triangle inequality. The second is the theorem
+of Kumar and Pragada~\cite{KumarPragada}.
+\end{proof}
+
+\todo{Literature: search MathSciNet and zbMATH, which Claude cannot reach. Check whether $\LE+\QE\ge2\nuc A$ is in Abreu
+et al., Linear Algebra Appl.\ 435 (2011).}
 
 \section{Proof of the main theorem}\label{sec:proof}
 Matrices are real and symmetric, and $Z[S]$ is the principal submatrix of $Z$ on the index set $S$. For symmetric
@@ -288,9 +318,18 @@ formalises all of them in Lean. Ke does not give a lower bound for the energy. B
 can be arbitrarily large, while by Corollary~\ref{cor:energies} it is at most $\tfrac23\tau$.
 
 We also checked by computer that every connected graph with at most $11$ vertices satisfies both $\LE\ge2\tau$ and
-$\QE\ge2\tau$. The smallest connected counterexample therefore has between $12$ and $20$ vertices for the Laplacian
-energy, and between $12$ and $19$ for the signless Laplacian energy. This check used floating-point arithmetic and has
-not been formalised.
+$\QE\ge2\tau$. This check used floating-point arithmetic and has not been formalised. It means that the smallest
+connected counterexample for the Laplacian energy has between $12$ and $20$ vertices.
+
+The bound $\QE\ge2\tau$ fails for much smaller graphs. If we do not require the graph to be connected, then the disjoint
+union of $K_3$ and $K_2$ has $\QE=\tfrac{28}5$ and $2\tau=6$, and the disjoint union of $K_4$ and two copies of $K_2$ has
+$\QE=8=\tfrac85\tau$. There is also a connected graph with $13$ vertices and $21$ edges for which $\QE\approx17.859$ and
+$2\tau=18$. It is made of a $K_5$ on the vertices $3,4,7,8,12$, the edge joining $2$ and $12$, and the edges
+\[
+ \{0,6\},\{0,9\},\{0,10\},\{1,5\},\{1,6\},\{2,10\},\{2,11\},\{5,9\},\{5,10\},\{9,11\}.
+\]
+We checked this example in exact arithmetic. The smallest connected counterexample for the signless Laplacian energy
+therefore has $12$ or $13$ vertices.
 
 \todo{Update the ranges if the agent on smallest counterexamples improves them.}
 
@@ -311,8 +350,8 @@ Lean name & Statement\\
 It uses Lean~4.36.0 and Mathlib, contains no \texttt{sorry}, and depends only on Lean's three standard axioms. The
 graph, its Laplacian, its independence number and the eigenvalues are Mathlib's own definitions.
 
-Propositions~\ref{prop:sharp} and~\ref{prop:eightfifths} and the search over small graphs have not been formalised, and
-Lean cannot tell us whether the results are new. Lean guarantees that the proofs are correct, but a reader still has to
+The propositions in Section~\ref{sec:results}, the counterexamples and the search over small graphs are not in this file,
+and Lean cannot tell us whether the results are new. Lean guarantees that the proofs are correct, but a reader still has to
 check that the three statements, and the definitions they use, say what we claim. These take up about twenty lines.
 
 \section{Open questions}
@@ -336,7 +375,13 @@ Is the best constant the same for connected graphs?
 \end{question}
 
 \begin{question}
-What are the smallest connected counterexamples to $\LE\ge2\tau$ and to $\QE\ge2\tau$?
+What are the smallest connected counterexamples to $\LE\ge2\tau$ and to $\QE\ge2\tau$? In the second case, is there one
+with $12$ vertices?
+\end{question}
+
+\begin{question}
+What is the best constant for the signless Laplacian energy? It is also between $\tfrac43$ and $\tfrac85$, and $\tfrac85$ is
+attained by a graph with only $8$ vertices.
 \end{question}
 
 \begin{question}
@@ -344,7 +389,8 @@ Which graphs satisfy $\LE(G)\ge2\tau(G)$? It holds for regular graphs, by the th
 bipartite graphs.
 \end{question}
 
-\todo{Three agents are working on these. Add what survives review.}
+\todo{Two agents are still working on the constant and on small counterexamples. Extensions to signed, oriented and weighted
+graphs are in \texttt{notes/extensions-and-literature.md} and need a review before we include them.}
 
 \section{How the result was developed}
 The following outline summarises the working conversations, and the full logs will be in the repository. All dates are in
@@ -444,7 +490,11 @@ the short proof.
 \todo[After first draft]{Ask Gemini 4 Neon to review the full text, record its comments in \texttt{notes/}, and
 describe the outcome here.}
 
-\begin{thebibliography}{9}
+\begin{thebibliography}{99}
+\bibitem{Abiad} A.~Abiad, G.~Coutinho, E.~Juliano and L.~Reijnders, \emph{A graph energy conjecture through the lenses of
+semidefinite programming}, arXiv:2509.05814 (2025).
+\bibitem{Akbari} S.~Akbari, S.~K\"u\c{c}\"uk\c{c}if\c{c}i, H.~Saveh and E.~\c{S}.~Yaz{\i}c{\i}, \emph{A lower bound for the
+energy of graphs in terms of the vertex cover number}, Discrete Math. \textbf{348} (2025), 114582.
 \bibitem{Cazenave} T.~Cazenave, \emph{Lemmas and conjectures in spectral graph theory}, arXiv:2611.03879v2 (2026).
 \bibitem{Fajtlowicz} S.~Fajtlowicz, \emph{On conjectures of Graffiti}, Discrete Math. \textbf{72} (1988), 113--118.
 \bibitem{GutmanZhou} I.~Gutman and B.~Zhou, \emph{Laplacian energy of a graph}, Linear Algebra Appl. \textbf{414}
@@ -453,6 +503,12 @@ describe the outcome here.}
 energy--independence number conjectures, formally verified in Lean~4}, preprint (2026),
 \href{https://doi.org/10.5281/zenodo.25621230}{doi:10.5281/zenodo.25621230}.
 \bibitem{KumarPragada} H.~Kumar and S.~Pragada, \emph{Energy and independence number}, arXiv:2607.19817 (2026).
+\bibitem{Mojallal} S.~A.~Mojallal, \emph{Extremal graphs for the energy--independence number inequality},
+arXiv:2608.04367 (2026).
+\bibitem{Samanta} A.~Samanta, Deepshikha and K.~C.~Das, \emph{Energy of signed graphs and the vertex cover number},
+arXiv:2610.24146 (2026).
+\bibitem{WangMa} L.~Wang and X.~Ma, \emph{Bounds of graph energy in terms of vertex cover number}, Linear Algebra Appl.
+\textbf{517} (2017), 207--216.
 \end{thebibliography}
 
 \end{document}

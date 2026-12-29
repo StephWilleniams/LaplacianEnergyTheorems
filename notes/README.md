@@ -7,3 +7,5 @@ session that are not in this repository.
   computer-assisted step that is no longer needed, and the reformulation used in the open questions.
 - `four-thirds-review-and-proof.md`: the referee report by Claude Opus 5.6 (29 December 2026). Section 2 is the short
   proof used in the paper and in Lean.
+- `extensions-and-literature.md`: literature search, sharpness, extensions and small examples, by Claude Opus 5.6
+  (29 December 2026). The extensions have not been reviewed.

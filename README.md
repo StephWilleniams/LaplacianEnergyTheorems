@@ -12,7 +12,7 @@ This replaces a conjecture with constant $2$, which is false. The best constant 
 between $\tfrac43$ and $\tfrac85$, and is open.
 
 > **Status: working draft.** The theorem is checked in Lean. The paper is unfinished, and no human expert has reviewed
-> it. The literature check is still under way.
+> it. A literature search found no earlier version of the theorem, but MathSciNet and zbMATH have not been searched.
 
 ## What is here
 
@@ -33,6 +33,7 @@ between $\tfrac43$ and $\tfrac85$, and is open.
 | Laplacian energy $\ge \tfrac43\tau$ | Lean: `LapEnergy.lapEnergy_ge` |
 | Signless Laplacian energy $\ge \tfrac43\tau$ | Lean: `LapEnergy.signlessEnergy_ge` |
 | $\tfrac43$ is best possible for general $W$ | Short written proof in the paper |
+| A connected 13-vertex graph with signless Laplacian energy below $2\tau$ | Exact arithmetic |
 | A graph with Laplacian energy exactly $\tfrac85\tau$ | Written proof, and exact arithmetic |
 | Connected graphs with up to 11 vertices satisfy the original conjecture | Floating-point computer search |
 

@@ -1,7 +1,9 @@
 # To do
 
 ## Before posting
-- [ ] Finish the literature check: is the main theorem new?
+- [ ] Literature: search MathSciNet and zbMATH (a first search found no earlier version of the theorem)
+- [ ] Review the extensions in `notes/extensions-and-literature.md`, then decide which to include
+- [ ] Write out the proof of the equality case
 - [ ] Steve: draft the opinion and reflections sections from the prompts
 - [ ] Steve: read the proof (Section 3) and the Lean statements
 - [ ] Steve and Claude: revise those sections together
