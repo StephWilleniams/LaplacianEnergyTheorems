@@ -95,10 +95,10 @@ we do know that it is somewhere between $\tfrac43$ and $1.6$.
 
 To prove this we take the network apart in steps. At each step we choose a junction, post guards on all of its
 neighbours, and then remove the junction and those neighbours. Every road that disappears has a guard at one end, so
-the guards posted along the way are enough for the original network. We then need to show that the energy falls by at
-least $\tfrac43$ for each guard posted. This is not true for every junction, but it is true if we choose the junction by
-a particular rule, because the difference between the two sides can then be written as a sum of squares and so cannot be
-negative.
+the guards posted along the way are enough for the original network. We then need to show that a quantity
+closely related to the energy falls by enough at each step to account for the guards we have posted. This is not true for
+every junction, but it is true if we choose the junction by a particular rule, because the amount left over is then at
+least a sum of squares and so cannot be negative.
 
 \todo{Steve: does this read well to a friend outside maths? Mark anything that loses you.}
 
@@ -147,7 +147,8 @@ For $G=K_1$ and $W=\pm1$ we need $|\kappa|\le1$. For $G=K_2$ and $W=I$ the trace
 $\lambda\le2-2\kappa$. For $G=K_a$ and $W=-I$ the matrix $A-W$ is the all-ones matrix, with trace norm $a$, so
 $\lambda(a-1)\le(1+\kappa)a$ for every $a$ and hence $\lambda\le1+\kappa$. Conversely, the inequality holds for
 $(\lambda,\kappa)=(0,\pm1)$ because $\nuc Y\ge|\tr Y|$, and for $(\tfrac43,\tfrac13)$ by Theorem~\ref{thm:main}. The set of
-valid pairs is convex, and it remains valid if $\lambda$ is decreased, so it contains the whole region.
+valid pairs is convex, and a valid pair stays valid if $\lambda$ is decreased because $\tau\ge0$, so it contains the whole
+region.
 
 For trace zero, let $a$ be even and let $G$ be the disjoint union of $K_a$ and $a/2$ copies of $K_2$, with $W=-I$ on $K_a$
 and $W=I$ on the copies of $K_2$. Then $\nuc{A-W}=2a$ and $\tau(G)=\tfrac32a-1$, and the ratio tends to $\tfrac43$ as
@@ -158,9 +159,7 @@ $a\to\infty$.
 Equality holds in Theorem~\ref{thm:main} if and only if $G$ is a disjoint union of copies of $K_2$, on which $W=I$, and
 isolated vertices, on which $W=0$.
 \end{proposition}
-The proof follows the proof of Theorem~\ref{thm:main} and records when each inequality is tight.
-\todo{Write out the proof of Proposition~\ref{prop:equality} in an appendix. It is in
-\texttt{notes/extensions-and-literature.md}, Theorem~5, and has been read once by Claude.}
+The proof is in Appendix~\ref{app:equality}.
 
 Proposition~\ref{prop:sharp} does not show that $\tfrac43$ is sharp for the Laplacian energy, because the matrix $W$
 used in its proof is not of the form $D-cI$. For the Laplacian energy we only have the following upper bound on the
@@ -170,8 +169,9 @@ constant.
 There is a graph on $54$ vertices with $\LE(G)=\tfrac85\tau(G)$.
 \end{proposition}
 \begin{proof}
-Let $H$ be the collinearity graph of the generalised quadrangle $GQ(2,4)$: it has $27$ vertices, is $10$-regular,
-has $\alpha=6$, and has Laplacian eigenvalues $0$, $9$ (twenty times) and $15$ (six times). Take $G$ to be the
+Let $H$ be the collinearity graph of the generalised quadrangle $GQ(2,4)$, which is the graph of the $27$ lines on a
+smooth cubic surface with two lines joined when they meet. It has $27$ vertices, is $10$-regular, has $\alpha=6$, and has
+Laplacian eigenvalues $0$, $9$ (twenty times) and $15$ (six times), which we confirmed by direct computation. Take $G$ to be the
 disjoint union of $H$ and three copies of $K_9$. The average degree is $9$. The contribution of $H$ to the energy is
 $9+20\cdot0+6\cdot6=45$, and each $K_9$ contributes $9$, so $\LE(G)=72$. Also $\tau(G)=21+3\cdot8=45$.
 \end{proof}
@@ -189,7 +189,9 @@ of Kumar and Pragada~\cite{KumarPragada}.
 et al., Linear Algebra Appl.\ 435 (2011).}
 
 \section{Proof of the main theorem}\label{sec:proof}
-Matrices are real and symmetric, and $Z[S]$ is the principal submatrix of $Z$ on the index set $S$. For symmetric
+Matrices are real and symmetric. We write $Z[S]$ for the principal submatrix of $Z$ on the index set $S$, and $Z[S,v]$
+for the part of column $v$ of $Z$ with rows in $S$. The set of neighbours of a vertex $v$ is $\Gamma(v)$, and
+$\bar\Gamma(v)=\Gamma(v)\cup\{v\}$. For symmetric
 $X$ the spectral theorem gives positive semidefinite (PSD) matrices $M=X^+$ and $N=X^-$ with $X=M-N$ and $MN=0$, and
 then $\nuc X=2\tr X^+-\tr X$. Applying this to $X=W-A$ shows that \eqref{eq:main} is equivalent to
 \begin{equation}\label{eq:plus}
@@ -219,14 +221,14 @@ neighbours. Let $S$ be the set of non-neighbours of $v$ other than $v$ itself, a
  \mu=M_{vv},\quad \nu=N_{vv},\quad \delta=\delta_v,\quad \xi=M[S,v],\quad t_u=-M_{uv}\ \ (u\sim v).
 \]
 Since $M-N=X$, we have $M_{uu}-N_{uu}=p_u$, $N_{uv}=1-t_u$ for $u\sim v$, and $N[S,v]=\xi$. Also $\delta>0$, since
-otherwise the rows of $M$ and $N$ at $v$ would vanish. The entry $(MN)_{vv}=0$ reads
+otherwise the rows of $M$ and $N$ at $v$ would vanish, contradicting $X_{uv}=-1$. The entry $(MN)_{vv}=0$ reads
 \begin{equation}\label{eq:s}
   s:=\sum_{u\sim v}t_u(1-t_u)=\mu\nu+|\xi|^2 ,
 \end{equation}
 so $s/\delta\ge\min(\mu,\nu)$ and $|\xi|^2/\delta=s/\delta-\min(\mu,\nu)$.
 
 \begin{lemma}\label{lem:delete}
-$\tr X^+\ge\tr(X[S])^+ +\sum_{u\in N[v]}M_{uu}+|\xi|^2/\delta$.
+$\tr X^+\ge\tr(X[S])^+ +\sum_{u\in\bar\Gamma(v)}M_{uu}+|\xi|^2/\delta$.
 \end{lemma}
 \begin{proof}
 $X[S]=(M[S]-\xi\xi^{\mathsf T}/\delta)-(N[S]-\xi\xi^{\mathsf T}/\delta)$, and both terms are PSD by
@@ -236,7 +238,7 @@ Lemma~\ref{lem:cs}. By Lemma~\ref{lem:min}, $\tr(X[S])^+\le\sum_{u\in S}M_{uu}-|
 \begin{proposition}\label{prop:local}
 If $\delta_u\ge\delta_v$ for every neighbour $u$ of $v$, then
 \[
- T_v:=\sum_{u\in N[v]}\bigl(M_{uu}-\tfrac23p_u\bigr)+\frac{|\xi|^2}{\delta}-\tfrac23d\;\ge\;0 .
+ T_v:=\sum_{u\in\bar\Gamma(v)}\bigl(M_{uu}-\tfrac23p_u\bigr)+\frac{|\xi|^2}{\delta}-\tfrac23d\;\ge\;0 .
 \]
 \end{proposition}
 \begin{proof}
@@ -260,7 +262,8 @@ $p_u+(1-t_u)^2/\delta$ for $M_{uu}$. The bracket in \eqref{eq:step1} is at least
  \frac{t_u^2+(1-t_u)^2+2t_u(1-t_u)}{3\delta}+\frac\delta3-\frac23=\frac{(\delta-1)^2}{3\delta}\ge0 .
 \]
 
-\emph{Step 4: neighbours with $p_u\ge0$.} Let $B$ be the set of these and $k=|B|$. If $k=0$ we are done. Otherwise
+\emph{Step 4: neighbours with $p_u\ge0$.} Let $B$ be the set of these and $k=|B|$. If $k=0$ we are done, since
+$\delta/3>0$. Otherwise
 put $\Sigma=\sum_BM_{uu}$, $p=\sum_Bp_u$, $\rho=\frac1k\sum_Bt_u$ and $V=\sum_B(t_u-\rho)^2$. Then
 \begin{align*}
  \text{(i)}\quad&\Sigma\ge k\delta, &
@@ -282,7 +285,7 @@ in $B$ is at least
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{thm:main}]
-We prove \eqref{eq:plus} by induction on the number of vertices. If $u$ is isolated, then
+We prove \eqref{eq:plus} by induction on the number of vertices. There is nothing to prove for the empty graph. If $u$ is isolated, then
 $M_{uu}\ge\max(p_u,0)\ge\frac23p_u$, and Lemma~\ref{lem:min} gives
 $\tr X^+\ge M_{uu}+\tr(X[V\setminus u])^+$. Deleting $u$ does not change $\tau$, so the claim follows by induction.
 
@@ -298,8 +301,8 @@ Kumar and Pragada~\cite{KumarPragada} also delete a vertex and its neighbours in
 this idea to matrices with a nonzero diagonal, but we do not use their theorem.
 
 \section{Counterexamples to the original conjecture}
-Take the complete tripartite graph $K_{4,4,4}$, add one edge inside each of its three parts, and join it by a single
-edge to a $K_8$. The result is connected and has $20$ vertices, $80$ edges, average degree $8$ and $\alpha=4$. Its
+Take the complete tripartite graph $K_{4,4,4}$ and add one edge inside each of its three parts. Then join it to a $K_8$ by
+a single edge, which ends at a vertex of $K_{4,4,4}$ that is not on any of the three added edges. The result is connected and has $20$ vertices, $80$ edges, average degree $8$ and $\alpha=4$. Its
 energy is about $31.66$, below $2\tau=32$ (Figure~\ref{fig:counterexample}).
 
 \begin{figure}[ht]
@@ -313,15 +316,21 @@ of the other two.}
 
 Ke~\cite{Ke} published counterexamples independently on 24~December 2026, a week after we found ours and before we had
 made ours public. Ke gives an infinite family of counterexamples, a family for which $\LE-2\tau$ is unbounded below, a
-$20$-vertex example built from the same two pieces as ours, and a $19$-vertex example for the signless Laplacian, and
+$20$-vertex example built from the same two pieces as ours but joined at a different vertex, and a $19$-vertex example for the signless Laplacian, and
 formalises all of them in Lean. Ke does not give a lower bound for the energy. By Ke's result the shortfall $2\tau-\LE$
 can be arbitrarily large, while by Corollary~\ref{cor:energies} it is at most $\tfrac23\tau$.
 
-We also checked by computer that every connected graph with at most $11$ vertices satisfies both $\LE\ge2\tau$ and
-$\QE\ge2\tau$. This check used floating-point arithmetic and has not been formalised. It means that the smallest
-connected counterexample for the Laplacian energy has between $12$ and $20$ vertices.
+We also checked by computer that every connected graph with at most $10$ vertices satisfies both $\LE\ge2\tau$ and
+$\QE\ge2\tau$. Ke reports the same check for the Laplacian energy on $10$ vertices. Our check used floating-point
+arithmetic and has not been formalised. It means that the smallest connected counterexample for the Laplacian energy has
+between $11$ and $20$ vertices. If we do not require the graph to be connected, then the smallest counterexample has
+$11$ vertices: the disjoint union of a $5$-cycle and three copies of $K_2$ has $\LE=\tfrac{82}{11}+2\sqrt5\approx11.93$ and
+$2\tau=12$.
+\todo{An earlier run covered all $1{,}006{,}700{,}565$ connected graphs on $11$ vertices and found no failure, but its script
+and log are only in the first chat. If we recover or repeat it, change $10$ to $11$ here and raise the lower ends of the
+ranges to $12$.}
 
-The bound $\QE\ge2\tau$ fails for much smaller graphs. If we do not require the graph to be connected, then the disjoint
+The bound $\QE\ge2\tau$ fails for much smaller graphs. The disjoint
 union of $K_3$ and $K_2$ has $\QE=\tfrac{28}5$ and $2\tau=6$, and the disjoint union of $K_4$ and two copies of $K_2$ has
 $\QE=8=\tfrac85\tau$. There is also a connected graph with $13$ vertices and $21$ edges for which $\QE\approx17.859$ and
 $2\tau=18$. It is made of a $K_5$ on the vertices $3,4,7,8,12$, the edge joining $2$ and $12$, and the edges
@@ -329,9 +338,37 @@ $2\tau=18$. It is made of a $K_5$ on the vertices $3,4,7,8,12$, the edge joining
  \{0,6\},\{0,9\},\{0,10\},\{1,5\},\{1,6\},\{2,10\},\{2,11\},\{5,9\},\{5,10\},\{9,11\}.
 \]
 We checked this example in exact arithmetic. The smallest connected counterexample for the signless Laplacian energy
-therefore has $12$ or $13$ vertices.
+therefore has between $11$ and $13$ vertices.
 
-\todo{Update the ranges if the agent on smallest counterexamples improves them.}
+\section{Other matrices}
+The method also gives information about matrices other than $A$. The results in this section have been reviewed by an AI
+agent, but they are not in the Lean file.
+
+A \emph{fractional vertex cover} gives each vertex a weight between $0$ and $1$ so that the two ends of every edge have
+total weight at least $1$, and $\tau_f(G)$ is the smallest possible sum of the weights.
+
+\begin{proposition}\label{prop:fractional}
+If $G$ has an edge, then $\nuc{A-W}\ge2\tau_f(G)\ge\tau(G)+1$ for every real diagonal $W$.
+\end{proposition}
+\begin{proof}
+By linear programming duality, $\tau_f(G)$ is the largest total weight of a fractional matching. A largest fractional
+matching can be chosen to consist of disjoint edges of weight $1$ and disjoint odd cycles whose edges have weight
+$\tfrac12$. Let $U$ be the matrix that swaps the ends of each of these edges, rotates each cycle by one step, and is zero
+on the remaining vertices. Then $U$ has operator norm at most $1$ and zero diagonal, so
+$\nuc{A-W}\ge\tr(U^{\mathsf T}(A-W))=\tr(U^{\mathsf T}A)=2\tau_f(G)$. For the second inequality, take an optimal
+fractional cover with values $0,\tfrac12,1$, and let $a$ and $b$ be the numbers of ones and halves, so that
+$2\tau_f=2a+b$. If $b=0$ then $\tau\le a$ and $a\ge1$. If $b\ge1$, the vertices with nonzero values still cover $G$ when we
+leave out one vertex of value $\tfrac12$, because its neighbours all have nonzero values, and so $\tau\le a+b-1$.
+\end{proof}
+
+If the vertex cover number equals the matching number, as it does for bipartite graphs, then $\tau_f=\tau$ and we get
+$\nuc{A-W}\ge2\tau$ for every $W$. The original conjecture therefore holds for all such graphs.
+
+The proof of Theorem~\ref{thm:main} also works if $A$ is replaced by a Hermitian matrix $H$ that has entries of modulus $1$
+on the edges and zeros elsewhere, provided that $\operatorname{Re}(H_{uv}H_{vw}H_{wu})\ge0$ for every triangle $uvw$. The
+condition is only used in bound (iii). It holds for the matrix $H=iS$ of an oriented graph with skew-symmetric adjacency
+matrix $S$, where these products are $\pm i$. The condition cannot simply be dropped. For signed graphs, the matrix
+$H=-A(K_4)$ with $W=I$ has $\nuc{H-W}=4$, whereas \eqref{eq:main} would require $\tfrac{16}3$.
 
 \section{What Lean checks}
 The file \texttt{lean/FourThirds.lean} proves three statements for every finite simple graph:
@@ -348,7 +385,8 @@ Lean name & Statement\\
 \end{tabular}
 \end{center}
 It uses Lean~4.36.0 and Mathlib, contains no \texttt{sorry}, and depends only on Lean's three standard axioms. The
-graph, its Laplacian, its independence number and the eigenvalues are Mathlib's own definitions.
+graph, its Laplacian, its independence number and the eigenvalues are Mathlib's own definitions. The signless Laplacian and the two energies are
+defined in the file.
 
 The propositions in Section~\ref{sec:results}, the counterexamples and the search over small graphs are not in this file,
 and Lean cannot tell us whether the results are new. Lean guarantees that the proofs are correct, but a reader still has to
@@ -361,13 +399,21 @@ $\tfrac43\le\lambda^*\le\tfrac85$.
 \end{question}
 
 \begin{question}
-Is $\lambda^*=\tfrac85$? If it is, then every graph $H$ with $n$ vertices, $m$ edges and Laplacian eigenvalues $\mu_i$
+Is $\lambda^*=\tfrac85$? We conjecture that it is. In that case every graph $H$ with $n$ vertices, $m$ edges and Laplacian
+eigenvalues $\mu_i$
 must satisfy
 \[
   \sum_i|\mu_i-9|\;\ge\;\tfrac85\,\tau(H)+\tfrac{19}{45}\,(2m-9n).
 \]
 A single graph for which this fails would show that $\lambda^*<\tfrac85$. We tested the inequality on $2703$ graphs and it
-held for all of them.
+held for all of them. We also tested pairs made from a complete graph and a strongly regular graph, for all feasible
+parameters up to $1300$ vertices, and found no ratio below $\tfrac85$. The closest was $\tfrac{21}{13}\approx1.615$.
+\end{question}
+
+\begin{question}
+Is there a better bound for sparse graphs? For integers $c\ge3$, numerical experiments suggest that
+$\LE(G)\ge\frac{4c}{3c-2}\,\tau(G)$ whenever the average degree of $G$ is at most $c$. This would give the constant
+$\tfrac{12}7$ for $c=3$ and $\tfrac85$ for $c=4$.
 \end{question}
 
 \begin{question}
@@ -376,7 +422,7 @@ Is the best constant the same for connected graphs?
 
 \begin{question}
 What are the smallest connected counterexamples to $\LE\ge2\tau$ and to $\QE\ge2\tau$? In the second case, is there one
-with $12$ vertices?
+with fewer than $13$ vertices?
 \end{question}
 
 \begin{question}
@@ -385,12 +431,13 @@ attained by a graph with only $8$ vertices.
 \end{question}
 
 \begin{question}
-Which graphs satisfy $\LE(G)\ge2\tau(G)$? It holds for regular graphs, by the theorem of Kumar and Pragada, and for
-bipartite graphs.
+Which graphs satisfy $\LE(G)\ge2\tau(G)$? It holds for regular graphs, by the theorem of Kumar and Pragada, for graphs
+whose vertex cover number equals their matching number, and for disjoint unions of complete graphs, complete multipartite
+graphs and threshold graphs.
 \end{question}
 
-\todo{Two agents are still working on the constant and on small counterexamples. Extensions to signed, oriented and weighted
-graphs are in \texttt{notes/extensions-and-literature.md} and need a review before we include them.}
+\todo{The strongly regular and sparse-graph experiments in Questions 2 and 3 have not been reviewed. See
+\texttt{notes/exact-constant.md}.}
 
 \section{How the result was developed}
 The following outline summarises the working conversations, and the full logs will be in the repository. All dates are in
@@ -489,6 +536,40 @@ the short proof.
 \todo{Confirm from the logs which Opus version was used before 21 December, when Opus 5.6 was released.}
 \todo[After first draft]{Ask Gemini 4 Neon to review the full text, record its comments in \texttt{notes/}, and
 describe the outcome here.}
+
+
+\appendix
+\section{The equality case}\label{app:equality}
+We prove Proposition~\ref{prop:equality}, using the notation of Section~\ref{sec:proof}. Equality in \eqref{eq:main} is the
+same as equality in \eqref{eq:plus} with $P=W$. For $K_2$ with $P=I$, the matrix $I-A$ has eigenvalues $0$ and $2$, and both
+sides of \eqref{eq:plus} equal $2$. For $K_1$ with $P=0$ both sides are $0$. Both sides are additive over components, so
+equality holds in all the cases listed.
+
+For the converse we use induction on the number of vertices. Suppose that equality holds for $(G,P)$. If $u$ is an isolated
+vertex, then every inequality in the proof of Theorem~\ref{thm:main} for this case is an equality. In particular
+$\max(p_u,0)=\tfrac23p_u$, so $p_u=0$, and equality holds for $G-u$, to which we apply induction. Now suppose that no vertex
+is isolated, and let $v$ minimise $\delta_u$ over all vertices. Then $T_v=0$ and equality holds for $G[S]$.
+
+\emph{The set $B$ is not empty, $\delta=1$, and $t_u=1$ for $u\in B$.} If $B$ were empty, Steps 1 and 3 would give
+$T_v\ge\delta/3>0$. By Step 4, $T_v\ge\bigl(k(\delta-1)^2+(\rho-1)^2+V/k\bigr)/(3\delta)$, so $\delta=\rho=1$ and $V=0$. Every
+inequality that was used with positive weight must also be an equality.
+
+\emph{The set $B$ has one element.} The weights of (ii) and (iii) are positive, so $\Sigma=p$ and $\Sigma=(1-\frac1k)p+k$,
+which give $p=k^2$. If $k\ge2$, the weight of (i) is positive too, so $\Sigma=k$ and $k=k^2$, a contradiction. Hence $B=\{u\}$
+with $M_{uu}=p_u=1$ and $N_{uu}=0$.
+
+\emph{Neighbours $w$ with $p_w<0$.} The three bounds averaged in Step 3 are all equalities, so
+$M_{ww}=t_w^2=1+p_w=p_w+(1-t_w)^2$. The last equality gives $t_w\in\{0,2\}$, and $t_w=2$ would give $p_w=3$. Hence $t_w=0$.
+
+\emph{The vertex $v$.} All neighbours have $t\in\{0,1\}$, so $s=0$, and \eqref{eq:s} gives $\xi=0$ and $\mu\nu=0$. The last
+inequality in Step 1 is strict if $\nu>\mu$, so $\nu\le\mu$, and therefore $\mu=\delta=1$, $\nu=0$ and $p_v=1$. Since $N$ is
+PSD and $N_{vv}=0$, row $v$ of $N$ is zero. A neighbour $w$ with $p_w<0$ would have $N_{wv}=1-t_w=1$, so there are none, and
+$u$ is the only neighbour of $v$.
+
+\emph{The pair $\{u,v\}$ is a component.} We have $M_{uu}=M_{vv}=1$ and $M_{uv}=-1$, so $y=e_u+e_v$ satisfies
+$y^{\mathsf T}My=0$ and hence $My=0$. For $x\in S$ this gives $M_{xu}=-M_{xv}=-\xi_x=0$. Also $N_{xu}=0$, because $N$ is PSD
+and $N_{uu}=0$. Hence $X_{xu}=0$ and $x$ is not adjacent to $u$. So $\{u,v\}$ is a component $K_2$ with $p_u=p_v=1$, and we
+apply induction to $G[S]$. \qed
 
 \begin{thebibliography}{99}
 \bibitem{Abiad} A.~Abiad, G.~Coutinho, E.~Juliano and L.~Reijnders, \emph{A graph energy conjecture through the lenses of

@@ -35,7 +35,7 @@ between $\tfrac43$ and $\tfrac85$, and is open.
 | $\tfrac43$ is best possible for general $W$ | Short written proof in the paper |
 | A connected 13-vertex graph with signless Laplacian energy below $2\tau$ | Exact arithmetic |
 | A graph with Laplacian energy exactly $\tfrac85\tau$ | Written proof, and exact arithmetic |
-| Connected graphs with up to 11 vertices satisfy the original conjecture | Floating-point computer search |
+| Connected graphs with up to 10 vertices satisfy the original conjecture | Floating-point computer search |
 
 The Lean file uses no `sorry` and only the three standard axioms (`propext`, `Classical.choice`, `Quot.sound`).
 

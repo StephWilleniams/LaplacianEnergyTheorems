@@ -8,4 +8,6 @@ session that are not in this repository.
 - `four-thirds-review-and-proof.md`: the referee report by Claude Opus 5.6 (29 December 2026). Section 2 is the short
   proof used in the paper and in Lean.
 - `extensions-and-literature.md`: literature search, sharpness, extensions and small examples, by Claude Opus 5.6
-  (29 December 2026). The extensions have not been reviewed.
+  (29 December 2026). Reviewed in `second-review.md`.
+- `second-review.md`: referee report on the paper draft and the extensions, by Claude Opus 5.6 (29 December 2026).
+- `exact-constant.md`: search for the exact constant, by Claude Fable 5.2 (29 December 2026). Not reviewed.

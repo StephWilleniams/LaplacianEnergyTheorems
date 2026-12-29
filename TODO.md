@@ -2,8 +2,8 @@
 
 ## Before posting
 - [ ] Literature: search MathSciNet and zbMATH (a first search found no earlier version of the theorem)
-- [ ] Review the extensions in `notes/extensions-and-literature.md`, then decide which to include
-- [ ] Write out the proof of the equality case
+- [ ] Recover or repeat the 11-vertex search, and add its script and log
+- [ ] Review `notes/exact-constant.md`
 - [ ] Steve: draft the opinion and reflections sections from the prompts
 - [ ] Steve: read the proof (Section 3) and the Lean statements
 - [ ] Steve and Claude: revise those sections together
