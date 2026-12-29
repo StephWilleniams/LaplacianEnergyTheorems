@@ -88,8 +88,8 @@ junction. If we measure how far each eigenvalue is from this average and add up 
 \emph{Laplacian energy}.
 
 This paper asks how small the energy can be when we know the number of guards. A computer-generated conjecture proposed
-that the energy is always at least twice the number of guards. This is false: there is a network with $20$ junctions
-which needs $16$ guards but has an energy of about $31.66$, slightly less than $32$. We prove that the energy is always
+that the energy is always at least twice the number of guards. This is false: there is a network with $18$ junctions
+which needs $12$ guards but has an energy of about $23.61$, slightly less than $24$. We prove that the energy is always
 at least $\tfrac43$ times the number of guards, whatever the network. We do not know the best possible multiplier, but
 we do know that it is somewhere between $\tfrac43$ and $1.6$.
 
@@ -301,29 +301,42 @@ Kumar and Pragada~\cite{KumarPragada} also delete a vertex and its neighbours in
 this idea to matrices with a nonzero diagonal, but we do not use their theorem.
 
 \section{Counterexamples to the original conjecture}
-Take the complete tripartite graph $K_{4,4,4}$ and add one edge inside each of its three parts. Then join it to a $K_8$ by
-a single edge, which ends at a vertex of $K_{4,4,4}$ that is not on any of the three added edges. The result is connected and has $20$ vertices, $80$ edges, average degree $8$ and $\alpha=4$. Its
-energy is about $31.66$, below $2\tau=32$ (Figure~\ref{fig:counterexample}).
+\begin{proposition}\label{prop:counterexample}
+Take the complete bipartite graph $K_{6,6}$ and add one edge inside each of its two parts. Join it to a $K_6$ by a single
+edge, which ends at a vertex of $K_{6,6}$ that is not on either added edge. The resulting graph $G$ is connected, has $18$
+vertices, and satisfies $\LE(G)<2\tau(G)=24$.
+\end{proposition}
+\begin{proof}
+The graph has $15+38+1=54$ edges, so its average degree is $6$. It has $\alpha=6$ and $\tau=12$. The Laplacian eigenvalues of
+$K_6$ are $0$ and $6$ (five times), and those of $K_{6,6}$ are $0$, $6$ (ten times) and $12$. Adding edges to a graph does not
+decrease any Laplacian eigenvalue, so all the eigenvalues of $G$ except the two smallest are at least $6$. The smallest is
+$0$, and the second smallest, $\mu_2$, is positive because $G$ is connected. The deviations from the average sum to zero, so
+$\LE(G)=2\bigl((6-0)+(6-\mu_2)\bigr)=24-2\mu_2<24$.
+\end{proof}
+
+Here $\LE(G)\approx23.61$ (Figure~\ref{fig:counterexample}). The same argument applies to $K_{4,4,4}$ with one edge added in
+each part, joined to a $K_8$. This has $20$ vertices, $\LE\approx31.66$ and $2\tau=32$, and it was the first counterexample
+that we found.
 
 \begin{figure}[ht]
 \centering
 \includegraphics[width=\linewidth]{figures/counterexample.pdf}
-\caption{The $20$-vertex counterexample. Left: the graph, with the bridge in black. Right: its Laplacian
-eigenvalues. Eighteen of the twenty sit at or above the average degree (those equal to it have no bar), and the energy is twice the total shortfall
-of the other two.}
+\caption{The $18$-vertex counterexample. Left: the graph, with the bridge in black and the two added edges in red. Right:
+its Laplacian eigenvalues. Sixteen of the eighteen are at or above the average degree (those equal to it have no bar), and
+the energy is twice the total shortfall of the other two.}
 \label{fig:counterexample}
 \end{figure}
 
-Ke~\cite{Ke} published counterexamples independently on 24~December 2026, a week after we found ours and before we had
-made ours public. Ke gives an infinite family of counterexamples, a family for which $\LE-2\tau$ is unbounded below, a
-$20$-vertex example built from the same two pieces as ours but joined at a different vertex, and a $19$-vertex example for the signless Laplacian, and
+Ke~\cite{Ke} published counterexamples independently on 24~December 2026, a week after we had found the
+$20$-vertex example and before we had made it public. Ke gives an infinite family of counterexamples, a family for which $\LE-2\tau$ is unbounded below, a
+$20$-vertex example built from the same two pieces but joined at a different vertex, and a $19$-vertex example for the signless Laplacian, and
 formalises all of them in Lean. Ke does not give a lower bound for the energy. By Ke's result the shortfall $2\tau-\LE$
 can be arbitrarily large, while by Corollary~\ref{cor:energies} it is at most $\tfrac23\tau$.
 
 We also checked by computer that every connected graph with at most $10$ vertices satisfies both $\LE\ge2\tau$ and
 $\QE\ge2\tau$. Ke reports the same check for the Laplacian energy on $10$ vertices. Our check used floating-point
 arithmetic and has not been formalised. It means that the smallest connected counterexample for the Laplacian energy has
-between $11$ and $20$ vertices. If we do not require the graph to be connected, then the smallest counterexample has
+between $11$ and $18$ vertices. If we do not require the graph to be connected, then the smallest counterexample has
 $11$ vertices: the disjoint union of a $5$-cycle and three copies of $K_2$ has $\LE=\tfrac{82}{11}+2\sqrt5\approx11.93$ and
 $2\tau=12$.
 \todo{An earlier run covered all $1{,}006{,}700{,}565$ connected graphs on $11$ vertices and found no failure, but its script
@@ -417,7 +430,10 @@ $\tfrac{12}7$ for $c=3$ and $\tfrac85$ for $c=4$.
 \end{question}
 
 \begin{question}
-Is the best constant the same for connected graphs?
+Is the best constant for the Laplacian energy the same for connected graphs? If components are joined by the smallest
+possible number of edges, the energy increases by at most $4$ for each edge added. By joining three copies of the
+collinearity graph of $GQ(3,9)$ and $26$ copies of $K_{28}$ in this way we get a connected graph on $1064$ vertices with
+$\LE<\tfrac{812}{495}\tau\approx1.6404\,\tau$, which is slightly above $\tfrac85\tau$.
 \end{question}
 
 \begin{question}
@@ -426,8 +442,9 @@ with fewer than $13$ vertices?
 \end{question}
 
 \begin{question}
-What is the best constant for the signless Laplacian energy? It is also between $\tfrac43$ and $\tfrac85$, and $\tfrac85$ is
-attained by a graph with only $8$ vertices.
+What is the best constant for the signless Laplacian energy? It is at least $\tfrac43$, and it is smaller than
+$\tfrac85$: the disjoint union of $13$ copies of the collinearity graph of $GQ(2,4)$ and $27$ copies of $K_{13}$ has
+$\QE=\tfrac{312}{199}\tau\approx1.568\,\tau$.
 \end{question}
 
 \begin{question}
@@ -460,6 +477,8 @@ literature again before posting our own.
 \item On 29~December, an agent proved Theorem~\ref{thm:main}, using a computer calculation for some small cases. A second
 agent refereed the proof, found no errors, and replaced it with the shorter proof in Section~\ref{sec:proof}, which needs
 no computer calculation. Claude then formalised the shorter proof in Lean.
+\item Later the same day, three more agents worked on the open questions. They found the $18$-vertex and $13$-vertex
+counterexamples and most of the results on sharpness and other matrices, but not the exact constant.
 \end{itemize}
 At each stage the author chose what to work on next, limited the time and cost of each run, and asked for the results to
 be reviewed independently.

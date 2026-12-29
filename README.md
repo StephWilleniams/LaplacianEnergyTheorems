@@ -21,6 +21,7 @@ between $\tfrac43$ and $\tfrac85$, and is open.
 | [`lean/`](lean) | Lean 4 proof of the main theorem and both corollaries |
 | [`paper/`](paper) | The paper: LaTeX source, figure and PDF |
 | [`companion/`](companion) | An interactive page that explains the results. Download `index.html` and open it in a browser |
+| [`scripts/`](scripts) | Exact checks of the examples in the paper |
 | [`notes/`](notes) | Reports written by the AI agents, kept as they were |
 | [`logs/`](logs) | Chat logs (to be added) |
 | [`TODO.md`](TODO.md) | What is left to do |
@@ -33,6 +34,7 @@ between $\tfrac43$ and $\tfrac85$, and is open.
 | Laplacian energy $\ge \tfrac43\tau$ | Lean: `LapEnergy.lapEnergy_ge` |
 | Signless Laplacian energy $\ge \tfrac43\tau$ | Lean: `LapEnergy.signlessEnergy_ge` |
 | $\tfrac43$ is best possible for general $W$ | Short written proof in the paper |
+| A connected 18-vertex graph with Laplacian energy below $2\tau$ | Short written proof, and exact arithmetic |
 | A connected 13-vertex graph with signless Laplacian energy below $2\tau$ | Exact arithmetic |
 | A graph with Laplacian energy exactly $\tfrac85\tau$ | Written proof, and exact arithmetic |
 | Connected graphs with up to 10 vertices satisfy the original conjecture | Floating-point computer search |

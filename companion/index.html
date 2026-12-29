@@ -116,7 +116,8 @@ function gq(){const P=[];for(let i=0;i<6;i++)P.push(['a',i]);for(let i=0;i<6;i++
 const tri=clique(0,12).filter(([u,v])=>Math.floor(u/4)!==Math.floor(v/4)||(u%4>=2&&v%4>=2));
 const L20=ring(12,175,200,140);
 const G=[
- {n:'The counterexample',p:[...L20,...ring(8,445,200,88,Math.PI)],e:[...tri,...clique(12,20),[0,12]]},
+ {n:'The counterexample',p:[...[0,1,2,3,4,5].map(i=>[70,50+i*60]),...[2,0,1,3,4,5].map(i=>[270,50+i*60]),...ring(6,450,170,85,Math.PI)],e:[...[0,1,2,3,4,5].flatMap(u=>[6,7,8,9,10,11].map(v=>[u,v])),[4,5],[10,11],...clique(12,18),[6,12]]},
+ {n:'20 junctions',p:[...L20,...ring(8,445,200,88,Math.PI)],e:[...tri,...clique(12,20),[0,12]]},
  {n:'The 1.6 graph',p:[...ring(27,190,200,170),...ring(9,470,70,56),...ring(9,470,200,56),...ring(9,470,330,56)],e:[...gq(),...clique(27,36),...clique(36,45),...clique(45,54)]},
  {n:'Everyone joined',p:ring(7,280,200,150,-Math.PI/2),e:clique(0,7)},
  {n:'Petersen',p:[...ring(5,280,200,170,-Math.PI/2),...ring(5,280,200,85,-Math.PI/2)],e:[0,1,2,3,4].flatMap(i=>[[i,(i+1)%5],[i,i+5],[i+5,(i+2)%5+5]])},

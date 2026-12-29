@@ -11,3 +11,5 @@ session that are not in this repository.
   (29 December 2026). Reviewed in `second-review.md`.
 - `second-review.md`: referee report on the paper draft and the extensions, by Claude Opus 5.6 (29 December 2026).
 - `exact-constant.md`: search for the exact constant, by Claude Fable 5.2 (29 December 2026). Not reviewed.
+- `small-counterexamples.md`: smallest counterexamples and connected graphs, by Claude Opus 5.6 (29 December 2026). The
+  examples used in the paper were checked again with `scripts/check_examples.py`.
