@@ -1,1 +1,75 @@
-# LaplacianEnergyTheorems
+# Laplacian Energy Theorems
+
+For every finite simple graph $G$ with adjacency matrix $A$ and vertex cover number $\tau(G)$, and every real diagonal
+matrix $W$,
+
+$$\lVert A-W\rVert_* \ \ge\ \tfrac43\,\tau(G)+\tfrac13\,\mathrm{tr}\,W .$$
+
+The constant $\tfrac43$ is best possible in this inequality. As a consequence, the Laplacian energy and the signless
+Laplacian energy of every graph are at least $\tfrac43\,\tau(G)$.
+
+This replaces a conjecture with constant $2$, which is false. The best constant for the Laplacian energy itself is
+between $\tfrac43$ and $\tfrac85$, and is open.
+
+> **Status: working draft.** The theorem is checked in Lean. The paper is unfinished, and no human expert has reviewed
+> it. The literature check is still under way.
+
+## What is here
+
+| Folder | Contents |
+| --- | --- |
+| [`lean/`](lean) | Lean 4 proof of the main theorem and both corollaries |
+| [`paper/`](paper) | The paper: LaTeX source, figure and PDF |
+| [`companion/`](companion) | An interactive page that explains the results. Download `index.html` and open it in a browser |
+| [`notes/`](notes) | Reports written by the AI agents, kept as they were |
+| [`logs/`](logs) | Chat logs (to be added) |
+| [`TODO.md`](TODO.md) | What is left to do |
+
+## What has been checked
+
+| Claim | How it was checked |
+| --- | --- |
+| Main theorem, every graph and every real diagonal $W$ | Lean: `LapEnergy.traceNorm_ge` |
+| Laplacian energy $\ge \tfrac43\tau$ | Lean: `LapEnergy.lapEnergy_ge` |
+| Signless Laplacian energy $\ge \tfrac43\tau$ | Lean: `LapEnergy.signlessEnergy_ge` |
+| $\tfrac43$ is best possible for general $W$ | Short written proof in the paper |
+| A graph with Laplacian energy exactly $\tfrac85\tau$ | Written proof, and exact arithmetic |
+| Connected graphs with up to 11 vertices satisfy the original conjecture | Floating-point computer search |
+
+The Lean file uses no `sorry` and only the three standard axioms (`propext`, `Classical.choice`, `Quot.sound`).
+
+## Checking the Lean proof
+
+Install [elan](https://github.com/leanprover/elan), then:
+
+```bash
+cd lean
+lake exe cache get
+lake build
+```
+
+The build prints the axioms used by each theorem.
+
+## Building the paper
+
+```bash
+cd paper
+python3 figures/counterexample.py   # needs numpy and matplotlib
+pdflatex main && pdflatex main && pdflatex main
+```
+
+In the paper, orange text with a line in the margin was first drafted by Claude, and black text was first drafted by the
+author. Blue notes are reminders and prompts. Set `\showtodosfalse` to hide the to-do notes.
+
+## Who did what
+
+Stephen Williams directed the project. Claude (Anthropic) produced the proofs, the counterexample, the Lean code and
+the first draft of most of the text.
+
+Wangchaohong Ke independently disproved the original conjecture, and published first:
+[doi:10.5281/zenodo.25621230](https://doi.org/10.5281/zenodo.25621230). The conjecture is entry 40 in Table 1 of
+T. Cazenave, [arXiv:2611.03879](https://arxiv.org/abs/2611.03879).
+
+## Licence
+
+Code: [Apache 2.0](LICENSE). Text and figures: [CC BY 4.0](LICENSE-text.md).

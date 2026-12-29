@@ -1,0 +1,472 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage[pdftex,color]{changebar}
+\usepackage[colorlinks=true]{hyperref}
+
+% ---------------------------------------------------------------------------
+% Who drafted what.  Colour and margin line = first drafted by Claude.
+% Black, no margin line = first drafted by the author.  Later edits do not
+% change the colour.
+% ---------------------------------------------------------------------------
+\definecolor{aidraft}{HTML}{A8482A}   % darkened orange, readable on white
+\definecolor{todoink}{HTML}{1F5FA8}
+\hypersetup{linkcolor=todoink,citecolor=todoink,urlcolor=todoink}
+\setlength{\changebarwidth}{1.6pt}
+\setlength{\changebarsep}{10pt}
+\cbcolor{aidraft}
+\newenvironment{ai}{\par\color{aidraft}\cbstart}{\cbend\par}
+\newcommand{\aitext}[1]{{\color{aidraft}#1}}
+
+% Notes to ourselves.  Change \showtodostrue to \showtodosfalse to hide them.
+\newif\ifshowtodos \showtodostrue
+\newcommand{\todo}[2][To do]{\ifshowtodos{\sffamily\small\color{todoink}[\textbf{#1:} #2]}\fi}
+\newenvironment{prompts}[1][Prompts for Steve]
+  {\par\medskip\sffamily\small\color{todoink}\noindent\textbf{#1}
+   \begin{itemize}[leftmargin=1.4em,itemsep=2pt,topsep=3pt]}
+  {\end{itemize}\medskip}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{question}{Question}
+
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\LE}{\operatorname{LE}}
+\newcommand{\QE}{\operatorname{QE}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\nuc}[1]{\lVert #1\rVert_{*}}
+
+\title{\aitext{A sharp trace-norm bound for graphs\\ and the Laplacian energy conjecture}%
+\thanks{\textbf{Colour key.} Text in \aitext{orange, with a line in the margin}, was first drafted by
+Claude, an AI model made by Anthropic. Text in black was first drafted by the author. The colour records
+who wrote the first draft, not who edited it: both kinds of text were revised by both.}}
+\author{Stephen Williams\\
+\small Department of Applied Mathematics, University of California, Merced}
+\date{Working draft, 29 December 2026}
+
+\pdfstringdefDisableCommands{\def\aitext#1{#1}}
+\begin{document}
+\maketitle
+
+\begin{center}
+\small \aitext{Orange with a margin line: first drafted by Claude.}\quad Black: first drafted by the author.
+\end{center}
+
+\todo{Email, ORCID, and permission to use the UC Merced affiliation for this work.}
+
+\begin{abstract}
+\begin{ai}
+Let $G$ be a finite simple graph with adjacency matrix $A$ and vertex cover number $\tau(G)$. We prove that
+$\nuc{A-W}\ge \tfrac43\,\tau(G)+\tfrac13\tr W$ for every real diagonal matrix $W$, and that the constant
+$\tfrac43$ cannot be improved. It follows that the Laplacian and signless Laplacian energies of every graph are
+at least $\tfrac43\,\tau(G)$. A recent, automatically generated conjecture asked for $2\tau(G)$ in the Laplacian
+case. That is false, as we and, independently, Ke found. The best constant for the Laplacian energy lies between
+$\tfrac43$ and $\tfrac85$. The main theorem and both corollaries are formalised in Lean~4. Most of the
+mathematics was produced by AI models directed by the author, and we describe how.
+\end{ai}
+\end{abstract}
+
+\section{\aitext{The result in plain language}}
+\begin{ai}
+Picture a network of junctions joined by roads. We want to post guards at junctions so that every road has a guard
+at one end or the other. The smallest number of guards that will do is called the \emph{vertex cover number},
+$\tau$. For a large network this number is very hard to compute.
+
+A network also has a list of characteristic numbers, its \emph{Laplacian eigenvalues}. They behave a little like
+the natural frequencies of a drum: they describe how something would vibrate, or spread, across the network. They
+are quick to compute. Their average is always the average number of roads per junction. The \emph{Laplacian
+energy} adds up how far each eigenvalue lies from that average.
+
+These two quantities look unrelated. One is about placing guards, and the other is about vibrations. This paper is
+about how small the energy can be if we know the number of guards.
+
+\begin{itemize}[leftmargin=1.4em]
+\item \textbf{The guess.} A computer-generated conjecture said the energy is always at least $2$ times the number
+of guards.
+\item \textbf{The guess is wrong.} There is a network with $20$ junctions that needs $16$ guards but has energy of
+about $31.66$, just below $32$.
+\item \textbf{What is true.} The energy is always at least $\tfrac43$ times the number of guards, for every
+network.
+\item \textbf{What is not known.} The best multiplier is somewhere between $\tfrac43$ and $1.6$.
+\end{itemize}
+
+\textbf{How the proof works.} We take the network apart. At each step we remove one carefully chosen junction and
+all of its neighbours, and post guards on the neighbours. We then have to show that the energy pays for them: it
+must drop by at least $\tfrac43$ for each guard posted. The choice of junction makes this work. After some algebra,
+what is left over at each step is a sum of squares, which can never be negative. Repeating this until nothing is
+left gives the bound.
+\end{ai}
+
+\todo{Steve: does this read well to a friend outside maths? Mark anything that loses you.}
+
+\section{\aitext{Results}}
+\begin{ai}
+Throughout, $G$ is a finite simple graph with $n$ vertices, $m$ edges, adjacency matrix $A$ and degree matrix $D$.
+Its independence number is $\alpha$, and its vertex cover number is $\tau=n-\alpha$. We write $\nuc{X}$ for the
+trace norm of a symmetric matrix, that is, the sum of the absolute values of its eigenvalues. With $L=D-A$ and
+$Q=D+A$, the Laplacian and signless Laplacian energies are
+\[
+  \LE(G)=\nuc{L-\tfrac{2m}{n}I},\qquad \QE(G)=\nuc{Q-\tfrac{2m}{n}I}.
+\]
+The Laplacian energy was introduced by Gutman and Zhou~\cite{GutmanZhou}.
+
+For the ordinary graph energy, Kumar and Pragada~\cite{KumarPragada} proved $\nuc{A}\ge 2\tau$, which had been
+conjectured by Fajtlowicz~\cite{Fajtlowicz}. Cazenave~\cite{Cazenave} lists the Laplacian analogue,
+$\LE(G)\ge 2\tau$ for connected $G$, among automatically generated statements that resisted several AI systems
+(Table~1, entry~40).
+
+\begin{theorem}\label{thm:main}
+For every finite simple graph $G$ and every real diagonal matrix $W$,
+\begin{equation}\label{eq:main}
+  \nuc{A-W}\;\ge\;\tfrac43\,\tau(G)+\tfrac13\tr W .
+\end{equation}
+\end{theorem}
+
+\begin{corollary}\label{cor:energies}
+For every finite simple graph, $\LE(G)\ge\tfrac43\tau(G)$ and $\QE(G)\ge\tfrac43\tau(G)$.
+\end{corollary}
+\begin{proof}
+With $c=2m/n$, we have $L-cI=-(A-W)$ for $W=D-cI$, and $Q-cI=A-W$ for $W=cI-D$. Both choices of $W$ have trace
+zero.
+\end{proof}
+
+\begin{proposition}\label{prop:sharp}
+The constant $\tfrac43$ in Theorem~\ref{thm:main} is best possible, even for diagonal matrices of trace zero.
+\end{proposition}
+\begin{proof}
+Let $a$ be even and let $G$ be the disjoint union of $K_a$ and $a/2$ copies of $K_2$. Put $W=-I$ on $K_a$ and $W=I$
+on the copies of $K_2$, so $\tr W=0$. On $K_a$ the matrix $A-W$ is the all-ones matrix, with trace norm $a$. On
+each $K_2$ its eigenvalues are $0$ and $-2$. Hence $\nuc{A-W}=2a$, while $\tau(G)=\tfrac32a-1$. The ratio tends to
+$\tfrac43$ as $a\to\infty$.
+\end{proof}
+
+This does not make $\tfrac43$ sharp for the Laplacian energy, because the matrix $W$ in the proof is not of the form
+$D-cI$. For the Laplacian energy itself we know only an upper bound on the constant.
+
+\begin{proposition}\label{prop:eightfifths}
+There is a graph on $54$ vertices with $\LE(G)=\tfrac85\tau(G)$.
+\end{proposition}
+\begin{proof}
+Let $H$ be the collinearity graph of the generalised quadrangle $GQ(2,4)$: it has $27$ vertices, is $10$-regular,
+has $\alpha=6$, and has Laplacian eigenvalues $0$, $9$ (twenty times) and $15$ (six times). Take $G$ to be the
+disjoint union of $H$ and three copies of $K_9$. The average degree is $9$. The contribution of $H$ to the energy is
+$9+20\cdot0+6\cdot6=45$, and each $K_9$ contributes $9$, so $\LE(G)=72$. Also $\tau(G)=21+3\cdot8=45$.
+\end{proof}
+\end{ai}
+
+\todo{Literature check is running. Confirm that Theorem~\ref{thm:main} is new before claiming it.}
+
+\section{\aitext{Proof of the main theorem}}\label{sec:proof}
+\begin{ai}
+Matrices are real and symmetric, and $Z[S]$ is the principal submatrix of $Z$ on the index set $S$. For symmetric
+$X$ the spectral theorem gives positive semidefinite (PSD) matrices $M=X^+$ and $N=X^-$ with $X=M-N$ and $MN=0$, and
+then $\nuc X=2\tr X^+-\tr X$. Applying this to $X=W-A$ shows that \eqref{eq:main} is equivalent to
+\begin{equation}\label{eq:plus}
+  \tr(P-A)^+\;\ge\;\tfrac23\,\tau(G)+\tfrac23\tr P\qquad\text{for every real diagonal }P=\operatorname{diag}(p_u).
+\end{equation}
+
+\begin{lemma}\label{lem:min}
+If $X=R-R'$ with $R,R'$ PSD, then $\tr X^+\le\tr R$.
+\end{lemma}
+\begin{proof}
+Let $\Pi$ be the orthogonal projector onto the range of $X^+$. Then
+$\tr X^+=\tr(\Pi X)=\tr(\Pi R)-\tr(\Pi R')\le\tr(\Pi R)\le\tr R$.
+\end{proof}
+
+\begin{lemma}\label{lem:cs}
+Let $Z$ be PSD, $v$ an index, $S$ a set of indices not containing $v$, and $z=Z[S,v]$. If $\delta>0$ and
+$\delta\ge Z_{vv}$, then $Z[S]-zz^{\mathsf T}/\delta$ is PSD.
+\end{lemma}
+\begin{proof}
+For $x$ supported on $S$, the Cauchy--Schwarz inequality for the form $Z$ gives
+$(x^{\mathsf T}z)^2=(x^{\mathsf T}Ze_v)^2\le Z_{vv}\,x^{\mathsf T}Zx\le\delta\,x^{\mathsf T}Z[S]x$.
+\end{proof}
+
+\paragraph{Set-up.} Let $X=P-A$, $M=X^+$, $N=X^-$ and $\delta_u=\max(M_{uu},N_{uu})$. Fix a vertex $v$ with $d\ge1$
+neighbours. Let $S$ be the set of non-neighbours of $v$ other than $v$ itself, and write
+\[
+ \mu=M_{vv},\quad \nu=N_{vv},\quad \delta=\delta_v,\quad \xi=M[S,v],\quad t_u=-M_{uv}\ \ (u\sim v).
+\]
+Since $M-N=X$, we have $M_{uu}-N_{uu}=p_u$, $N_{uv}=1-t_u$ for $u\sim v$, and $N[S,v]=\xi$. Also $\delta>0$, since
+otherwise the rows of $M$ and $N$ at $v$ would vanish. The entry $(MN)_{vv}=0$ reads
+\begin{equation}\label{eq:s}
+  s:=\sum_{u\sim v}t_u(1-t_u)=\mu\nu+|\xi|^2 ,
+\end{equation}
+so $s/\delta\ge\min(\mu,\nu)$ and $|\xi|^2/\delta=s/\delta-\min(\mu,\nu)$.
+
+\begin{lemma}\label{lem:delete}
+$\tr X^+\ge\tr(X[S])^+ +\sum_{u\in N[v]}M_{uu}+|\xi|^2/\delta$.
+\end{lemma}
+\begin{proof}
+$X[S]=(M[S]-\xi\xi^{\mathsf T}/\delta)-(N[S]-\xi\xi^{\mathsf T}/\delta)$, and both terms are PSD by
+Lemma~\ref{lem:cs}. By Lemma~\ref{lem:min}, $\tr(X[S])^+\le\sum_{u\in S}M_{uu}-|\xi|^2/\delta$.
+\end{proof}
+
+\begin{proposition}\label{prop:local}
+If $\delta_u\ge\delta_v$ for every neighbour $u$ of $v$, then
+\[
+ T_v:=\sum_{u\in N[v]}\bigl(M_{uu}-\tfrac23p_u\bigr)+\frac{|\xi|^2}{\delta}-\tfrac23d\;\ge\;0 .
+\]
+\end{proposition}
+\begin{proof}
+\emph{Step 1.} Splitting $s/\delta$ into two thirds and one third, and using $s/\delta\ge\min(\mu,\nu)$ in the last
+third,
+\[
+ \mu-\tfrac23(\mu-\nu)+\frac{|\xi|^2}{\delta}
+ \ge\tfrac13\mu+\tfrac23\nu-\tfrac23\min(\mu,\nu)+\tfrac23\frac s\delta\ge\frac\delta3+\tfrac23\frac s\delta .
+\]
+Therefore
+\begin{equation}\label{eq:step1}
+ T_v\ge\frac\delta3+\sum_{u\sim v}\Bigl[M_{uu}-\tfrac23(1+p_u)+\tfrac23\,\frac{t_u(1-t_u)}\delta\Bigr].
+\end{equation}
+
+\emph{Step 2.} By Lemma~\ref{lem:cs}, $M_{uu}\ge t_u^2/\delta$ and $N_{uu}\ge(1-t_u)^2/\delta$. As
+$\delta_u\ge\delta$, we also have $M_{uu}\ge\delta$ if $p_u\ge0$ and $M_{uu}\ge\delta+p_u$ if $p_u<0$.
+
+\emph{Step 3: neighbours with $p_u<0$.} Average the bounds $t_u^2/\delta$, $\;\delta+p_u$ and
+$p_u+(1-t_u)^2/\delta$ for $M_{uu}$. The bracket in \eqref{eq:step1} is at least
+\[
+ \frac{t_u^2+(1-t_u)^2+2t_u(1-t_u)}{3\delta}+\frac\delta3-\frac23=\frac{(\delta-1)^2}{3\delta}\ge0 .
+\]
+
+\emph{Step 4: neighbours with $p_u\ge0$.} Let $B$ be the set of these and $k=|B|$. If $k=0$ we are done. Otherwise
+put $\Sigma=\sum_BM_{uu}$, $p=\sum_Bp_u$, $\rho=\frac1k\sum_Bt_u$ and $V=\sum_B(t_u-\rho)^2$. Then
+\begin{align*}
+ \text{(i)}\quad&\Sigma\ge k\delta, &
+ \text{(ii)}\quad&\Sigma\ge p+\frac{k(1-\rho)^2+V}\delta, &
+ \text{(iii)}\quad&\Sigma\ge\Bigl(1-\frac1k\Bigr)p+\frac{k\rho^2+V}\delta .
+\end{align*}
+The first two follow from Step~2. For (iii), let $J$ be the all-ones matrix on $B$. Then
+$\Sigma=\tr(\frac1kJM[B])+\tr((I-\frac1kJ)M[B])$. The first term is at least $k\rho^2/\delta$ by
+Lemma~\ref{lem:cs}. In the second, $M[B]=X[B]+N[B]$. The part from $X[B]$ is
+$p-\frac1k(p-2e(B))\ge(1-\frac1k)p$, where $e(B)$ is the number of edges inside $B$. The part from $N[B]$ is at least
+$V/\delta$, again by Lemma~\ref{lem:cs}.
+
+Add $\frac{k-1}{3k}$(i), $\frac{k+1}{3k}$(ii) and $\frac13$(iii). The weights sum to $1$ and $p$ gets the coefficient
+$\frac23$. Since $\sum_Bt_u(1-t_u)=k\rho(1-\rho)-V$, the part of \eqref{eq:step1} made up of $\delta/3$ and the terms
+in $B$ is at least
+\[
+ \frac{k(\delta-1)^2+(\rho-1)^2+V/k}{3\delta}\;\ge\;0 . \qedhere
+\]
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+We prove \eqref{eq:plus} by induction on the number of vertices. If $u$ is isolated, then
+$M_{uu}\ge\max(p_u,0)\ge\frac23p_u$, and Lemma~\ref{lem:min} gives
+$\tr X^+\ge M_{uu}+\tr(X[V\setminus u])^+$. Deleting $u$ does not change $\tau$, so the claim follows by induction.
+
+If no vertex is isolated, choose $v$ minimising $\delta_u$ over all vertices. Lemma~\ref{lem:delete}, the induction
+hypothesis for $G[S]$ and Proposition~\ref{prop:local} give
+\[
+ \tr X^+\ge\tfrac23\bigl(\tau(G[S])+d\bigr)+\tfrac23\tr P+T_v\ge\tfrac23\bigl(\tau(G[S])+d\bigr)+\tfrac23\tr P .
+\]
+The neighbours of $v$ together with a vertex cover of $G[S]$ cover $G$, so $\tau(G)\le\tau(G[S])+d$.
+\end{proof}
+
+The proof removes a vertex and its neighbours, as Kumar and Pragada do for $\nuc A$, but it does not use their
+theorem.
+\end{ai}
+
+\section{\aitext{Counterexamples to the original conjecture}}
+\begin{ai}
+Take the complete tripartite graph $K_{4,4,4}$, add one edge inside each of its three parts, and join it by a single
+edge to a $K_8$. The result is connected and has $20$ vertices, $80$ edges, average degree $8$ and $\alpha=4$. Its
+energy is about $31.66$, below $2\tau=32$ (Figure~\ref{fig:counterexample}).
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\linewidth]{figures/counterexample.pdf}
+\caption{\aitext{The $20$-vertex counterexample. Left: the graph, with the bridge in black. Right: its Laplacian
+eigenvalues. Eighteen of the twenty sit at or above the average degree (those equal to it have no bar), and the energy is twice the total shortfall
+of the other two.}}
+\label{fig:counterexample}
+\end{figure}
+
+Ke~\cite{Ke} independently published counterexamples on 24~December 2026, a week after we found ours and before we had
+made ours public. Ke's work goes further than ours in this direction. It contains an infinite family, a family for
+which $\LE-2\tau$ is unbounded below, a $20$-vertex example made of the same two pieces, and a $19$-vertex example for
+the signless Laplacian, all formalised in Lean. It does not give a lower bound for the energy. The two results fit
+together: Ke shows that the shortfall $2\tau-\LE$ can be arbitrarily large, and Corollary~\ref{cor:energies} shows that
+it is never more than $\tfrac23\tau$.
+
+We also checked by computer that every connected graph with at most $11$ vertices satisfies both $\LE\ge2\tau$ and
+$\QE\ge2\tau$. The smallest connected counterexample therefore has between $12$ and $20$ vertices in the Laplacian
+case, and between $12$ and $19$ in the signless case. This is a floating-point computation and is not formalised.
+\end{ai}
+
+\todo{Update the ranges if the agent on smallest counterexamples improves them.}
+
+\section{\aitext{What Lean checks}}
+\begin{ai}
+The file \texttt{lean/FourThirds.lean} proves three statements for every finite simple graph:
+\begin{center}
+\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Lean name & Statement\\
+\midrule
+\texttt{traceNorm\_ge} & Theorem~\ref{thm:main}, for every real diagonal $W$\\
+\texttt{lapEnergy\_ge} & $\LE(G)\ge\frac43(n-\alpha(G))$\\
+\texttt{signlessEnergy\_ge} & $\QE(G)\ge\frac43(n-\alpha(G))$\\
+\bottomrule
+\end{tabular}
+\end{center}
+It uses Lean~4.36.0 and Mathlib, contains no \texttt{sorry}, and depends only on Lean's three standard axioms. The
+graph, its Laplacian, its independence number and the eigenvalues are Mathlib's own definitions.
+
+Lean does \emph{not} check Propositions~\ref{prop:sharp} and~\ref{prop:eightfifths}, the search over small graphs, or
+that these results are new. A reader who wants to rely on the formal proof should read the definitions and the three
+statements, which are about twenty lines.
+\end{ai}
+
+\section{\aitext{Open questions}}
+\begin{ai}
+\begin{question}
+What is the largest constant $\lambda^*$ with $\LE(G)\ge\lambda^*\tau(G)$ for every graph? We know
+$\tfrac43\le\lambda^*\le\tfrac85$.
+\end{question}
+
+\begin{question}
+Is $\lambda^*=\tfrac85$? If it is, then every graph $H$ with $n$ vertices, $m$ edges and Laplacian eigenvalues $\mu_i$
+must satisfy
+\[
+  \sum_i|\mu_i-9|\;\ge\;\tfrac85\,\tau(H)+\tfrac{19}{45}\,(2m-9n).
+\]
+One graph that fails this would show that $\lambda^*<\tfrac85$. The inequality holds for all $2703$ graphs we tried.
+\end{question}
+
+\begin{question}
+Is the best constant the same for connected graphs?
+\end{question}
+
+\begin{question}
+What are the smallest connected counterexamples to $\LE\ge2\tau$ and to $\QE\ge2\tau$?
+\end{question}
+
+\begin{question}
+Which graphs do satisfy $\LE(G)\ge2\tau(G)$? It holds for regular graphs, by the theorem of Kumar and Pragada, and for
+bipartite graphs.
+\end{question}
+\end{ai}
+
+\todo{Three agents are working on these. Add what survives review.}
+
+\section{\aitext{How the result was developed}}
+\begin{ai}
+This is an outline of the working conversations. The full logs will be in the repository.
+\begin{itemize}[leftmargin=1.4em]
+\item \textbf{The request.} The author asked Claude to solve a major open problem. Claude said it could not, and
+offered to look for a small one.
+\item \textbf{Choosing a problem.} Erd\H{o}s problems were set aside as too crowded. A first candidate, about an integer
+sequence, turned out to be routine and was dropped. Claude then picked entry~40 of Cazenave's list.
+\item \textbf{First progress.} The conjecture was proved for bipartite and regular graphs.
+\item \textbf{The disproof (by 17 December).} An agent working on the general case found the $20$-vertex
+counterexample. It was checked in exact arithmetic and in Lean, and two further AI reviews compared the Lean statement
+with the conjecture.
+\item \textbf{A weaker bound (17--18 December).} An agent proved $\LE\ge\frac{12}{11}\tau$ and proposed
+Theorem~\ref{thm:main} as a conjecture. Another agent reviewed the proof.
+\item \textbf{Partial proof (18 December).} The conjecture was reduced to an inequality at a single vertex, and proved
+for some sparse graphs. Work paused there.
+\item \textbf{Ke's preprint (24 December).} Ke published independent counterexamples. We found them on 29~December,
+while checking the literature before posting.
+\item \textbf{The $\frac43$ theorem (29 December).} An agent proved Theorem~\ref{thm:main} with a computer-assisted
+step. A second agent, acting as referee, confirmed it and found the short proof in Section~\ref{sec:proof}. Claude then
+formalised that proof in Lean.
+\end{itemize}
+The author chose the direction at each stage, set limits on time and cost, asked for independent reviews, and
+decided when to stop.
+\end{ai}
+
+\todo{Check every line of this against the chat logs once they are exported.}
+
+\section{\aitext{Planning, files and the repository}}
+\begin{ai}
+\begin{itemize}[leftmargin=1.4em]
+\item The project was run from a chat, not from a repository. Each agent received a written brief with a goal, what was
+already known, what had failed, a time limit and the file it had to produce.
+\item Agents passed results to each other as Markdown reports. Every report had to separate what was proved from what
+was only supported by numerics, and to list failed approaches.
+\item New proofs went to a reviewer that saw the finished argument and not how it was found.
+\item This was fragile. Runs were cut off by usage limits and by a restart, and files made in one chat could not be
+opened from the next, so part of the record had to be recovered from the conversation itself.
+\item The repository was made at the end. It holds the Lean project, this paper, the agents' reports, the logs and an
+interactive companion page. Its address is\\
+\url{https://github.com/StephWilleniams/LaplacianEnergyTheorems}.
+\end{itemize}
+\end{ai}
+
+\begin{prompts}[Optional additions from Steve]
+\item What would you set up differently next time: a repo from day one, a planning file, fixed review stages?
+\item When did you feel in control of the project, and when did you not?
+\end{prompts}
+
+\section{The state of research}
+\begin{prompts}[Prompts for Steve: opinion, about one page]
+\item Your one-sentence position. If a reader remembers one thing, what should it be?
+\item You are an applied mathematician who got a theorem in a field you do not work in. Is that good for mathematics?
+\item Answers now arrive before understanding. What was lost here, and what was gained?
+\item ``Math 1.0'' and ``Math 2.0'' are Tao's terms (thread of 6 October 2026). Which part do you agree with, and where do
+you differ? Read the whole thread and his ICM essay first.
+\item Tao argues that authors should be able to give a clear expert talk on a result before publishing it. Could you?
+Should this paper exist by that standard? Answer it directly.
+\item What should journals, repositories and hiring committees do with work like this?
+\item What does this change for early-career researchers, including you?
+\end{prompts}
+\todo{Tao sources to read before citing: \emph{Mathematics in the age of AI} (arXiv:2608.16753); his posts of
+2 September and 6 October 2026. Claude has only seen summaries of the essay and the 2 September post, and only the
+first part of the 6 October thread.}
+
+\section{Author reflections}
+\begin{prompts}[Prompts for Steve: first person, two to four short paragraphs]
+\item \textbf{Background.} Your field, and how far it is from spectral graph theory.
+\item \textbf{The path.} What did you ask for first, and why? What did you expect to happen?
+\item \textbf{What you can vouch for.} Which steps of Section~\ref{sec:proof} have you followed yourself? Where do you
+rely on Lean, and where on AI review?
+\item \textbf{Choosing a machine-made problem.} You were worried about taking problems from people. This one came from a
+list of automatically generated conjectures. Then you found out that Ke had been working on it too. How did that feel,
+and what does it do to the argument? We do not know when Ke started, only that the work appeared on 24~December.
+\item \textbf{Unequal access.} The strongest model costs twice as much per token as the next one, and it used up your
+weekly limit partway through. Who can and cannot do this kind of work?
+\item \textbf{Surprise.} What surprised you most? Was anything uncomfortable about putting your name on it?
+\end{prompts}
+
+\section{\aitext{Use of AI}}
+\begin{ai}
+The theorem, its proof, the counterexample, the Lean code, the figures and the text marked in orange were first
+produced by Claude. The models were Claude Fable~5.2, which found the counterexample and the first proof of
+Theorem~\ref{thm:main}, and Claude Opus, which reviewed the proofs, found the short proof and wrote the Lean file. The
+proofs were reviewed by separate AI agents. No human expert has reviewed them. The author directed the work and takes
+responsibility for the paper.
+
+Usage was not recorded throughout. Two of the runs on 29~December reported their totals: about $263{,}000$ tokens for
+the first proof of Theorem~\ref{thm:main}, and about $166{,}000$ for the review that found the short one.
+\end{ai}
+
+\todo{Confirm from the logs which Opus version was used before 21 December, when Opus 5.6 was released.}
+\todo[After first draft]{Ask Gemini 4 Neon to review the full text, record its comments in \texttt{notes/}, and
+describe the outcome here.}
+
+\begin{thebibliography}{9}
+\bibitem{Cazenave} T.~Cazenave, \emph{Lemmas and conjectures in spectral graph theory}, arXiv:2611.03879v2 (2026).
+\bibitem{Fajtlowicz} S.~Fajtlowicz, \emph{On conjectures of Graffiti}, Discrete Math. \textbf{72} (1988), 113--118.
+\bibitem{GutmanZhou} I.~Gutman and B.~Zhou, \emph{Laplacian energy of a graph}, Linear Algebra Appl. \textbf{414}
+(2006), 29--37.
+\bibitem{Ke} W.~Ke, \emph{Unbounded and small-order disproofs of the Laplacian and signless Laplacian
+energy--independence number conjectures, formally verified in Lean~4}, preprint (2026),
+\href{https://doi.org/10.5281/zenodo.25621230}{doi:10.5281/zenodo.25621230}.
+\bibitem{KumarPragada} H.~Kumar and S.~Pragada, \emph{Energy and independence number}, arXiv:2607.19817 (2026).
+\end{thebibliography}
+
+\end{document}

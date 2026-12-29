@@ -1,0 +1,9 @@
+# Agent reports
+
+These are working documents written by AI agents and kept as they were. They mention folders and files from the working
+session that are not in this repository.
+
+- `four-thirds-first-proof.md`: the first proof of the main theorem, by Claude Fable 5.2 (29 December 2026). It includes a
+  computer-assisted step that is no longer needed, and the reformulation used in the open questions.
+- `four-thirds-review-and-proof.md`: the referee report by Claude Opus 5.6 (29 December 2026). Section 2 is the short
+  proof used in the paper and in Lean.

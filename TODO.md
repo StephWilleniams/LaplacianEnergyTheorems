@@ -1,0 +1,19 @@
+# To do
+
+## Before posting
+- [ ] Finish the literature check: is the main theorem new?
+- [ ] Steve: draft the opinion and reflections sections from the prompts
+- [ ] Steve: read the proof (Section 3) and the Lean statements
+- [ ] Steve and Claude: revise those sections together
+- [ ] Read Tao's essay and posts in full before citing them
+- [ ] Export the chat logs, remove personal details, add them to `logs/`
+- [ ] Check the timeline and the model versions against the logs
+- [ ] After the first full draft: ask Gemini 4 Neon to review it, save its comments in `notes/`, describe this in the paper
+- [ ] Contact Cazenave and Ke
+- [ ] Hexagon: ORCID, TeX source, Lean file as an ancillary file
+
+## Open mathematics
+- [ ] The exact constant for the Laplacian energy, between 4/3 and 8/5
+- [ ] The smallest connected counterexamples
+- [ ] The constant for connected graphs
+- [ ] Which graphs satisfy the original conjecture
