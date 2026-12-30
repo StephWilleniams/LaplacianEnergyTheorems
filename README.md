@@ -10,8 +10,8 @@ Laplacian energy of every graph are at least $\tfrac43\,\tau(G)$.
 
 This replaces a conjecture with constant $2$, which is false.
 
-For the Laplacian energy alone, a longer, computer-assisted proof improves $\tfrac43$ to $\tfrac75$. This proof has not
-been checked in Lean. The best constant is between $\tfrac75$ and $\tfrac85$, and is open.
+For the Laplacian energy alone, a longer, computer-assisted proof improves $\tfrac43$ to $\tfrac{36}{25}=1.44$. This proof has not
+been checked in Lean. The best constant is between $\tfrac{36}{25}$ and $\tfrac85$, and is open.
 
 For graphs of bounded average degree, another computer-assisted proof gives better constants. For example, the constant is
 $\tfrac{12}7$ for average degree at most 3.59, $\tfrac85$ for at most 4.77, and $\tfrac{36}{25}$ for at most 9.96. This has not been
@@ -28,10 +28,12 @@ been checked in Lean.
 | Folder | Contents |
 | --- | --- |
 | [`lean/`](lean) | Lean 4 proof of the main theorem and both corollaries |
-| [`seven-fifths/`](seven-fifths) | Proof that the Laplacian energy is at least $\tfrac75\tau$, its certificates, two checkers and the referee report |
+| [`all-graphs/`](all-graphs) | Proof that the Laplacian energy is at least $\tfrac{36}{25}\tau$, its certificate, two checkers and the referee report |
 | [`bounded-degree/`](bounded-degree) | Proof of the bounds for average degree at most 13.98, the certificates, two checkers and the referee report |
 | [`large-degree/`](large-degree) | Proof that the best constant tends to $\tfrac{12}7$ as the average degree grows, and the referee report |
 | [`regular-graphs/`](regular-graphs) | Evidence that the best constant is $\tfrac85$: results on unions of regular graphs, and the search for a smaller ratio |
+| [`vertex-bonus/`](vertex-bonus) | A conjecture for all diagonal matrices, and weaker statements that we can prove. Not reviewed |
+| [`seven-fifths/`](seven-fifths) | An earlier and weaker bound, kept as part of the record |
 | [`paper/`](paper) | The paper: LaTeX source, figure and PDF |
 | [`companion/`](companion) | An interactive page that explains the results. Download `index.html` and open it in a browser |
 | [`scripts/`](scripts) | Exact checks of the examples in the paper |
@@ -46,7 +48,7 @@ been checked in Lean.
 | Main theorem, every graph and every real diagonal $W$ | Lean: `LapEnergy.traceNorm_ge` |
 | Laplacian energy $\ge \tfrac43\tau$ | Lean: `LapEnergy.lapEnergy_ge` |
 | Signless Laplacian energy $\ge \tfrac43\tau$ | Lean: `LapEnergy.signlessEnergy_ge` |
-| Laplacian energy $\ge \tfrac75\tau$ | Written proof with exact computer checks, reviewed by a separate AI agent. **Not in Lean** |
+| Laplacian energy $\ge \tfrac{36}{25}\tau$ | Written proof with exact computer checks, reviewed by a separate AI agent. **Not in Lean** |
 | Better constants for average degree at most 13.98 | Written proof with exact computer checks, reviewed by a separate AI agent. **Not in Lean** |
 | The best constant tends to $\tfrac{12}7$ for large average degree | Written proof, reviewed by a separate AI agent. **Not in Lean** |
 | $\tfrac43$ is best possible for general $W$ | Short written proof in the paper |
@@ -69,16 +71,18 @@ lake build
 
 The build prints the axioms used by each theorem.
 
-## Checking the 7/5 certificates
+## Checking the certificates
 
-This needs only Python 3, and takes under a minute:
+These need Python 3 and NumPy, and take about a minute:
 
 ```bash
-python3 seven-fifths/verify.py              # written by the author of the proof
-python3 seven-fifths/check_independent.py   # written by the referee from the text of the proof
+cd all-graphs
+python3 check.py multipliers.txt boxes.tree               # written by the author of the proof
+python3 check_independent.py multipliers.txt boxes.tree   # written by the referee from the text of the proof
 ```
 
-These check the inequalities that the written proof relies on. They do not check the rest of the proof.
+They check the inequalities that the written proof relies on. They do not check the rest of the proof. The folder
+`bounded-degree` has similar programs.
 
 ## Building the paper
 

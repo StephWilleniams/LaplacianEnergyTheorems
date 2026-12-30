@@ -72,7 +72,7 @@ $\nuc{A-W}\ge \tfrac43\,\tau(G)+\tfrac13\tr W$ for every real diagonal matrix $W
 $\tfrac43$ cannot be improved. It follows that the Laplacian and signless Laplacian energies of every graph are
 at least $\tfrac43\,\tau(G)$. A recent, automatically generated conjecture proposed the larger bound $2\tau(G)$ for
 the Laplacian energy, which was disproved independently by Ke and by us. For the Laplacian energy alone we improve
-$\tfrac43$ to $\tfrac75$, with a proof that relies on exact computer calculations, and we show that the best constant is at most
+$\tfrac43$ to $\tfrac{36}{25}$, with a proof that relies on exact computer calculations, and we show that the best constant is at most
 $\tfrac85$. For graphs of average degree at most $4.77$ we prove the bound with $\tfrac85$, and as the average degree tends to
 infinity the best constant tends to $\tfrac{12}7$. The main theorem and its corollary
 are formalised in Lean~4, but these improvements are not.
@@ -94,7 +94,7 @@ This paper asks how small the energy can be when we know the number of guards. A
 that the energy is always at least twice the number of guards. This is false: there is a network with $18$ junctions
 which needs $12$ guards but has an energy of about $23.61$, slightly less than $24$. We prove that the energy is always
 at least $\tfrac43$ times the number of guards, whatever the network. A longer proof, which needs a computer, raises this to
-$1.4$. We do not know the best possible multiplier, but we do know that it is somewhere between $1.4$ and $1.6$.
+$1.44$. We do not know the best possible multiplier, but we do know that it is somewhere between $1.44$ and $1.6$.
 
 To prove the first of these bounds we take the network apart in steps. At each step we choose a junction, post guards on all of its
 neighbours, and then remove the junction and those neighbours. Every road that disappears has a guard at one end, so
@@ -167,26 +167,28 @@ The proof is in Appendix~\ref{app:equality}.
 Proposition~\ref{prop:sharp} does not show that $\tfrac43$ is sharp for the Laplacian energy, because the matrix $W$
 used in its proof is not of the form $D-cI$. In fact the constant for the Laplacian energy is larger.
 
-\begin{theorem}\label{thm:seven}
-For every finite simple graph, $\LE(G)\ge\tfrac75\,\tau(G)$.
+\begin{theorem}\label{thm:universal}
+For every finite simple graph, $\LE(G)\ge\tfrac{36}{25}\,\tau(G)$.
 \end{theorem}
-The proof is long. We give it in full in the file \texttt{seven-fifths/PROOF75.md} in the repository. Like the proof
-of Theorem~\ref{thm:main} it is an induction that deletes a vertex $v$ and its neighbours, but it differs in three ways.
-Let $M$ and $N$ be the positive and negative parts of $L-cI$.
+The proof is in the file \texttt{all-graphs/PROOF.md} in the repository. Like the proof
+of Theorem~\ref{thm:main} it is an induction that deletes a vertex $v$ and its neighbours, but it differs in four ways.
+Let $c$ be the average degree or $9$, whichever is larger.
 \begin{enumerate}[leftmargin=1.8em]
-\item It uses the degrees. The induction is over matrices $P-A$ with $p_u\ge d_u-c$ for every vertex $u$, and the
+\item It uses the degrees. The induction is over matrices $P-A=M-N$ as in Section~\ref{sec:proof}, but only those with
+$p_u\ge d_u-c$ for every vertex $u$, and the
 inequality includes a small penalty for the edges that have been lost in earlier steps.
-\item It chooses $v$ to minimise $\max(M_{vv},N_{vv})+\tfrac12\min(M_{vv},N_{vv})$. If we minimise only the first
-term, as in Section~\ref{sec:proof}, the centre of a star can tie with its leaves and the step can fail.
-\item It ends with three families of inequalities in at most three real parameters. These are proved by dividing the parameter
-space into $18{,}122$ boxes and giving rational multipliers for each box, which are then checked in exact arithmetic.
+\item Instead of choosing one vertex to delete, we average the inequality for a single step over all vertices.
+\item It uses further inequalities for the entries of $M$ and $N$. One of them comes from the Schur product theorem, by which the
+matrix with entries $M_{uv}^3$ is positive semidefinite.
+\item The average then splits into a sum over edges, so it is enough to prove one inequality for a pair of adjacent vertices, in six
+real variables. We divide the space into $1725$ boxes, and on each box we check that the Bernstein coefficients of a polynomial are
+nonnegative, in exact arithmetic.
 \end{enumerate}
-A separate AI agent refereed the argument and found no gap that affects the theorem. It also wrote its own program to check
-the boxes, working only from the written proof, and this program accepts all of them. Theorem~\ref{thm:seven} has not been checked in
-Lean, and nothing else in this paper depends on it. The method as it stands stops working slightly above $\tfrac75$.
+A separate AI agent refereed the argument and found no gap. It also wrote its own program to check
+the boxes, working only from the written proof, and this program accepts all of them. Theorem~\ref{thm:universal} has not been checked in
+Lean, and nothing else in this paper depends on it. In numerical experiments the method seems to stop working at a constant of about $1.45$.
 
-\todo{Decide how to present Theorem~\ref{thm:seven}: a full appendix, a separate paper, or the repository only. Formalise
-it in Lean before posting?}
+\todo{Formalise Theorem~\ref{thm:universal} in Lean, and decide whether its proof should be an appendix.}
 
 The bound can be improved again when the average degree is small.
 
@@ -205,11 +207,8 @@ $\frac{10}7$ & $\frac{44}{31}$ & $\frac{24}{17}$ & $\frac{52}{37}$\\
 \end{tabular}
 \end{center}
 The constants are $\frac{4n}{3n-2}$ for $n=3,\dots,13$. The proof is in the file \texttt{bounded-degree/PROOF.md} in the
-repository, and it is shorter than the proof of Theorem~\ref{thm:seven}. Instead of
-choosing one vertex to delete, we average the inequality for a single step over all vertices. After we add a few new
-inequalities for each vertex, the average splits into a sum over edges, so it is enough to prove an inequality
-for one pair of adjacent vertices, in five real variables. We divide the space into boxes, and on each box we check that the
-Bernstein coefficients of a polynomial are nonnegative, in exact arithmetic. This needs between $278$ and $922$ boxes for each constant in the table.
+repository, and it uses the same method as the proof of Theorem~\ref{thm:universal} without the penalty, so there is one variable
+fewer. It needs between $278$ and $922$ boxes for each constant in the table.
 The proof was refereed by a separate AI agent, which found no gap and checked all of the boxes with its own program. It has
 not been checked in Lean.
 
@@ -472,14 +471,14 @@ It uses Lean~4.36.0 and Mathlib, contains no \texttt{sorry}, and depends only on
 graph, its Laplacian, its independence number and the eigenvalues are Mathlib's own definitions. The signless Laplacian and the two energies are
 defined in the file.
 
-Theorems~\ref{thm:seven}, \ref{thm:bounded} and~\ref{thm:limit}, the propositions in Sections~\ref{sec:results} and~\ref{sec:questions}, the counterexamples and the search over small graphs are not in this file,
+Theorems~\ref{thm:universal}, \ref{thm:bounded} and~\ref{thm:limit}, the propositions in Sections~\ref{sec:results} and~\ref{sec:questions}, the counterexamples and the search over small graphs are not in this file,
 and Lean cannot tell us whether the results are new. Lean guarantees that the proofs are correct, but a reader still has to
 check that the three statements, and the definitions they use, say what we claim. These take up about twenty lines.
 
 \section{Open questions}\label{sec:questions}
 \begin{question}
 What is the largest constant $\lambda^*$ with $\LE(G)\ge\lambda^*\tau(G)$ for every graph? We know
-$\tfrac75\le\lambda^*\le\tfrac85$.
+$\tfrac{36}{25}\le\lambda^*\le\tfrac85$.
 \end{question}
 
 \begin{question}
@@ -514,6 +513,18 @@ ratio below $\tfrac85$ by simulated annealing, on up to $42$ vertices in general
 certain symmetries. The smallest ratio was $\tfrac85$, and the only graph that gave it was that of
 Proposition~\ref{prop:eightfifths}.
 
+\begin{question}\label{q:bonus}
+Is it true that, for every graph with $n$ vertices and every real diagonal matrix $P$,
+\[
+  \tr(P-A)^+\;\ge\;\tfrac65\,\tau(G)+\tfrac45\,\tr P-\tfrac25\,n\,?
+\]
+Equality holds for $K_2$ and for the collinearity graph of $GQ(2,4)$, both with $P=I$. We tested the inequality numerically on all connected graphs with
+at most $9$ vertices, and on strongly regular graphs and their subgraphs, and found no counterexample. It would not
+imply that $\lambda^*=\tfrac85$, but it would restrict the possible counterexamples further. For $P=I$ we can prove the weaker inequality
+$\tr(I-A)^+\ge\tfrac32n-\alpha(G)$, which says that $\sum_i\max(\lambda_i-1,0)\ge\tfrac n2-\alpha(G)$ for the eigenvalues $\lambda_i$ of $A$. The
+proof is short and is in the folder \texttt{vertex-bonus} of the repository.
+\end{question}
+
 \begin{question}
 What is the best constant for graphs of a given average degree? Theorem~\ref{thm:bounded} gives a lower bound for average
 degree at most $13.98$, and by Theorem~\ref{thm:limit} the best constant tends to $\tfrac{12}7$ when the average degree tends to infinity.
@@ -543,7 +554,7 @@ whose vertex cover number equals their matching number, and for disjoint unions 
 graphs and threshold graphs.
 \end{question}
 
-\todo{The strongly regular and sparse-graph experiments in Questions 2 and 3 have not been reviewed. See
+\todo{The experiments with $2703$ graphs and with strongly regular graphs in Question 2 have not been reviewed. See
 \texttt{notes/exact-constant.md}.}
 
 \section{How the result was developed}
@@ -571,7 +582,7 @@ no computer calculation. Claude then formalised the shorter proof in Lean.
 counterexamples and most of the results on sharpness and other matrices, but not the exact constant.
 \item That evening an agent proved that the constant for the Laplacian energy is slightly larger than $\tfrac43$, by
 about $2\times10^{-7}$. A second agent reviewed the proof, simplified it, and increased the gain to $10^{-5}$. A third agent
-then changed the rule for choosing the vertex and proved Theorem~\ref{thm:seven}. A fourth read its notes while it was
+then changed the rule for choosing the vertex and proved $\LE\ge\tfrac75\tau$. A fourth read its notes while it was
 working and pointed out a case that was missing, and a fifth refereed the result. Another agent, which had been asked to
 look for a different method, proved a first version of Theorem~\ref{thm:bounded}, and this was also refereed separately.
 \item Overnight, an agent searched for a graph with ratio below $\tfrac85$. It did not find one, but it proved
@@ -579,7 +590,9 @@ Proposition~\ref{prop:cubic} and most of the results on regular graphs in Sectio
 was already known, and replaced a numerical estimate with a proof of the bound $1.4699$.
 \item On 30 December, Claude Fable~5.2 read all the notes and proposed four plans. One agent worked on each plan, and the
 agent working on large average degree proved Theorem~\ref{thm:limit}, which another agent refereed. A second agent proved
-Theorem~\ref{thm:bounded} in its present form, with far fewer boxes, and this was refereed too.
+Theorem~\ref{thm:bounded} in its present form, with far fewer boxes, and a third proved Theorem~\ref{thm:universal}. An earlier attempt at the
+constant $1.44$ had been withdrawn because of a mistake in the cost of lost edges. Both theorems were refereed. The
+fourth agent looked for a counterexample to the conjecture in Question~\ref{q:bonus} and did not find one.
 \end{itemize}
 At each stage the author chose what to work on next and asked for the results to be reviewed independently. Most runs had a
 time limit. The author removed the limits on the evening of 29~December, because he suspected that they were making the
@@ -646,14 +659,15 @@ weekly limit partway through. Who can and cannot do this kind of work?
 \section{Use of AI}
 Claude produced the theorem, its proof, the counterexample, the Lean code, the figures and the first draft of all the
 text in black. We used Claude Fable~5.2 to find the counterexample, the first proof of Theorem~\ref{thm:main} and the first
-improvement on $\tfrac43$, and Claude Opus to review the proofs, find the short proof, prove Theorems~\ref{thm:seven}, \ref{thm:bounded} and~\ref{thm:limit}, and write
+improvement on $\tfrac43$, and Claude Opus to review the proofs, find the short proof, prove Theorems~\ref{thm:universal}, \ref{thm:bounded} and~\ref{thm:limit}, and write
 the Lean file. The reviews were carried out by separate
 AI agents, and no human expert has reviewed the proofs. The author directed the work and takes responsibility for the
 paper.
 
 We did not record usage throughout the project. Some of the runs on 29~December reported their totals. These were about
 $263{,}000$ tokens for the first proof of Theorem~\ref{thm:main}, $166{,}000$ for the review that found the short proof,
-$674{,}000$ for the proof of Theorem~\ref{thm:seven}, and $184{,}000$ for its review.
+and $674{,}000$ for the proof of $\LE\ge\tfrac75\tau$. On 30~December the proof of Theorem~\ref{thm:universal} took about $437{,}000$ tokens and its
+review $214{,}000$.
 
 \todo{Confirm from the logs which Opus version was used before 21 December, when Opus 5.6 was released.}
 \todo[After first draft]{Ask Gemini 4 Neon to review the full text, record its comments in \texttt{notes/}, and

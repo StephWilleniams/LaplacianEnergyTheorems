@@ -11,12 +11,12 @@
 - [ ] Export the chat logs, remove personal details, add them to `logs/`
 - [ ] Check the timeline and the model versions against the logs
 - [ ] After the first full draft: ask Gemini 4 Neon to review it, save its comments in `notes/`, describe this in the paper
-- [ ] Decide how to present the 7/5 theorem, and whether to formalise it in Lean before posting
+- [ ] Decide how to present the 36/25 theorem, and whether to formalise it in Lean before posting
 - [ ] Contact Cazenave and Ke
 - [ ] Hexagon: ORCID, TeX source, Lean file as an ancillary file
 
 ## Open mathematics
-- [ ] The exact constant for the Laplacian energy, between 7/5 and 8/5
+- [ ] The exact constant for the Laplacian energy, between 36/25 and 8/5
 - [ ] The smallest connected counterexamples
 - [ ] The constant for connected graphs
 - [ ] Which graphs satisfy the original conjecture
