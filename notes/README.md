@@ -13,3 +13,7 @@ session that are not in this repository.
 - `exact-constant.md`: search for the exact constant, by Claude Fable 5.2 (29 December 2026). Not reviewed.
 - `small-counterexamples.md`: smallest counterexamples and connected graphs, by Claude Opus 5.6 (29 December 2026). The
   examples used in the paper were checked again with `scripts/check_examples.py`.
+- `above-four-thirds.md`: the first proof that the constant for the Laplacian energy is larger than 4/3, by Claude Fable 5.2
+  (29 December 2026). Replaced by the stronger result in `../seven-fifths/`.
+- `above-four-thirds-review.md`: the referee report on it, with a simpler proof and a slightly better constant, by Claude
+  Opus 5.6 (29 December 2026).

@@ -71,8 +71,9 @@ Let $G$ be a finite simple graph with adjacency matrix $A$ and vertex cover numb
 $\nuc{A-W}\ge \tfrac43\,\tau(G)+\tfrac13\tr W$ for every real diagonal matrix $W$, and that the constant
 $\tfrac43$ cannot be improved. It follows that the Laplacian and signless Laplacian energies of every graph are
 at least $\tfrac43\,\tau(G)$. A recent, automatically generated conjecture proposed the larger bound $2\tau(G)$ for
-the Laplacian energy, which was disproved independently by Ke and by us. We also show that the best constant for the
-Laplacian energy lies between $\tfrac43$ and $\tfrac85$. The main theorem and its corollary are formalised in Lean~4.
+the Laplacian energy, which was disproved independently by Ke and by us. For the Laplacian energy alone we improve
+$\tfrac43$ to $\tfrac75$, with a proof that relies on exact computer calculations, and we show that the best constant is at most
+$\tfrac85$. The main theorem and its corollary are formalised in Lean~4, but the improvement to $\tfrac75$ is not.
 Most of the mathematics was produced by AI models under the direction of the author, and we describe that process.
 \end{abstract}
 
@@ -90,10 +91,10 @@ junction. If we measure how far each eigenvalue is from this average and add up 
 This paper asks how small the energy can be when we know the number of guards. A computer-generated conjecture proposed
 that the energy is always at least twice the number of guards. This is false: there is a network with $18$ junctions
 which needs $12$ guards but has an energy of about $23.61$, slightly less than $24$. We prove that the energy is always
-at least $\tfrac43$ times the number of guards, whatever the network. We do not know the best possible multiplier, but
-we do know that it is somewhere between $\tfrac43$ and $1.6$.
+at least $\tfrac43$ times the number of guards, whatever the network. A longer proof, which needs a computer, raises this to
+$1.4$. We do not know the best possible multiplier, but we do know that it is somewhere between $1.4$ and $1.6$.
 
-To prove this we take the network apart in steps. At each step we choose a junction, post guards on all of its
+To prove the first of these bounds we take the network apart in steps. At each step we choose a junction, post guards on all of its
 neighbours, and then remove the junction and those neighbours. Every road that disappears has a guard at one end, so
 the guards posted along the way are enough for the original network. We then need to show that a quantity
 closely related to the energy falls by enough at each step to account for the guards we have posted. This is not true for
@@ -162,8 +163,30 @@ isolated vertices, on which $W=0$.
 The proof is in Appendix~\ref{app:equality}.
 
 Proposition~\ref{prop:sharp} does not show that $\tfrac43$ is sharp for the Laplacian energy, because the matrix $W$
-used in its proof is not of the form $D-cI$. For the Laplacian energy we only have the following upper bound on the
-constant.
+used in its proof is not of the form $D-cI$. In fact the constant for the Laplacian energy is larger.
+
+\begin{theorem}\label{thm:seven}
+For every finite simple graph, $\LE(G)\ge\tfrac75\,\tau(G)$.
+\end{theorem}
+The proof is long. We give it in full in the file \texttt{seven-fifths/PROOF75.md} in the repository. Like the proof
+of Theorem~\ref{thm:main} it is an induction that deletes a vertex $v$ and its neighbours, but it differs in three ways.
+Let $M$ and $N$ be the positive and negative parts of $L-cI$.
+\begin{enumerate}[leftmargin=1.8em]
+\item It uses the degrees. The induction is over matrices $P-A$ with $p_u\ge d_u-c$ for every vertex $u$, and the
+inequality includes a small penalty for the edges that have been lost in earlier steps.
+\item It chooses $v$ to minimise $\max(M_{vv},N_{vv})+\tfrac12\min(M_{vv},N_{vv})$. If we minimise only the first
+term, as in Section~\ref{sec:proof}, the centre of a star can tie with its leaves and the step can fail.
+\item It ends with three families of inequalities in at most three real parameters. These are proved by dividing the parameter
+space into $18{,}122$ boxes and giving rational multipliers for each box, which are then checked in exact arithmetic.
+\end{enumerate}
+A separate AI agent refereed the argument and found no gap that affects the theorem. It also wrote its own program to check
+the boxes, working only from the written proof, and this program accepts all of them. Theorem~\ref{thm:seven} has not been checked in
+Lean, and nothing else in this paper depends on it. The method as it stands stops working slightly above $\tfrac75$.
+
+\todo{Decide how to present Theorem~\ref{thm:seven}: a full appendix, a separate paper, or the repository only. Formalise
+it in Lean before posting?}
+
+In the other direction, we have the following upper bound on the constant.
 
 \begin{proposition}\label{prop:eightfifths}
 There is a graph on $54$ vertices with $\LE(G)=\tfrac85\tau(G)$.
@@ -401,14 +424,14 @@ It uses Lean~4.36.0 and Mathlib, contains no \texttt{sorry}, and depends only on
 graph, its Laplacian, its independence number and the eigenvalues are Mathlib's own definitions. The signless Laplacian and the two energies are
 defined in the file.
 
-The propositions in Section~\ref{sec:results}, the counterexamples and the search over small graphs are not in this file,
+Theorem~\ref{thm:seven}, the propositions in Section~\ref{sec:results}, the counterexamples and the search over small graphs are not in this file,
 and Lean cannot tell us whether the results are new. Lean guarantees that the proofs are correct, but a reader still has to
 check that the three statements, and the definitions they use, say what we claim. These take up about twenty lines.
 
 \section{Open questions}
 \begin{question}
 What is the largest constant $\lambda^*$ with $\LE(G)\ge\lambda^*\tau(G)$ for every graph? We know
-$\tfrac43\le\lambda^*\le\tfrac85$.
+$\tfrac75\le\lambda^*\le\tfrac85$.
 \end{question}
 
 \begin{question}
@@ -479,9 +502,14 @@ agent refereed the proof, found no errors, and replaced it with the shorter proo
 no computer calculation. Claude then formalised the shorter proof in Lean.
 \item Later the same day, three more agents worked on the open questions. They found the $18$-vertex and $13$-vertex
 counterexamples and most of the results on sharpness and other matrices, but not the exact constant.
+\item That evening an agent proved that the constant for the Laplacian energy is slightly larger than $\tfrac43$, by
+about $2\times10^{-7}$. A second agent reviewed the proof, simplified it, and increased the gain to $10^{-5}$. A third agent
+then changed the rule for choosing the vertex and proved Theorem~\ref{thm:seven}. A fourth read its notes while it was
+working and pointed out a case that was missing, and a fifth refereed the result.
 \end{itemize}
-At each stage the author chose what to work on next, limited the time and cost of each run, and asked for the results to
-be reviewed independently.
+At each stage the author chose what to work on next and asked for the results to be reviewed independently. Most runs had a
+time limit. The author removed the limits on the evening of 29~December, because he suspected that they were making the
+agents stop early.
 
 \todo{Check every line of this against the chat logs once they are exported.}
 
@@ -543,14 +571,15 @@ weekly limit partway through. Who can and cannot do this kind of work?
 
 \section{Use of AI}
 Claude produced the theorem, its proof, the counterexample, the Lean code, the figures and the first draft of all the
-text in black. We used Claude Fable~5.2 to find the counterexample and the first proof of Theorem~\ref{thm:main}, and
-Claude Opus to review the proofs, find the short proof and write the Lean file. The reviews were carried out by separate
+text in black. We used Claude Fable~5.2 to find the counterexample, the first proof of Theorem~\ref{thm:main} and the first
+improvement on $\tfrac43$, and Claude Opus to review the proofs, find the short proof, prove Theorem~\ref{thm:seven} and write
+the Lean file. The reviews were carried out by separate
 AI agents, and no human expert has reviewed the proofs. The author directed the work and takes responsibility for the
 paper.
 
-We did not record usage throughout the project. Two of the runs on 29~December reported their totals, which were about
-$263{,}000$ tokens for the first proof of Theorem~\ref{thm:main} and about $166{,}000$ tokens for the review that found
-the short proof.
+We did not record usage throughout the project. Some of the runs on 29~December reported their totals. These were about
+$263{,}000$ tokens for the first proof of Theorem~\ref{thm:main}, $166{,}000$ for the review that found the short proof,
+$674{,}000$ for the proof of Theorem~\ref{thm:seven}, and $184{,}000$ for its review.
 
 \todo{Confirm from the logs which Opus version was used before 21 December, when Opus 5.6 was released.}
 \todo[After first draft]{Ask Gemini 4 Neon to review the full text, record its comments in \texttt{notes/}, and

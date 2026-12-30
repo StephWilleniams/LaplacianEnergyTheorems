@@ -8,10 +8,12 @@ $$\lVert A-W\rVert_* \ \ge\ \tfrac43\,\tau(G)+\tfrac13\,\mathrm{tr}\,W .$$
 The constant $\tfrac43$ is best possible in this inequality. As a consequence, the Laplacian energy and the signless
 Laplacian energy of every graph are at least $\tfrac43\,\tau(G)$.
 
-This replaces a conjecture with constant $2$, which is false. The best constant for the Laplacian energy itself is
-between $\tfrac43$ and $\tfrac85$, and is open.
+This replaces a conjecture with constant $2$, which is false.
 
-> **Status: working draft.** The theorem is checked in Lean. The paper is unfinished, and no human expert has reviewed
+For the Laplacian energy alone, a longer, computer-assisted proof improves $\tfrac43$ to $\tfrac75$. This proof has not
+been checked in Lean. The best constant is between $\tfrac75$ and $\tfrac85$, and is open.
+
+> **Status: working draft.** The first theorem is checked in Lean. The paper is unfinished, and no human expert has reviewed
 > it. A literature search found no earlier version of the theorem, but MathSciNet and zbMATH have not been searched.
 
 ## What is here
@@ -19,6 +21,7 @@ between $\tfrac43$ and $\tfrac85$, and is open.
 | Folder | Contents |
 | --- | --- |
 | [`lean/`](lean) | Lean 4 proof of the main theorem and both corollaries |
+| [`seven-fifths/`](seven-fifths) | Proof that the Laplacian energy is at least $\tfrac75\tau$, its certificates, two checkers and the referee report |
 | [`paper/`](paper) | The paper: LaTeX source, figure and PDF |
 | [`companion/`](companion) | An interactive page that explains the results. Download `index.html` and open it in a browser |
 | [`scripts/`](scripts) | Exact checks of the examples in the paper |
@@ -33,6 +36,7 @@ between $\tfrac43$ and $\tfrac85$, and is open.
 | Main theorem, every graph and every real diagonal $W$ | Lean: `LapEnergy.traceNorm_ge` |
 | Laplacian energy $\ge \tfrac43\tau$ | Lean: `LapEnergy.lapEnergy_ge` |
 | Signless Laplacian energy $\ge \tfrac43\tau$ | Lean: `LapEnergy.signlessEnergy_ge` |
+| Laplacian energy $\ge \tfrac75\tau$ | Written proof with exact computer checks, reviewed by a separate AI agent. **Not in Lean** |
 | $\tfrac43$ is best possible for general $W$ | Short written proof in the paper |
 | A connected 18-vertex graph with Laplacian energy below $2\tau$ | Short written proof, and exact arithmetic |
 | A connected 13-vertex graph with signless Laplacian energy below $2\tau$ | Exact arithmetic |
@@ -52,6 +56,17 @@ lake build
 ```
 
 The build prints the axioms used by each theorem.
+
+## Checking the 7/5 certificates
+
+This needs only Python 3, and takes under a minute:
+
+```bash
+python3 seven-fifths/verify.py              # written by the author of the proof
+python3 seven-fifths/check_independent.py   # written by the referee from the text of the proof
+```
+
+These check the inequalities that the written proof relies on. They do not check the rest of the proof.
 
 ## Building the paper
 
