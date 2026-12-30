@@ -73,7 +73,8 @@ $\tfrac43$ cannot be improved. It follows that the Laplacian and signless Laplac
 at least $\tfrac43\,\tau(G)$. A recent, automatically generated conjecture proposed the larger bound $2\tau(G)$ for
 the Laplacian energy, which was disproved independently by Ke and by us. For the Laplacian energy alone we improve
 $\tfrac43$ to $\tfrac75$, with a proof that relies on exact computer calculations, and we show that the best constant is at most
-$\tfrac85$. The main theorem and its corollary are formalised in Lean~4, but the improvement to $\tfrac75$ is not.
+$\tfrac85$. For graphs of average degree at most $4$ we prove the bound with $\tfrac85$. The main theorem and its corollary
+are formalised in Lean~4, but these improvements are not.
 Most of the mathematics was produced by AI models under the direction of the author, and we describe that process.
 \end{abstract}
 
@@ -186,7 +187,26 @@ Lean, and nothing else in this paper depends on it. The method as it stands stop
 \todo{Decide how to present Theorem~\ref{thm:seven}: a full appendix, a separate paper, or the repository only. Formalise
 it in Lean before posting?}
 
-In the other direction, we have the following upper bound on the constant.
+The bound can be improved again when the average degree is small.
+
+\begin{theorem}\label{thm:bounded}
+Let $k$ be an integer with $4\le k\le13$. For every graph whose average degree is at most $k$,
+\[
+  \LE(G)\;\ge\;\frac{4k}{3k-2}\,\tau(G).
+\]
+\end{theorem}
+For $k=4$ the constant is $\tfrac85$, and for $k=13$ it is $\tfrac{52}{37}\approx1.405$. The proof is in the file
+\texttt{bounded-degree/PROOF.md} in the repository. It is shorter than the proof of Theorem~\ref{thm:seven}. Instead of
+choosing one vertex to delete, we average the inequality for a single step over all vertices. After we add one new
+inequality for each vertex, the average splits into a sum over edges, so it is enough to prove an inequality
+for one pair of adjacent vertices, in five real variables. We prove this by computer, again by dividing the space into boxes.
+The proof was refereed by a separate AI agent, which found no gap and proved the inequality again with its own program in
+exact arithmetic. It has not been checked in Lean.
+
+We do not know the best constant for each $k$. For $k=4$, the smallest ratio we have found is $\tfrac{40}{23}\approx1.739$,
+for the disjoint union of the Clebsch graph and four copies of $K_4$.
+
+In the other direction, we have the following upper bound on the constant for all graphs.
 
 \begin{proposition}\label{prop:eightfifths}
 There is a graph on $54$ vertices with $\LE(G)=\tfrac85\tau(G)$.
@@ -424,7 +444,7 @@ It uses Lean~4.36.0 and Mathlib, contains no \texttt{sorry}, and depends only on
 graph, its Laplacian, its independence number and the eigenvalues are Mathlib's own definitions. The signless Laplacian and the two energies are
 defined in the file.
 
-Theorem~\ref{thm:seven}, the propositions in Section~\ref{sec:results}, the counterexamples and the search over small graphs are not in this file,
+Theorems~\ref{thm:seven} and~\ref{thm:bounded}, the propositions in Section~\ref{sec:results}, the counterexamples and the search over small graphs are not in this file,
 and Lean cannot tell us whether the results are new. Lean guarantees that the proofs are correct, but a reader still has to
 check that the three statements, and the definitions they use, say what we claim. These take up about twenty lines.
 
@@ -447,9 +467,8 @@ parameters up to $1300$ vertices, and found no ratio below $\tfrac85$. The close
 \end{question}
 
 \begin{question}
-Is there a better bound for sparse graphs? For integers $c\ge3$, numerical experiments suggest that
-$\LE(G)\ge\frac{4c}{3c-2}\,\tau(G)$ whenever the average degree of $G$ is at most $c$. This would give the constant
-$\tfrac{12}7$ for $c=3$ and $\tfrac85$ for $c=4$.
+What is the best constant for graphs of a given average degree? Theorem~\ref{thm:bounded} gives a lower bound for average
+degree at most $13$. Numerical experiments suggest that the same formula also holds for $k=3$, where it gives $\tfrac{12}7$.
 \end{question}
 
 \begin{question}
@@ -505,7 +524,8 @@ counterexamples and most of the results on sharpness and other matrices, but not
 \item That evening an agent proved that the constant for the Laplacian energy is slightly larger than $\tfrac43$, by
 about $2\times10^{-7}$. A second agent reviewed the proof, simplified it, and increased the gain to $10^{-5}$. A third agent
 then changed the rule for choosing the vertex and proved Theorem~\ref{thm:seven}. A fourth read its notes while it was
-working and pointed out a case that was missing, and a fifth refereed the result.
+working and pointed out a case that was missing, and a fifth refereed the result. Another agent, which had been asked to
+look for a different method, proved Theorem~\ref{thm:bounded}, and this was also refereed separately.
 \end{itemize}
 At each stage the author chose what to work on next and asked for the results to be reviewed independently. Most runs had a
 time limit. The author removed the limits on the evening of 29~December, because he suspected that they were making the
@@ -572,7 +592,7 @@ weekly limit partway through. Who can and cannot do this kind of work?
 \section{Use of AI}
 Claude produced the theorem, its proof, the counterexample, the Lean code, the figures and the first draft of all the
 text in black. We used Claude Fable~5.2 to find the counterexample, the first proof of Theorem~\ref{thm:main} and the first
-improvement on $\tfrac43$, and Claude Opus to review the proofs, find the short proof, prove Theorem~\ref{thm:seven} and write
+improvement on $\tfrac43$, and Claude Opus to review the proofs, find the short proof, prove Theorems~\ref{thm:seven} and~\ref{thm:bounded}, and write
 the Lean file. The reviews were carried out by separate
 AI agents, and no human expert has reviewed the proofs. The author directed the work and takes responsibility for the
 paper.

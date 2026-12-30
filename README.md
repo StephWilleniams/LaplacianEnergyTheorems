@@ -13,6 +13,9 @@ This replaces a conjecture with constant $2$, which is false.
 For the Laplacian energy alone, a longer, computer-assisted proof improves $\tfrac43$ to $\tfrac75$. This proof has not
 been checked in Lean. The best constant is between $\tfrac75$ and $\tfrac85$, and is open.
 
+For graphs with average degree at most $k$, where $4\le k\le 13$, another computer-assisted proof gives the constant
+$4k/(3k-2)$, which is $\tfrac85$ when $k=4$. This has not been checked in Lean either.
+
 > **Status: working draft.** The first theorem is checked in Lean. The paper is unfinished, and no human expert has reviewed
 > it. A literature search found no earlier version of the theorem, but MathSciNet and zbMATH have not been searched.
 
@@ -22,6 +25,7 @@ been checked in Lean. The best constant is between $\tfrac75$ and $\tfrac85$, an
 | --- | --- |
 | [`lean/`](lean) | Lean 4 proof of the main theorem and both corollaries |
 | [`seven-fifths/`](seven-fifths) | Proof that the Laplacian energy is at least $\tfrac75\tau$, its certificates, two checkers and the referee report |
+| [`bounded-degree/`](bounded-degree) | Proof of the bounds for average degree at most 13, a program that checks them, and the referee report |
 | [`paper/`](paper) | The paper: LaTeX source, figure and PDF |
 | [`companion/`](companion) | An interactive page that explains the results. Download `index.html` and open it in a browser |
 | [`scripts/`](scripts) | Exact checks of the examples in the paper |
@@ -37,6 +41,7 @@ been checked in Lean. The best constant is between $\tfrac75$ and $\tfrac85$, an
 | Laplacian energy $\ge \tfrac43\tau$ | Lean: `LapEnergy.lapEnergy_ge` |
 | Signless Laplacian energy $\ge \tfrac43\tau$ | Lean: `LapEnergy.signlessEnergy_ge` |
 | Laplacian energy $\ge \tfrac75\tau$ | Written proof with exact computer checks, reviewed by a separate AI agent. **Not in Lean** |
+| Laplacian energy $\ge \tfrac{4k}{3k-2}\tau$ for average degree at most $k$, $4\le k\le13$ | Written proof with exact computer checks, reviewed by a separate AI agent. **Not in Lean** |
 | $\tfrac43$ is best possible for general $W$ | Short written proof in the paper |
 | A connected 18-vertex graph with Laplacian energy below $2\tau$ | Short written proof, and exact arithmetic |
 | A connected 13-vertex graph with signless Laplacian energy below $2\tau$ | Exact arithmetic |
