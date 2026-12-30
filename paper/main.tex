@@ -73,7 +73,8 @@ $\tfrac43$ cannot be improved. It follows that the Laplacian and signless Laplac
 at least $\tfrac43\,\tau(G)$. A recent, automatically generated conjecture proposed the larger bound $2\tau(G)$ for
 the Laplacian energy, which was disproved independently by Ke and by us. For the Laplacian energy alone we improve
 $\tfrac43$ to $\tfrac75$, with a proof that relies on exact computer calculations, and we show that the best constant is at most
-$\tfrac85$. For graphs of average degree at most $4$ we prove the bound with $\tfrac85$. The main theorem and its corollary
+$\tfrac85$. For graphs of average degree at most $4$ we prove the bound with $\tfrac85$, and as the average degree tends to
+infinity the best constant tends to $\tfrac{12}7$. The main theorem and its corollary
 are formalised in Lean~4, but these improvements are not.
 Most of the mathematics was produced by AI models under the direction of the author, and we describe that process.
 \end{abstract}
@@ -205,6 +206,24 @@ exact arithmetic. It has not been checked in Lean.
 
 We do not know the best constant for each $k$. For $k=4$, the smallest ratio we have found is $\tfrac{40}{23}\approx1.739$,
 for the disjoint union of the Clebsch graph and four copies of $K_4$.
+
+For graphs of very large average degree we know the best constant exactly.
+
+\begin{theorem}\label{thm:limit}
+For every $\varepsilon>0$ there is a number $c_0$ such that every graph with average degree at least $c_0$ satisfies
+$\LE(G)\ge(\tfrac{12}7-\varepsilon)\,\tau(G)$ and $\QE(G)\ge(\tfrac{12}7-\varepsilon)\,\tau(G)$. The constant $\tfrac{12}7$ is best
+possible in both inequalities.
+\end{theorem}
+The proof is in the file \texttt{large-degree/PROOF.md} in the repository. It is written by hand and uses no computer calculation. The idea is
+to split $D-A-cI$ into a part with large eigenvalues and a part with small ones. On a set of vertices that contains few
+edges, the large part has negligible trace norm. We choose such a set at random, so that each vertex is likely to be in it, and
+apply an inequality similar to Theorem~\ref{thm:main} to the small part. A separate AI agent refereed the proof and found
+no gap. The value of $c_0$ is explicit, but it is so large that the theorem does not improve the bound for graphs of
+practical size.
+
+To see that $\tfrac{12}7$ cannot be improved, let $s$ be even, and let $H$ be the graph $K_{s,s}$ with a perfect matching added inside
+each side. The disjoint union of $H$ and two copies of $K_s$ has average degree $s$, energy $\LE=6s$ and $\tau=\tfrac72s-2$. For
+$\QE$ we use two copies of $K_{s+4}$ instead.
 
 In the other direction, we have the following upper bound on the constant for all graphs.
 
@@ -444,7 +463,7 @@ It uses Lean~4.36.0 and Mathlib, contains no \texttt{sorry}, and depends only on
 graph, its Laplacian, its independence number and the eigenvalues are Mathlib's own definitions. The signless Laplacian and the two energies are
 defined in the file.
 
-Theorems~\ref{thm:seven} and~\ref{thm:bounded}, the propositions in Sections~\ref{sec:results} and~\ref{sec:questions}, the counterexamples and the search over small graphs are not in this file,
+Theorems~\ref{thm:seven}, \ref{thm:bounded} and~\ref{thm:limit}, the propositions in Sections~\ref{sec:results} and~\ref{sec:questions}, the counterexamples and the search over small graphs are not in this file,
 and Lean cannot tell us whether the results are new. Lean guarantees that the proofs are correct, but a reader still has to
 check that the three statements, and the definitions they use, say what we claim. These take up about twenty lines.
 
@@ -488,7 +507,7 @@ Proposition~\ref{prop:eightfifths}.
 
 \begin{question}
 What is the best constant for graphs of a given average degree? Theorem~\ref{thm:bounded} gives a lower bound for average
-degree at most $13$. Numerical experiments suggest that the same formula also holds for $k=3$, where it gives $\tfrac{12}7$.
+degree at most $13$, and by Theorem~\ref{thm:limit} the best constant tends to $\tfrac{12}7$ when the average degree tends to infinity. Numerical experiments suggest that the same formula also holds for $k=3$, where it gives $\tfrac{12}7$.
 \end{question}
 
 \begin{question}
@@ -549,6 +568,8 @@ look for a different method, proved Theorem~\ref{thm:bounded}, and this was also
 \item Overnight, an agent searched for a graph with ratio below $\tfrac85$. It did not find one, but it proved
 Proposition~\ref{prop:cubic} and most of the results on regular graphs in Section~\ref{sec:questions}. The referee found that a special case
 was already known, and replaced a numerical estimate with a proof of the bound $1.4699$.
+\item On 30 December, Claude Fable~5.2 read all the notes and proposed four plans. One agent worked on each plan, and the
+agent working on large average degree proved Theorem~\ref{thm:limit}, which another agent refereed.
 \end{itemize}
 At each stage the author chose what to work on next and asked for the results to be reviewed independently. Most runs had a
 time limit. The author removed the limits on the evening of 29~December, because he suspected that they were making the
@@ -615,7 +636,7 @@ weekly limit partway through. Who can and cannot do this kind of work?
 \section{Use of AI}
 Claude produced the theorem, its proof, the counterexample, the Lean code, the figures and the first draft of all the
 text in black. We used Claude Fable~5.2 to find the counterexample, the first proof of Theorem~\ref{thm:main} and the first
-improvement on $\tfrac43$, and Claude Opus to review the proofs, find the short proof, prove Theorems~\ref{thm:seven} and~\ref{thm:bounded}, and write
+improvement on $\tfrac43$, and Claude Opus to review the proofs, find the short proof, prove Theorems~\ref{thm:seven}, \ref{thm:bounded} and~\ref{thm:limit}, and write
 the Lean file. The reviews were carried out by separate
 AI agents, and no human expert has reviewed the proofs. The author directed the work and takes responsibility for the
 paper.
