@@ -212,6 +212,23 @@ fewer. It needs between $278$ and $922$ boxes for each constant in the table.
 The proof was refereed by a separate AI agent, which found no gap and checked all of the boxes with its own program. It has
 not been checked in Lean.
 
+The theorem applies to several familiar classes of graphs, because their average degree is always small.
+
+\begin{corollary}\label{cor:classes}
+The inequality $\LE(G)\ge\lambda\,\tau(G)$ holds with
+\begin{enumerate}[leftmargin=1.8em,label=(\alph*)]
+\item $\lambda=\tfrac{12}7$ if every vertex of $G$ has degree at most $3$;
+\item $\lambda=\tfrac85$ if every vertex of $G$ has degree at most $4$;
+\item $\lambda=\tfrac85$ if $G$ is outerplanar, or planar and triangle-free;
+\item $\lambda=\tfrac32$ if $G$ is planar.
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+The average degree is at most $3$ in (a) and at most $4$ in (b). By Euler's formula it is less than $4$ in (c) and less than
+$6$ in (d). The constants for these values are in the table.
+\end{proof}
+Part (b) includes the graphs of carbon skeletons of molecules, for which graph energy was first studied.
+
 We do not know the best constant for each average degree. For average degree at most $4$, the smallest ratio we have found is $\tfrac{40}{23}\approx1.739$,
 for the disjoint union of the Clebsch graph and four copies of $K_4$.
 

@@ -14,8 +14,9 @@ For the Laplacian energy alone, a longer, computer-assisted proof improves $\tfr
 been checked in Lean. The best constant is between $\tfrac{36}{25}$ and $\tfrac85$, and is open.
 
 For graphs of bounded average degree, another computer-assisted proof gives better constants. For example, the constant is
-$\tfrac{12}7$ for average degree at most 3.59, $\tfrac85$ for at most 4.77, and $\tfrac{36}{25}$ for at most 9.96. This has not been
-checked in Lean either.
+$\tfrac{12}7$ for average degree at most 3.59, $\tfrac85$ for at most 4.77, and $\tfrac{36}{25}$ for at most 9.96. In particular the
+constant is at least $\tfrac{12}7$ for graphs of maximum degree 3, $\tfrac85$ for maximum degree 4, and $\tfrac32$ for planar graphs.
+This has not been checked in Lean either.
 
 As the average degree tends to infinity, the best constant tends to exactly $\tfrac{12}7$. This proof is by hand, and has not
 been checked in Lean.
