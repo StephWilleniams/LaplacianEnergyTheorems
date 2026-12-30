@@ -26,6 +26,7 @@ $4k/(3k-2)$, which is $\tfrac85$ when $k=4$. This has not been checked in Lean e
 | [`lean/`](lean) | Lean 4 proof of the main theorem and both corollaries |
 | [`seven-fifths/`](seven-fifths) | Proof that the Laplacian energy is at least $\tfrac75\tau$, its certificates, two checkers and the referee report |
 | [`bounded-degree/`](bounded-degree) | Proof of the bounds for average degree at most 13, a program that checks them, and the referee report |
+| [`regular-graphs/`](regular-graphs) | Evidence that the best constant is $\tfrac85$: results on unions of regular graphs, and the search for a smaller ratio |
 | [`paper/`](paper) | The paper: LaTeX source, figure and PDF |
 | [`companion/`](companion) | An interactive page that explains the results. Download `index.html` and open it in a browser |
 | [`scripts/`](scripts) | Exact checks of the examples in the paper |

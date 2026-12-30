@@ -444,11 +444,11 @@ It uses Lean~4.36.0 and Mathlib, contains no \texttt{sorry}, and depends only on
 graph, its Laplacian, its independence number and the eigenvalues are Mathlib's own definitions. The signless Laplacian and the two energies are
 defined in the file.
 
-Theorems~\ref{thm:seven} and~\ref{thm:bounded}, the propositions in Section~\ref{sec:results}, the counterexamples and the search over small graphs are not in this file,
+Theorems~\ref{thm:seven} and~\ref{thm:bounded}, the propositions in Sections~\ref{sec:results} and~\ref{sec:questions}, the counterexamples and the search over small graphs are not in this file,
 and Lean cannot tell us whether the results are new. Lean guarantees that the proofs are correct, but a reader still has to
 check that the three statements, and the definitions they use, say what we claim. These take up about twenty lines.
 
-\section{Open questions}
+\section{Open questions}\label{sec:questions}
 \begin{question}
 What is the largest constant $\lambda^*$ with $\LE(G)\ge\lambda^*\tau(G)$ for every graph? We know
 $\tfrac75\le\lambda^*\le\tfrac85$.
@@ -465,6 +465,26 @@ A single graph for which this fails would show that $\lambda^*<\tfrac85$. We tes
 held for all of them. We also tested pairs made from a complete graph and a strongly regular graph, for all feasible
 parameters up to $1300$ vertices, and found no ratio below $\tfrac85$. The closest was $\tfrac{21}{13}\approx1.615$.
 \end{question}
+
+We can say more when every component of $G$ is regular. The proofs are in the folder \texttt{regular-graphs} of the
+repository, and they use the theorem of Kumar and Pragada~\cite{KumarPragada}. First, $\LE(G)\ge1.4699\,\tau(G)$ for all such graphs. Second,
+suppose that the average degree $c$ is an integer and that $\LE(G)<\tfrac85\tau(G)$. Then some component $H$ either has
+degree $c+1$ and $\alpha(H)<0.2226\,|H|$, or has degree $c+2$ and $\alpha(H)<0.15\,|H|$, with $9\le c\le76$ in the second case.
+For comparison, the component of degree $c+1$ in Proposition~\ref{prop:eightfifths} has $\alpha(H)=\tfrac29|H|$. The main tool
+is the following inequality.
+
+\begin{proposition}\label{prop:cubic}
+Let $H$ be a $k$-regular graph on $N$ vertices with adjacency eigenvalues $\lambda_i$, let $\delta\ge0$, and let
+$s=\frac1N\sum_i\max(\lambda_i-\delta,0)$. If $s\le\tfrac12$, then
+\[
+  k(1-s)(1-2s)\;\le\;\delta(\delta+s)(\delta+2s).
+\]
+\end{proposition}
+When $\delta$ is the second largest eigenvalue this is a theorem of Balla~\cite[Theorem~1.16]{Balla}. We have not found the
+general case in the literature. Equality holds for the collinearity graph of $GQ(2,4)$ with $\delta=1$. We also searched for a graph with
+ratio below $\tfrac85$ by simulated annealing, on up to $42$ vertices in general and up to $63$ vertices for graphs with
+certain symmetries. The smallest ratio was $\tfrac85$, and the only graph that gave it was that of
+Proposition~\ref{prop:eightfifths}.
 
 \begin{question}
 What is the best constant for graphs of a given average degree? Theorem~\ref{thm:bounded} gives a lower bound for average
@@ -526,6 +546,9 @@ about $2\times10^{-7}$. A second agent reviewed the proof, simplified it, and in
 then changed the rule for choosing the vertex and proved Theorem~\ref{thm:seven}. A fourth read its notes while it was
 working and pointed out a case that was missing, and a fifth refereed the result. Another agent, which had been asked to
 look for a different method, proved Theorem~\ref{thm:bounded}, and this was also refereed separately.
+\item Overnight, an agent searched for a graph with ratio below $\tfrac85$. It did not find one, but it proved
+Proposition~\ref{prop:cubic} and most of the results on regular graphs in Section~\ref{sec:questions}. The referee found that a special case
+was already known, and replaced a numerical estimate with a proof of the bound $1.4699$.
 \end{itemize}
 At each stage the author chose what to work on next and asked for the results to be reviewed independently. Most runs had a
 time limit. The author removed the limits on the evening of 29~December, because he suspected that they were making the
@@ -644,6 +667,7 @@ apply induction to $G[S]$. \qed
 semidefinite programming}, arXiv:2509.05814 (2025).
 \bibitem{Akbari} S.~Akbari, S.~K\"u\c{c}\"uk\c{c}if\c{c}i, H.~Saveh and E.~\c{S}.~Yaz{\i}c{\i}, \emph{A lower bound for the
 energy of graphs in terms of the vertex cover number}, Discrete Math. \textbf{348} (2025), 114582.
+\bibitem{Balla} I.~Balla, \emph{Equiangular lines via matrix projection}, arXiv:2110.15842 (2021).
 \bibitem{Cazenave} T.~Cazenave, \emph{Lemmas and conjectures in spectral graph theory}, arXiv:2611.03879v2 (2026).
 \bibitem{Fajtlowicz} S.~Fajtlowicz, \emph{On conjectures of Graffiti}, Discrete Math. \textbf{72} (1988), 113--118.
 \bibitem{GutmanZhou} I.~Gutman and B.~Zhou, \emph{Laplacian energy of a graph}, Linear Algebra Appl. \textbf{414}
