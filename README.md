@@ -14,10 +14,11 @@ For the Laplacian energy alone, a longer, computer-assisted proof improves $\tfr
 in Lean. The best constant is between $\tfrac{28}{19}$ and $\tfrac85$, and is open.
 
 If the fractional part of the average degree is between $\tfrac9{32}$ and $\tfrac12$, the constant is at least $\tfrac85$, whatever the size of the
-average degree. This is also computer-assisted, and it is proved in Lean.
+average degree. This is also computer-assisted, and it is proved in Lean. The constant is at least $\tfrac85$ as well if the average degree is at most 5.65,
+or in certain intervals up to 10.5. That result is computer-assisted and not in Lean.
 
 For graphs of bounded average degree, another computer-assisted proof gives better constants. For example, the constant is
-$\tfrac{12}7$ for average degree at most 3.59, $\tfrac85$ for at most 4.77, and $\tfrac32$ for at most 6.90. In particular the
+$\tfrac{12}7$ for average degree at most 3.59 and $\tfrac32$ for at most 6.90. In particular the
 constant is at least $\tfrac32$ for planar graphs. For maximum degree 3 it is at least $\tfrac{11}6$, and for maximum degree 2 we know
 the best constant, which is about 1.979.
 This has not been checked in Lean.
@@ -38,6 +39,7 @@ been checked in Lean.
 | [`lean/`](lean) | Lean 4 proofs of the main theorem, both corollaries, their sharpness, the 18-vertex counterexample, the graph with ratio $\tfrac85$, the bound $\tfrac{28}{19}$ for all graphs, and the bound $\tfrac85$ for average degrees away from an integer |
 | [`all-graphs/`](all-graphs) | Proof that the Laplacian energy is at least $\tfrac{28}{19}\tau$, its certificate, two checkers and the referee reports |
 | [`fractional-part/`](fractional-part) | Proof of the bound $\tfrac85$ when the average degree is not close to an integer, with certificates, an exact checker and the referee report |
+| [`small-average-degree/`](small-average-degree) | Proof of the bound $\tfrac85$ for average degree at most 5.65 and in some intervals up to 11.2, with certificates, a checker and the referee report |
 | [`bounded-degree/`](bounded-degree) | Proof of the bounds for small average degree, the certificates, two checkers and the referee report |
 | [`large-degree/`](large-degree) | Proof that the best constant tends to $\tfrac{12}7$ as the average degree grows, and the referee report |
 | [`bounded-max-degree/`](bounded-max-degree) | Results for graphs of maximum degree 2, 3 and 4, with certificates, two checkers and the referee report |
@@ -62,6 +64,7 @@ been checked in Lean.
 | Signless Laplacian energy $\ge \tfrac43\tau$ | Lean: `LapEnergy.signlessEnergy_ge` |
 | Laplacian energy $\ge \tfrac{28}{19}\tau$ | Lean: `LapEnergy.lapEnergy_ge_universal` |
 | Laplacian energy $\ge \tfrac85\tau$ when the average degree has fractional part in $[\tfrac9{32},\tfrac12]$ | Lean: `LapEnergy.lapEnergy_ge_of_fract` |
+| Laplacian energy $\ge \tfrac85\tau$ when the average degree is at most 5.65 | Written proof with a computer check in interval arithmetic, reviewed by a separate AI agent that wrote the checker. **Not in Lean** |
 | Better constants for average degree at most 6.90 | Written proof with exact computer checks, reviewed by a separate AI agent. **Not in Lean** |
 | Constants for graphs of maximum degree 2, 3 and 4 | Written proofs, with exact computer checks for 3 and 4, reviewed by a separate AI agent. **Not in Lean** |
 | Results for particular classes of graphs | Written proofs, with exact computer checks for triangle-free graphs, reviewed by a separate AI agent that repaired one step. **Not in Lean** |
