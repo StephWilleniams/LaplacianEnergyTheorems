@@ -410,7 +410,7 @@ $\LE(G)=2\bigl((6-0)+(6-\mu_2)\bigr)=24-2\mu_2<24$.
 \end{proof}
 
 Here $\LE(G)\approx23.61$ (Figure~\ref{fig:counterexample}). The same argument applies to $K_{4,4,4}$ with one edge added in
-each part, joined to a $K_8$. This has $20$ vertices, $\LE\approx31.66$ and $2\tau=32$, and it was the first counterexample
+each part, joined to a $K_8$ by an edge that ends at a vertex which is not on an added edge. This has $20$ vertices, $\LE\approx31.66$ and $2\tau=32$, and it was the first counterexample
 that we found.
 
 \begin{figure}[ht]
@@ -446,7 +446,7 @@ $2\tau=18$. It is made of a $K_5$ on the vertices $3,4,7,8,12$, the edge joining
 \[
  \{0,6\},\{0,9\},\{0,10\},\{1,5\},\{1,6\},\{2,10\},\{2,11\},\{5,9\},\{5,10\},\{9,11\}.
 \]
-We checked this example in exact arithmetic. The smallest connected counterexample for the signless Laplacian energy
+These examples have been checked in Lean. The smallest connected counterexample for the signless Laplacian energy
 therefore has between $11$ and $13$ vertices.
 
 \section{Other matrices}
@@ -495,8 +495,12 @@ File & Lean name & Statement\\
 \midrule
 \texttt{Sharp} & \texttt{sharp\_iff} & Proposition~\ref{prop:sharp}, the pairs $(\lambda,\kappa)$\\
  & \texttt{sharp\_trace\_zero} & Proposition~\ref{prop:sharp}, trace zero\\
-\texttt{Graph18} & \texttt{graph18\_counterexample} & Proposition~\ref{prop:counterexample}, without $\tau=12$\\
-\texttt{Graph54} & \texttt{graph54\_eight\_fifths} & Proposition~\ref{prop:eightfifths}\\
+\texttt{Graph18} & \texttt{graph18\_counterexample} & Proposition~\ref{prop:counterexample}\\
+\texttt{Examples1} & \texttt{graph18\_indepNum\_eq} & $\alpha=6$ for the graph in Proposition~\ref{prop:counterexample}\\
+ & \texttt{graph54\_values} & Proposition~\ref{prop:eightfifths}\\
+ & \texttt{condition\_nine} & the condition in Question~2\\
+\texttt{Examples2} & \texttt{graph20\_counterexample} & the connected graph with $20$ vertices, $\LE<2\tau$\\
+ & \texttt{graph13\_counterexample} & the connected graph with $13$ vertices, $\QE<2\tau$\\
 \midrule
 \texttt{Universal} & \texttt{lapEnergy\_ge\_universal} & Theorem~\ref{thm:universal}\\
 \texttt{Fractional} & \texttt{lapEnergy\_ge\_of\_fract} & Theorem~\ref{thm:fractional}, for $\LE$\\
@@ -513,6 +517,7 @@ File & Lean name & Statement\\
 \texttt{KumarPragada} & \texttt{energy\_ge\_two\_tau} & $\nuc A\ge2\tau$, theorem of Kumar and Pragada\\
  & \texttt{lap\_add\_signless\_ge} & Proposition~\ref{prop:sum}\\
 \texttt{FracCover} & \texttt{traceNorm\_ge\_two\_fracCover} & Proposition~\ref{prop:fractional}\\
+\texttt{Regular} & \texttt{regular\_cubic} & Proposition~\ref{prop:cubic}\\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -531,10 +536,9 @@ Lean defines the energies as sums of $|\mu_i-c|$ over the eigenvalues, and $\tau
 Two AI agents, which used different models and did not see each other's work, compared the Lean statements and definitions with this paper. Both restated the theorems with their own definitions and let Lean derive these versions from ours. They
 found no statement that says something different from what we claim. Their reports are in the repository.
 
-\todo{Update this list as further results are proved in Lean. The audits do not yet cover \texttt{Equality}, \texttt{KumarPragada}, \texttt{FracCover} and \texttt{SparseGraphs}; repeat them at the end.}
+\todo{Update this list as further results are proved in Lean. The audits do not yet cover \texttt{Equality}, \texttt{KumarPragada}, \texttt{FracCover}, \texttt{SparseGraphs}, \texttt{Regular}, \texttt{Examples1}, \texttt{Examples2} and \texttt{VertexBonus}; repeat them at the end.}
 The following are not in Lean: Theorem~\ref{thm:small} where Theorems~\ref{thm:fractional} and~\ref{thm:bounded} do not apply, the
-constants $\tfrac{41}{25}$ and $\tfrac32$ after Theorem~\ref{thm:fractional}, the remarks on Hermitian matrices after Proposition~\ref{prop:fractional}, Theorems~\ref{thm:maxdeg} and~\ref{thm:classes}, the results in Appendix~\ref{app:regular} and Section~\ref{sec:questions}, the
-examples other than the graphs with $18$ and $54$ vertices and those that show that our constants are best possible, and the search over small graphs. The file \texttt{lean/COVERAGE.md} lists every claim. Lean cannot tell us whether the results are new. It guarantees that the proofs are correct, but a reader still has to
+constants $\tfrac{41}{25}$ and $\tfrac32$ after Theorem~\ref{thm:fractional}, the remarks on Hermitian matrices after Proposition~\ref{prop:fractional}, Theorems~\ref{thm:maxdeg} and~\ref{thm:classes}, the statement about unions of regular graphs in Appendix~\ref{app:regular}, the connected graph with $1064$ vertices, the chordal graph in Appendix~\ref{app:classes}, and the search over small graphs. The other examples in the text are in the files \texttt{Examples1} and \texttt{Examples2}. The file \texttt{lean/COVERAGE.md} lists every claim. Lean cannot tell us whether the results are new. It guarantees that the proofs are correct, but a reader still has to
 check that the statements, and the definitions they use, say what we claim. These are short, and each has a comment that explains it.
 
 \section{Open questions}\label{sec:questions}
