@@ -19,3 +19,7 @@ session that are not in this repository.
   Opus 5.6 (29 December 2026).
 - `novelty-and-significance.md`: literature check of every result and a frank assessment of its importance, by Claude Opus 5.6
   (30 December 2026). The corrections to credit and history that it asks for are in the paper. Its advice on what to cut has not been acted on yet.
+- `ideas-for-eight-fifths.md`: possible routes to the constant 8/5, from a literature search in several fields, by Claude Opus 5.6 (30 December 2026). Not
+  reviewed. Its approach 2, as stated, was later shown to be false (`../fractional-part/`).
+- `near-average-degree-9.md` and `near-average-degree-9-lemmas.md`: an attempt at the constant 8/5 for average degree near 9, by Claude Opus 5.6 (30 December 2026).
+  It describes a scheme that no test has contradicted, the obstruction to proving it, and some lemmas. Not reviewed.
