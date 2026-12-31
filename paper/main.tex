@@ -54,7 +54,7 @@ author. Text in black was first drafted by Claude, an AI model made by Anthropic
 first draft, not who edited it: both kinds of text were revised by both.}}
 \author{Stephen Williams\\
 \small Department of Applied Mathematics, University of California, Merced}
-\date{Working draft, 29 December 2026}
+\date{Working draft, 30 December 2026}
 
 \pdfstringdefDisableCommands{\def\mine#1{#1}}
 \begin{document}
@@ -71,11 +71,10 @@ Let $G$ be a finite simple graph with adjacency matrix $A$ and vertex cover numb
 $\nuc{A-W}\ge \tfrac43\,\tau(G)+\tfrac13\tr W$ for every real diagonal matrix $W$, and that the constant
 $\tfrac43$ cannot be improved. It follows that the Laplacian and signless Laplacian energies of every graph are
 at least $\tfrac43\,\tau(G)$. A recent, automatically generated conjecture proposed the larger bound $2\tau(G)$ for
-the Laplacian energy, which was disproved independently by Ke and by us. For the Laplacian energy alone we improve
-$\tfrac43$ to $\tfrac{36}{25}$, with a proof that relies on exact computer calculations, and we show that the best constant is at most
-$\tfrac85$. For graphs of average degree at most $4.77$ we prove the bound with $\tfrac85$, and as the average degree tends to
-infinity the best constant tends to $\tfrac{12}7$. The main theorem and its corollary
-are formalised in Lean~4, but these improvements are not.
+the Laplacian energy, which was disproved independently by Ke and by us. We show that the best constant for the Laplacian energy
+tends to exactly $\tfrac{12}7$ as the average degree tends to infinity. For graphs in general it is at most $\tfrac85$, which we conjecture
+to be the true value, and at least $\tfrac{36}{25}$. The last bound relies on exact computer calculations. The main theorem and its corollary
+are formalised in Lean~4, but the other results are not.
 Most of the mathematics was produced by AI models under the direction of the author, and we describe that process.
 \end{abstract}
 
@@ -168,8 +167,39 @@ isolated vertices, on which $W=0$.
 \end{proposition}
 The proof is in Appendix~\ref{app:equality}.
 
+\subsection{The Laplacian energy}
 Proposition~\ref{prop:sharp} does not show that $\tfrac43$ is sharp for the Laplacian energy, because the matrix $W$
-used in its proof is not of the form $D-cI$. In fact the constant for the Laplacian energy is larger.
+used in its proof is not of the form $D-cI$. In fact the best constant for the Laplacian energy is larger, and we do not know its value.
+
+
+For graphs of large average degree we know the best constant exactly.
+
+\begin{theorem}\label{thm:limit}
+For every $\varepsilon>0$ there is a number $c_0$ such that every graph with average degree at least $c_0$ satisfies
+$\LE(G)\ge(\tfrac{12}7-\varepsilon)\,\tau(G)$ and $\QE(G)\ge(\tfrac{12}7-\varepsilon)\,\tau(G)$. The constant $\tfrac{12}7$ is best
+possible in both inequalities.
+\end{theorem}
+The proof is in Appendix~\ref{app:limit}. It is written by hand and uses no computer calculation. A separate AI agent refereed it and found no gap. The value of
+$c_0$ is explicit, but it is so large that the theorem says nothing about graphs of practical size.
+
+To see that $\tfrac{12}7$ cannot be improved, let $s$ be even, and let $H$ be the graph $K_{s,s}$ with a perfect matching added inside
+each side. The disjoint union of $H$ and two copies of $K_s$ has average degree $s$, energy $\LE=6s$ and $\tau=\tfrac72s-2$. For
+$\QE$ we use two copies of $K_{s+4}$ instead.
+
+For graphs in general the best constant is smaller than $\tfrac{12}7$.
+
+\begin{proposition}\label{prop:eightfifths}
+There is a graph on $54$ vertices with $\LE(G)=\tfrac85\tau(G)$.
+\end{proposition}
+\begin{proof}
+Let $H$ be the collinearity graph of the generalised quadrangle $GQ(2,4)$, which is the graph of the $27$ lines on a
+smooth cubic surface with two lines joined when they meet. It has $27$ vertices, is $10$-regular, has $\alpha=6$, and has
+Laplacian eigenvalues $0$, $9$ (twenty times) and $15$ (six times), which we confirmed by direct computation. Take $G$ to be the
+disjoint union of $H$ and three copies of $K_9$. The average degree is $9$. The contribution of $H$ to the energy is
+$9+20\cdot0+6\cdot6=45$, and each $K_9$ contributes $9$, so $\LE(G)=72$. Also $\tau(G)=21+3\cdot8=45$.
+\end{proof}
+
+We conjecture that $\tfrac85$ is the best constant for all graphs, and Section~\ref{sec:questions} describes some evidence for this. What we can prove is weaker.
 
 \begin{theorem}\label{thm:universal}
 For every finite simple graph, $\LE(G)\ge\tfrac{36}{25}\,\tau(G)$.
@@ -194,120 +224,6 @@ Lean, and nothing else in this paper depends on it. In numerical experiments the
 
 \todo{Formalise Theorem~\ref{thm:universal} in Lean, and decide whether its proof should be an appendix.}
 
-The bound can be improved again when the average degree is small.
-
-\begin{theorem}\label{thm:bounded}
-For every graph whose average degree is at most the value $c$ in the table below, $\LE(G)\ge\lambda\,\tau(G)$ with the constant
-$\lambda$ given there.
-\end{theorem}
-\begin{center}
-\small
-\begin{tabular}{@{}lccccccccccc@{}}
-\toprule
-$c$ & 3.59 & 4.77 & 5.86 & 6.90 & 7.93 & 8.95 & 9.96 & 10.97 & 11.97 & 12.98 & 13.98\\
-$\lambda$ & $\frac{12}{7}$ & $\frac85$ & $\frac{20}{13}$ & $\frac32$ & $\frac{28}{19}$ & $\frac{16}{11}$ & $\frac{36}{25}$ &
-$\frac{10}7$ & $\frac{44}{31}$ & $\frac{24}{17}$ & $\frac{52}{37}$\\
-\bottomrule
-\end{tabular}
-\end{center}
-The constants are $\frac{4n}{3n-2}$ for $n=3,\dots,13$. The proof is in the file \texttt{bounded-degree/PROOF.md} in the
-repository, and it uses the same method as the proof of Theorem~\ref{thm:universal} without the penalty, so there is one variable
-fewer. It needs between $278$ and $922$ boxes for each constant in the table.
-The proof was refereed by a separate AI agent, which found no gap and checked all of the boxes with its own program. It has
-not been checked in Lean.
-
-The theorem applies to several familiar classes of graphs, because their average degree is always small.
-
-\begin{corollary}\label{cor:classes}
-The inequality $\LE(G)\ge\lambda\,\tau(G)$ holds with
-\begin{enumerate}[leftmargin=1.8em,label=(\alph*)]
-\item $\lambda=\tfrac85$ if $G$ is outerplanar;
-\item $\lambda=\tfrac32$ if $G$ is planar.
-\end{enumerate}
-\end{corollary}
-\begin{proof}
-By Euler's formula the average degree is less than $4$ in (a) and less than $6$ in (b). The constants for these values are in the
-table.
-\end{proof}
-When every vertex has small degree we can do better.
-
-\begin{theorem}\label{thm:maxdeg}
-Let $G$ be a graph with at least one edge and maximum degree at most $\Delta$.
-\begin{enumerate}[leftmargin=1.8em,label=(\alph*)]
-\item If $\Delta=2$, then $\LE(G)>\lambda_2\,\tau(G)$ with $\lambda_2=\frac{43\sqrt5-15}{41}\approx1.9793$, and this constant is best possible.
-\item If $\Delta=3$, then $\LE(G)\ge\tfrac{11}6\,\tau(G)$.
-\item If $\Delta=4$, then $\LE(G)\ge\tfrac{12}7\,\tau(G)$, and $\LE(G)\ge\tfrac74\,\tau(G)$ unless the average degree is between $2.93$ and $3.05$.
-\end{enumerate}
-\end{theorem}
-The proofs are in the file \texttt{bounded-max-degree/PROOF.md} in the repository. Part (a) is by hand, and the extremal graphs are disjoint
-unions of copies of $C_5$ and $K_2$. Parts (b) and (c) use the method of Theorem~\ref{thm:bounded} and a similar computer check. A separate AI
-agent refereed the proofs and checked the boxes with its own program. Part (c) includes the graphs of carbon skeletons of
-molecules, for which graph energy was first studied.
-
-We conjecture that the best constants for $\Delta=3$ and $\Delta=4$ are $16\sqrt{15}-60\approx1.9677$ and $\tfrac{15}8$. The first is a limit
-of ratios for disjoint unions of copies of $K_3$ and of the Wagner graph, which is the M\"obius ladder on $8$ vertices. The second is the ratio
-for four copies of $K_3$ and one copy of the circulant graph $C_{12}(2,3)$. We tested both numerically for all graphs whose components have
-at most $16$ vertices (for $\Delta=3$) or $12$ vertices (for $\Delta=4$).
-
-We do not know the best constant for each average degree. For average degree at most $4$, the smallest ratio we have found is $\tfrac{40}{23}\approx1.739$,
-for the disjoint union of the Clebsch graph and four copies of $K_4$.
-
-For some classes of graphs the original conjecture is true, or the best constant is known.
-
-\begin{theorem}\label{thm:classes}
-Let $G$ be a graph with at least one edge.
-\begin{enumerate}[leftmargin=1.8em,label=(\alph*)]
-\item If every component of $G$ is a split graph or a trivially perfect graph, then $\LE(G)\ge2\tau(G)$.
-\item If every component of $G$ has at most one cycle, then $\LE(G)>\lambda_2\,\tau(G)$, with $\lambda_2$ as in Theorem~\ref{thm:maxdeg}, and
-this constant is best possible. If in addition no component is a $5$-cycle, then $\LE(G)\ge2\tau(G)$.
-\item If $G$ is a cograph, then $\LE(G)\ge\tfrac{12}7\,\tau(G)$, and this constant is best possible.
-\item If $G$ is triangle-free, then $\LE(G)\ge\tfrac85\,\tau(G)$ and $\QE(G)\ge\tfrac85\,\tau(G)$. If its average degree is also at most~$4$, then
-$\LE(G)\ge\tfrac{12}7\,\tau(G)$. This includes all planar triangle-free graphs.
-\item If $G$ is connected with $n$ vertices and $n-1+g$ edges, where $g\ge1$ and $n\ge255g$, then $\LE(G)>2\tau(G)$.
-\end{enumerate}
-\end{theorem}
-A split graph is one whose vertices can be divided into a clique and an independent set. A cograph is a graph that has no induced path on four
-vertices, and it is trivially perfect if it also has no induced $4$-cycle. The proofs are in the file \texttt{graph-classes/PROOF.md} in the repository. Part (d) relies on a computer
-check like that of Theorem~\ref{thm:bounded}, and part (b) on a small finite check. The other parts are by hand. A separate AI agent refereed the
-proofs. It found a mistake in the proof of (e) and repaired it, and it checked the certificates for (d) with its own program. For the ordinary graph energy,
-Samanta~\cite{SamantaCover} proved the bound $2\tau$ for bipartite graphs, split graphs and some other classes.
-
-Part (a) does not extend to chordal graphs, although split graphs and trivially perfect graphs are both chordal. Replace the vertices of a path on five
-vertices by cliques of sizes $900$, $1140$, $13$, $1140$ and $900$, and join consecutive cliques completely. Then $500$ copies of the
-resulting graph together with $48139$ copies of $K_{2000}$ form a chordal graph with average degree $2000$, $\tau=98274861$ and
-$\LE\approx2\tau-966.3$. The ratio is less than $2$ by only about $10^{-5}$.
-
-For graphs of very large average degree we know the best constant exactly.
-
-\begin{theorem}\label{thm:limit}
-For every $\varepsilon>0$ there is a number $c_0$ such that every graph with average degree at least $c_0$ satisfies
-$\LE(G)\ge(\tfrac{12}7-\varepsilon)\,\tau(G)$ and $\QE(G)\ge(\tfrac{12}7-\varepsilon)\,\tau(G)$. The constant $\tfrac{12}7$ is best
-possible in both inequalities.
-\end{theorem}
-The proof is in the file \texttt{large-degree/PROOF.md} in the repository. It is written by hand and uses no computer calculation. The idea is
-to split $D-A-cI$ into a part with large eigenvalues and a part with small ones. On a set of vertices that contains few
-edges, the large part has negligible trace norm. We choose such a set at random, so that each vertex is likely to be in it, and
-apply an inequality similar to Theorem~\ref{thm:main} to the small part. A separate AI agent refereed the proof and found
-no gap. The value of $c_0$ is explicit, but it is so large that the theorem does not improve the bound for graphs of
-practical size.
-
-To see that $\tfrac{12}7$ cannot be improved, let $s$ be even, and let $H$ be the graph $K_{s,s}$ with a perfect matching added inside
-each side. The disjoint union of $H$ and two copies of $K_s$ has average degree $s$, energy $\LE=6s$ and $\tau=\tfrac72s-2$. For
-$\QE$ we use two copies of $K_{s+4}$ instead.
-
-In the other direction, we have the following upper bound on the constant for all graphs.
-
-\begin{proposition}\label{prop:eightfifths}
-There is a graph on $54$ vertices with $\LE(G)=\tfrac85\tau(G)$.
-\end{proposition}
-\begin{proof}
-Let $H$ be the collinearity graph of the generalised quadrangle $GQ(2,4)$, which is the graph of the $27$ lines on a
-smooth cubic surface with two lines joined when they meet. It has $27$ vertices, is $10$-regular, has $\alpha=6$, and has
-Laplacian eigenvalues $0$, $9$ (twenty times) and $15$ (six times), which we confirmed by direct computation. Take $G$ to be the
-disjoint union of $H$ and three copies of $K_9$. The average degree is $9$. The contribution of $H$ to the energy is
-$9+20\cdot0+6\cdot6=45$, and each $K_9$ contributes $9$, so $\LE(G)=72$. Also $\tau(G)=21+3\cdot8=45$.
-\end{proof}
-
 Although $\LE$ and $\QE$ can each be smaller than $2\tau$, this cannot happen for both on the same graph.
 \begin{proposition}
 For every graph, $\LE(G)+\QE(G)\ge2\nuc A\ge4\tau(G)$.
@@ -316,6 +232,14 @@ For every graph, $\LE(G)+\QE(G)\ge2\nuc A\ge4\tau(G)$.
 With $c=2m/n$ we have $(Q-cI)-(L-cI)=2A$, so the first inequality is the triangle inequality. The second is the theorem
 of Kumar and Pragada~\cite{KumarPragada}.
 \end{proof}
+
+\subsection{Particular classes of graphs}
+For some classes of graphs we can prove more. The precise statements are in Appendix~\ref{app:classes}, and the proofs are in the repository.
+\begin{itemize}[leftmargin=1.6em]
+\item The original bound $\LE(G)\ge2\tau(G)$ is true if every component of $G$ is a split graph, or if every component has at most one cycle and none is a $5$-cycle.
+\item For cographs the best constant is exactly $\tfrac{12}7$.
+\item For planar graphs $\LE(G)\ge\tfrac32\tau(G)$, and for graphs of maximum degree $3$ $\LE(G)\ge\tfrac{11}6\tau(G)$.
+\end{itemize}
 
 \todo{The works of Fajtlowicz, Gutman et al., Liu and Liu, So et al. and Stevanovi\'c et al. are cited from other papers and database records. Read them, and check the
 current title of Ke's preprint.}
@@ -558,25 +482,12 @@ held for all of them. We also tested pairs made from a complete graph and a stro
 parameters up to $1300$ vertices, and found no ratio below $\tfrac85$. The closest was $\tfrac{21}{13}\approx1.615$.
 \end{question}
 
-We can say more when every component of $G$ is regular. The proofs are in the folder \texttt{regular-graphs} of the
-repository, and they use the theorem of Kumar and Pragada~\cite{KumarPragada}. First, $\LE(G)\ge1.4699\,\tau(G)$ for all such graphs. Second,
-suppose that the average degree $c$ is an integer and that $\LE(G)<\tfrac85\tau(G)$. Then some component $H$ either has
-degree $c+1$ and $\alpha(H)<0.2226\,|H|$, or has degree $c+2$ and $\alpha(H)<0.15\,|H|$, with $9\le c\le76$ in the second case.
-For comparison, the component of degree $c+1$ in Proposition~\ref{prop:eightfifths} has $\alpha(H)=\tfrac29|H|$. The main tool
-is the following inequality.
-
-\begin{proposition}\label{prop:cubic}
-Let $H$ be a $k$-regular graph on $N$ vertices with adjacency eigenvalues $\lambda_i$, let $\delta\ge0$, and let
-$s=\frac1N\sum_i\max(\lambda_i-\delta,0)$. If $s\le\tfrac12$, then
-\[
-  k(1-s)(1-2s)\;\le\;\delta(\delta+s)(\delta+2s).
-\]
-\end{proposition}
-When $\delta$ is the second largest eigenvalue this is a theorem of Balla~\cite[Theorem~1.16]{Balla}. We have not found the
-general case in the literature. Equality holds for the collinearity graph of $GQ(2,4)$ with $\delta=1$. We also searched for a graph with
+We also searched for a graph with
 ratio below $\tfrac85$ by simulated annealing, on up to $42$ vertices in general and up to $63$ vertices for graphs with
 certain symmetries. The smallest ratio was $\tfrac85$, and the only graph that gave it was that of
 Proposition~\ref{prop:eightfifths}.
+
+Appendix~\ref{app:regular} has some results for the case where every component of $G$ is regular.
 
 \begin{question}\label{q:bonus}
 Is it true that, for every graph with $n$ vertices and every real diagonal matrix $P$,
@@ -622,65 +533,35 @@ graphs and threshold graphs. Theorem~\ref{thm:classes} gives more classes. It fa
 \todo{The experiments with $2703$ graphs and with strongly regular graphs in Question 2 have not been reviewed. See
 \texttt{notes/exact-constant.md}.}
 
-\section{How the result was developed}
-The following outline summarises the working conversations, and the full logs will be in the repository. All dates are in
+\section{How the result was developed}\label{sec:dev}
+This is an outline of the working conversations. The full logs will be in the repository, with a longer account of each step in the reports of the agents. All dates are in
 December 2026.
 \begin{itemize}[leftmargin=1.4em]
-\item The author asked Claude to solve a major open problem in mathematics. Claude replied that it could not, and offered
-to look for a smaller one.
-\item We set Erd\H{o}s problems aside because many people were already working on them. We tried a problem about an
-integer sequence, but dropped it because the answer turned out to be routine. Claude then chose entry~40 of Cazenave's
-list.
-\item Claude proved the conjecture for bipartite graphs and for regular graphs.
-\item By 17~December, an agent working on the general case had found the $20$-vertex counterexample. We checked it in
-exact arithmetic and in Lean, and two AI reviewers compared the Lean statement with the conjecture.
-\item On 17 and 18~December, an agent proved that $\LE\ge\frac{12}{11}\tau$, which a second agent reviewed. The first agent
-also proposed the statement that is now Theorem~\ref{thm:main} as a conjecture.
-\item On 18~December, further agents reduced this new conjecture to an inequality at a single vertex and proved it for
-some sparse graphs. We then stopped for eleven days.
-\item On 24~December, Ke published independent counterexamples. We found them on 29~December, when we searched the
-literature again before posting our own.
-\item On 29~December, an agent proved Theorem~\ref{thm:main}, using a computer calculation for some small cases. A second
-agent refereed the proof, found no errors, and replaced it with the shorter proof in Section~\ref{sec:proof}, which needs
-no computer calculation. Claude then formalised the shorter proof in Lean.
-\item Later the same day, three more agents worked on the open questions. They found the $18$-vertex and $13$-vertex
-counterexamples and most of the results on sharpness and other matrices, but not the exact constant.
-\item That evening an agent proved that the constant for the Laplacian energy is slightly larger than $\tfrac43$, by
-about $2\times10^{-7}$. A second agent reviewed the proof, simplified it, and increased the gain to $10^{-5}$. A third agent
-then changed the rule for choosing the vertex and proved $\LE\ge\tfrac75\tau$. A fourth read its notes while it was
-working and pointed out a case that was missing, and a fifth refereed the result. Another agent, which had been asked to
-look for a different method, proved a first version of Theorem~\ref{thm:bounded}, and this was also refereed separately.
-\item Overnight, an agent searched for a graph with ratio below $\tfrac85$. It did not find one, but it proved
-Proposition~\ref{prop:cubic} and most of the results on regular graphs in Section~\ref{sec:questions}. The referee found that a special case
-was already known, and replaced a numerical estimate with a proof of the bound $1.4699$.
-\item On 30 December, Claude Fable~5.2 read all the notes and proposed four plans. One agent worked on each plan, and the
-agent working on large average degree proved Theorem~\ref{thm:limit}, which another agent refereed. A second agent proved
-Theorem~\ref{thm:bounded} in its present form, with far fewer boxes, and a third proved Theorem~\ref{thm:universal}. An earlier attempt at the
-constant $1.44$ had been withdrawn because of a mistake in the cost of lost edges. Both theorems were refereed. The
-fourth agent looked for a counterexample to the conjecture in Question~\ref{q:bonus} and did not find one.
-\item The author then asked for results on particular classes of graphs. One agent proved Theorem~\ref{thm:maxdeg} and another
-proved Theorem~\ref{thm:classes}. Both were refereed, and the referee repaired a mistake in the proof of Theorem~\ref{thm:classes}(e).
+\item The author asked Claude to solve a major open problem in mathematics. Claude replied that it could not, and offered to look for a smaller one. After two false starts it chose
+entry~40 of Cazenave's list.
+\item By 17~December an agent had found the $20$-vertex counterexample, which we checked in Lean. The next day agents proved $\LE\ge\frac{12}{11}\tau$ and proposed the statement
+that is now Theorem~\ref{thm:main}. We then stopped for eleven days.
+\item On 24~December Ke published independent counterexamples. We found them on 29~December, when we searched the literature again before posting our own.
+\item On 29~December an agent proved Theorem~\ref{thm:main}, using a computer calculation for some small cases. A second agent refereed the proof and replaced it with the shorter
+proof in Section~\ref{sec:proof}, which Claude formalised in Lean.
+\item Over the following night and day, agents improved the constant for the Laplacian energy to $\tfrac75$ and then to $\tfrac{36}{25}$. A first attempt at $1.44$ was withdrawn because of a mistake
+in the cost of lost edges.
+\item On 30~December Claude Fable~5.2 read all the notes and proposed four plans, one of which led to Theorem~\ref{thm:limit}. The author then asked for results on
+particular classes of graphs, which are in Appendix~\ref{app:classes}.
+\item On the same day an agent compared every result with the literature. It found that an earlier draft of this paper did not give Kumar and Pragada enough credit for the
+method, and it advised us to move most of the smaller results out of the main text. We have done both.
 \end{itemize}
-At each stage the author chose what to work on next and asked for the results to be reviewed independently. Most runs had a
-time limit. The author removed the limits on the evening of 29~December, because he suspected that they were making the
-agents stop early.
+At each stage the author chose what to work on next. Most runs had a time limit until the evening of 29~December, when the author removed the limits because he suspected that they were making the agents stop early.
+
+Each agent was given a written brief, which set out the goal, what was already known, which approaches had failed, and the report it had to produce. We asked for every report to separate proofs from
+numerical evidence. When a report contained a new proof, we gave it to a different agent to review, without the reasoning that had led to it. In the results that we kept, the reviews found two mistakes that had to be repaired, both in the
+proofs of the results in Appendix~\ref{app:classes}. The second was found only when a different model reviewed the same proofs again.
+
+We did not use a repository until the end, and this caused problems. Files made in one chat could not be opened in another, so on 29~December we had to recover the earlier proofs from the text of the first
+conversation. The repository now contains the Lean project, this paper, the proofs and certificates, reports from the agents, and an interactive page that explains the results. It is available at\\
+\url{https://github.com/StephWilleniams/LaplacianEnergyTheorems}.
 
 \todo{Check every line of this against the chat logs once they are exported.}
-
-\section{Planning, files and the repository}
-We ran the project from a chat and did not use a repository until the end. Each agent was given a written brief, which
-set out the goal, what was already known, which approaches had failed, a time limit, and the report it had to produce.
-The agents passed results to each other through these reports, which were Markdown files. We asked for every report to
-separate proofs from numerical evidence and to list the approaches that had not worked. When a report contained a new
-proof, we gave it to a different agent to review, without the reasoning that had led to it.
-
-This arrangement caused some problems. Several runs were interrupted by usage limits, and one by a server restart. Files
-made in one chat could not be opened in another, so when we resumed on 29~December we had to recover the earlier proofs
-from the text of the first conversation. A repository with a planning file would have avoided this.
-
-The repository now contains the Lean project, this paper, reports from the agents, and an interactive page that explains
-the results. It is available at\\
-\url{https://github.com/StephWilleniams/LaplacianEnergyTheorems}.
 
 \begin{prompts}[Optional additions from Steve]
 \item What would you set up differently next time: a repo from day one, a planning file, fixed review stages?
@@ -773,6 +654,113 @@ $u$ is the only neighbour of $v$.
 $y^{\mathsf T}My=0$ and hence $My=0$. For $x\in S$ this gives $M_{xu}=-M_{xv}=-\xi_x=0$. Also $N_{xu}=0$, because $N$ is PSD
 and $N_{uu}=0$. Hence $X_{xu}=0$ and $x$ is not adjacent to $u$. So $\{u,v\}$ is a component $K_2$ with $p_u=p_v=1$, and we
 apply induction to $G[S]$. \qed
+
+\input{limit-proof}
+
+\section{Graphs of small degree and particular classes}\label{app:classes}
+None of the results in this appendix has been checked in Lean.
+
+The bound for all graphs can be improved when the average degree is small.
+
+\begin{theorem}\label{thm:bounded}
+For every graph whose average degree is at most the value $c$ in the table below, $\LE(G)\ge\lambda\,\tau(G)$ with the constant
+$\lambda$ given there.
+\end{theorem}
+\begin{center}
+\small
+\begin{tabular}{@{}lccccccccccc@{}}
+\toprule
+$c$ & 3.59 & 4.77 & 5.86 & 6.90 & 7.93 & 8.95 & 9.96 & 10.97 & 11.97 & 12.98 & 13.98\\
+$\lambda$ & $\frac{12}{7}$ & $\frac85$ & $\frac{20}{13}$ & $\frac32$ & $\frac{28}{19}$ & $\frac{16}{11}$ & $\frac{36}{25}$ &
+$\frac{10}7$ & $\frac{44}{31}$ & $\frac{24}{17}$ & $\frac{52}{37}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The constants are $\frac{4n}{3n-2}$ for $n=3,\dots,13$. The proof is in the file \texttt{bounded-degree/PROOF.md} in the
+repository, and it uses the same method as the proof of Theorem~\ref{thm:universal} without the penalty, so there is one variable
+fewer. It needs between $278$ and $922$ boxes for each constant in the table.
+The proof was refereed by a separate AI agent, which found no gap and checked all of the boxes with its own program. It has
+not been checked in Lean.
+
+The theorem applies to several familiar classes of graphs, because their average degree is always small.
+
+\begin{corollary}\label{cor:classes}
+The inequality $\LE(G)\ge\lambda\,\tau(G)$ holds with
+\begin{enumerate}[leftmargin=1.8em,label=(\alph*)]
+\item $\lambda=\tfrac85$ if $G$ is outerplanar;
+\item $\lambda=\tfrac32$ if $G$ is planar.
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+By Euler's formula the average degree is less than $4$ in (a) and less than $6$ in (b). The constants for these values are in the
+table.
+\end{proof}
+When every vertex has small degree we can do better.
+
+\begin{theorem}\label{thm:maxdeg}
+Let $G$ be a graph with at least one edge and maximum degree at most $\Delta$.
+\begin{enumerate}[leftmargin=1.8em,label=(\alph*)]
+\item If $\Delta=2$, then $\LE(G)>\lambda_2\,\tau(G)$ with $\lambda_2=\frac{43\sqrt5-15}{41}\approx1.9793$, and this constant is best possible.
+\item If $\Delta=3$, then $\LE(G)\ge\tfrac{11}6\,\tau(G)$.
+\item If $\Delta=4$, then $\LE(G)\ge\tfrac{12}7\,\tau(G)$, and $\LE(G)\ge\tfrac74\,\tau(G)$ unless the average degree is between $2.93$ and $3.05$.
+\end{enumerate}
+\end{theorem}
+The proofs are in the file \texttt{bounded-max-degree/PROOF.md} in the repository. Part (a) is by hand, and the constant is
+approached by disjoint unions of copies of $C_5$ and $K_2$. Parts (b) and (c) use the method of Theorem~\ref{thm:bounded} and a similar computer check. A separate AI
+agent refereed the proofs and checked the boxes with its own program. Part (c) includes the graphs of carbon skeletons of
+molecules, for which graph energy was first studied.
+
+We conjecture that the best constants for $\Delta=3$ and $\Delta=4$ are $16\sqrt{15}-60\approx1.9677$ and $\tfrac{15}8$. The first is a limit
+of ratios for disjoint unions of copies of $K_3$ and of the Wagner graph, which is the M\"obius ladder on $8$ vertices. The second is the ratio
+for four copies of $K_3$ and one copy of the circulant graph $C_{12}(2,3)$. We tested both numerically for all graphs whose components have
+at most $16$ vertices (for $\Delta=3$) or $12$ vertices (for $\Delta=4$).
+
+We do not know the best constant for each average degree. For average degree at most $4$, the smallest ratio we have found is $\tfrac{40}{23}\approx1.739$,
+for the disjoint union of the Clebsch graph and four copies of $K_4$.
+
+For some classes of graphs the original conjecture is true, or the best constant is known.
+
+\begin{theorem}\label{thm:classes}
+Let $G$ be a graph with at least one edge.
+\begin{enumerate}[leftmargin=1.8em,label=(\alph*)]
+\item If every component of $G$ is a split graph or a trivially perfect graph, then $\LE(G)\ge2\tau(G)$.
+\item If every component of $G$ has at most one cycle, then $\LE(G)>\lambda_2\,\tau(G)$, with $\lambda_2$ as in Theorem~\ref{thm:maxdeg}, and
+this constant is best possible. If in addition no component is a $5$-cycle, then $\LE(G)\ge2\tau(G)$.
+\item If $G$ is a cograph, then $\LE(G)\ge\tfrac{12}7\,\tau(G)$, and this constant is best possible.
+\item If $G$ is triangle-free, then $\LE(G)\ge\tfrac85\,\tau(G)$ and $\QE(G)\ge\tfrac85\,\tau(G)$. If its average degree is also at most~$4$, then
+$\LE(G)\ge\tfrac{12}7\,\tau(G)$. This includes all planar triangle-free graphs.
+\item If $G$ is connected with $n$ vertices and $n-1+g$ edges, where $g\ge1$ and $n\ge255g$, then $\LE(G)>2\tau(G)$.
+\end{enumerate}
+\end{theorem}
+A split graph is one whose vertices can be divided into a clique and an independent set. A cograph is a graph that has no induced path on four
+vertices, and it is trivially perfect if it also has no induced $4$-cycle. The proofs are in the file \texttt{graph-classes/PROOF.md} in the repository. Part (d) relies on a computer
+check like that of Theorem~\ref{thm:bounded}, and part (b) on a small finite check. The other parts are by hand. A separate AI agent refereed the
+proofs. It found a mistake in the proof of (e) and repaired it, and it checked the certificates for (d) with its own program. A second referee, which was a different model, found a step without proof in a lemma behind (b), and supplied the argument. For the ordinary graph energy,
+Samanta~\cite{SamantaCover} proved the bound $2\tau$ for bipartite graphs, split graphs and some other classes.
+
+Part (a) does not extend to chordal graphs, although split graphs and trivially perfect graphs are both chordal. Replace the vertices of a path on five
+vertices by cliques of sizes $900$, $1140$, $13$, $1140$ and $900$, and join consecutive cliques completely. Then $500$ copies of the
+resulting graph together with $48139$ copies of $K_{2000}$ form a chordal graph with average degree $2000$, $\tau=98274861$ and
+$\LE\approx2\tau-966.3$. The ratio is less than $2$ by only about $10^{-5}$.
+
+
+\section{Unions of regular graphs}\label{app:regular}
+Suppose that every component of $G$ is regular. Then we can say more about the constant. The proofs are in the folder \texttt{regular-graphs} of the
+repository, and they use the theorem of Kumar and Pragada~\cite{KumarPragada}. First, $\LE(G)\ge1.4699\,\tau(G)$ for all such graphs. Second,
+suppose that the average degree $c$ is an integer and that $\LE(G)<\tfrac85\tau(G)$. Then some component $H$ either has
+degree $c+1$ and $\alpha(H)<0.2226\,|H|$, or has degree $c+2$ and $\alpha(H)<0.15\,|H|$, with $9\le c\le76$ in the second case.
+For comparison, the component of degree $c+1$ in Proposition~\ref{prop:eightfifths} has $\alpha(H)=\tfrac29|H|$. The main tool
+is the following inequality.
+
+\begin{proposition}\label{prop:cubic}
+Let $H$ be a $k$-regular graph on $N$ vertices with adjacency eigenvalues $\lambda_i$, let $\delta\ge0$, and let
+$s=\frac1N\sum_i\max(\lambda_i-\delta,0)$. If $s\le\tfrac12$, then
+\[
+  k(1-s)(1-2s)\;\le\;\delta(\delta+s)(\delta+2s).
+\]
+\end{proposition}
+When $\delta$ is the second largest eigenvalue this is a theorem of Balla~\cite[Theorem~1.16]{Balla}. We have not found the
+general case in the literature. Equality holds for the collinearity graph of $GQ(2,4)$ with $\delta=1$.
 
 \begin{thebibliography}{99}
 \bibitem{Abiad} A.~Abiad, G.~Coutinho, E.~Juliano and L.~Reijnders, \emph{A graph energy conjecture through the lenses of

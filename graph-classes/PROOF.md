@@ -1,5 +1,5 @@
 STATUS 2026-12-30. Sections 1-5 and 7: proofs by hand, with a small finite check in Lemma 5.1. Section 6: proof by hand plus a certificate checked in exact arithmetic.
-Written by one AI agent and refereed by another (REVIEW.md). The referee found a false step in the proof of Theorem E and repaired it; the repaired proof is given here. It also made the finite check in Lemma 5.1 exact (`check_unicyclic.py`), and asked for a fuller description of the certificate files, which is now in 6.5. Not checked in Lean, and not read by a human expert.
+Written by one AI agent and refereed by another (REVIEW.md). The referee found a false step in the proof of Theorem E and repaired it; the repaired proof is given here. A second referee, a different model, found a step without proof in Lemma 5.1 and supplied the argument (REVIEW2.md, which also covers `bounded-max-degree/`). The first referee also made the finite check in Lemma 5.1 exact (`check_unicyclic.py`), and asked for a fuller description of the certificate files, which is now in 6.5. Not checked in Lean, and not read by a human expert.
 In this repository `chkT.py` is `check.py`, `chkF.py` is `check_fast.py`, `myF.cpp` is `check_independent.cpp`, `dcheck.py` is `check_unicyclic.py`, `small.py` is `check_examples.py` and `cert/` is `certificates/`. The search programs and the other test scripts are not included.
 
 # LE versus 2 tau on graph classes
@@ -124,8 +124,12 @@ Let c* = (5-sqrt5)/2 = 1.38197 and lambda_0 = (43 sqrt5 - 15)/41 = 1.979291.
 **Theorem D.** Let every component of G contain at most one cycle.
  (i) If no component is a C_5, then LE(G) >= 2 tau(G).   (ii) In general LE(G) > lambda_0 tau(G) if G has an edge, and lambda_0 is best possible: it is the limit for unions of copies of C_5 and K_2 with mean degree -> c*.
 **Lemma 5.1.** Let H be connected with at most one cycle, H != C_5, and 1 < c <= 2. Then Phi(H,c) >= tau + g/2, i.e. ||L-cI||_* >= 2 tau.
-*Proof.* If tau = nu this is (2.4). Otherwise H is not bipartite, so its only cycle C has odd length n_0 = 2k+1. Let F = H - V(C), a forest. tau(H) <= k+1+tau(F) and tau(H) >= nu(H)+1 >= k + nu(F) + 1, so tau(H) = k+1+tau(F).
- By pinching and (2.4) for F it is enough that ||X[C]||_* >= n_0 + 1, where X = L - cI. X[C] = delta I + diag(z) - A(C_{n_0}), delta = 2-c in [0,1), z_u = d_u - 2 >= 0 integers.
+*Proof.* If tau = nu this is (2.4). Otherwise H is not bipartite, so its only cycle C has odd length n_0 = 2k+1. Let F = H - V(C), a forest. We show that tau(H) = k+1+tau(F). [This argument was supplied by the second referee, REVIEW2.md; the first version gave no reason for tau(H) <= k+1+tau(F), which can fail when tau = nu.]
+  1. For u in C, H-u is a forest, so tau(H) <= 1 + tau(H-u) = 1 + nu(H-u) <= 1 + nu(H). As tau(H) >= nu(H)+1, equality holds: tau(H) = nu(H)+1, and every u in C is missed by some maximum matching.
+  2. Let M be a maximum matching with the fewest C-F edges, and suppose that uw is in M with u in C, w in F. Let M' be a maximum matching that misses u. The component of M delta M' at u is a path that starts with uw. It stays in the component of F that contains w, which is joined to the rest of H only by uw,
+     and it has even length because M and M' are maximum. Switching M along it gives a maximum matching with fewer C-F edges, a contradiction.
+  3. So M consists of a matching of C and one of F, nu(H) = k + nu(F), and tau(H) = k + 1 + tau(F).
+ By pinching, and the pinching proof of (2.4) for F (which works for any diagonal), it is enough that ||X[C]||_* >= n_0 + 1, where X = L - cI. X[C] = delta I + diag(z) - A(C_{n_0}), delta = 2-c in [0,1), z_u = d_u - 2 >= 0 integers.
  * Some z_u >= 2: pinch to {u} and the k edges of a perfect matching of C - u: >= 2 + 2k.
  * n_0 = 3: Y = X[C] = diag(p) - (J - I) with p >= 0, so tr Y^- >= -(1/3)1^T Y 1 = 2 - tr Y/3 and ||Y||_* = tr Y + 2 tr Y^- >= 4 + tr Y/3 >= 4.
  * z = 0 (then H = C). n_0 = 7: the eigenvalues are delta - theta, theta = 2, 1.2470 (twice), -0.4450 (twice), -1.8019 (twice); for delta in [0,1] the norm is increasing in delta (4 eigenvalues theta below delta, 3 above), so >= its value 8.98 at 0.

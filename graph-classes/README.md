@@ -13,7 +13,7 @@ Here LE is the Laplacian energy and tau the vertex cover number. Disjoint unions
 
 Only the triangle-free case needs a large computer check.
 
-- `PROOF.md`: the proofs. `REVIEW.md`: the referee report, including the repair of one step.
+- `PROOF.md`: the proofs. `REVIEW.md` and `REVIEW2.md`: two referee reports, by different models. Each repaired one step.
 - `check.py`, `check_fast.py` and `certificates/`: the check for triangle-free graphs in exact arithmetic, by the author of the proof.
 - `check_independent.cpp`: the same check, written by the referee from the text of the proof (needs Clang 16 or later).
 - `check_unicyclic.py`: exact version of the finite check in Lemma 5.1.

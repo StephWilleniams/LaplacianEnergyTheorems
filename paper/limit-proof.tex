@@ -1,0 +1,309 @@
+% Appendix: proof of Theorem \ref{thm:limit}.  Source: large-degree/PROOF.md
+\section{Proof of the limit theorem}\label{app:limit}
+\todo{This appendix was rewritten from the refereed file \texttt{large-degree/PROOF.md}. The rewritten version still has to be compared with it.}
+
+We prove Theorem~\ref{thm:limit} in the following form. The upper bound was shown after the statement of the theorem.
+
+\begin{theorem}\label{thm:limitexplicit}
+For every integer $1/\eta\ge10$ there is an explicit number $c_0(\eta)$ such that every graph with average degree $c\ge c_0(\eta)$
+satisfies $\LE(G)\ge(\tfrac{12}7-46\eta)\,\tau(G)$ and $\QE(G)\ge(\tfrac{12}7-46\eta)\,\tau(G)$.
+\end{theorem}
+
+\paragraph{Outline.} We write $\LE(G)$ or $\QE(G)$ as $\nuc X$ with $X=W-A$ and $\tr W=0$, and we split $X$ into a part $X_b$ with large eigenvalues and a part
+$X_s$ with small ones. On a set of vertices that spans few edges, $X_b$ has negligible trace norm (Lemma~\ref{lem:sparse}). We find a random set of this kind that contains
+each vertex with a prescribed probability (Lemma~\ref{lem:random}), and on it we apply an inequality for $\tau$ that is similar to Theorem~\ref{thm:main}
+(Lemma~\ref{lem:base}) to what is left of $X$. Averaging over the random set gives the theorem.
+
+\subsection{Three facts about matrices}
+All matrices are real and symmetric, $|\cdot|$ is the Euclidean norm, $\|\cdot\|_F$ is the Frobenius norm, and $Y\ge0$ means that $Y$ is PSD.
+\begin{enumerate}[leftmargin=2.6em,label=(F\arabic*)]
+\item\label{F1} $\tr X^+=\max\{\tr(YX):0\le Y\le I\}$. Hence $\tr X^+\le\tr R$ if $X=R-R'$ with $R,R'\ge0$. Also
+$\tr(Y+Z)^+\le\tr Y^++\tr Z^+$, and $\tr X^+\ge\tr X[S]^++\tr X[S']^+$ if $S$ and $S'$ partition the index set, and
+$\sum_u|X_{uu}|\le\nuc X$. The same statements hold for $X^-$.
+\item\label{F2} If $Z\ge0$, $z=Z[S,v]$ with $v\notin S$, and $q\ge Z_{vv}$ with $q>0$, then $Z[S]-zz^{\mathsf T}/q\ge0$. This is Lemma~\ref{lem:cs}.
+\item\label{F3} For vectors $a$ and $e$, $\tr\bigl(aa^{\mathsf T}-(a+e)(a+e)^{\mathsf T}\bigr)^+\le|a||e|-a\cdot e\le2|a||e|$, because the matrix is at most
+$-(ae^{\mathsf T}+ea^{\mathsf T})$, whose eigenvalues are $-a\cdot e\pm|a||e|$ and $0$.
+\end{enumerate}
+
+\subsection{The base lemma}
+\begin{lemma}\label{lem:base}
+Let $S$ be a graph with adjacency matrix $A_S$, let $P$ be a real diagonal matrix, and let $\mu_u$ and $\nu_u$ be the diagonal entries of $M=(P-A_S)^+$ and $N=(P-A_S)^-$. Then
+\[
+  \tau(S)\;\le\;\mathcal R(S,P):=\sum_u\bigl(\tfrac16+\tfrac13\mu_u+2\nu_u\bigr).
+\]
+Equivalently, $\tr(P-A_S)^+\ge\tfrac37\tau(S)+\tfrac67\tr P-\tfrac1{14}|S|$.
+\end{lemma}
+The two forms are equivalent because $\tr N=\tr M-\tr P$. The proof is by induction on the number of vertices, and the empty graph is trivial. Let $X=P-A_S$.
+
+\paragraph{Reductions.} Let $Q$ be a non-empty set of $k\le7$ vertices that spans $e(Q)$ edges, and suppose that $Q$ contains $i$ independent vertices whose neighbours all lie in $Q$.
+\emph{If $4e(Q)\ge5k-6i$, then the lemma for $S-Q$ implies the lemma for $S$.} To see this, note that $\alpha(S)\ge\alpha(S-Q)+i$, so $\tau(S)\le\tau(S-Q)+k-i$. The
+all-ones matrix $J$ on $Q$ satisfies $J/7\le I$, so by \ref{F1} $\tr X[Q]^-\ge-\tfrac17\tr(JX[Q])=\tfrac17\bigl(2e(Q)-p(Q)\bigr)$ with $p(Q)=\sum_Qp_u$. Since
+$\mathcal R(S,P)=\tfrac16|S|+\tfrac13\tr P+\tfrac73\tr N$, we get
+\[
+  \mathcal R(S,P)\ge\mathcal R(S-Q,P)+\tfrac k6+\tfrac{p(Q)}3+\tfrac{2e(Q)-p(Q)}3=\mathcal R(S-Q,P)+\tfrac k6+\tfrac23e(Q)\ge\mathcal R(S-Q,P)+k-i .
+\]
+We may therefore assume that no such $Q$ exists and that $S$ is non-empty. Call a vertex \emph{low} if its degree is at most $3$, and \emph{high} otherwise. Then:
+\begin{enumerate}[leftmargin=2em,label=(\alph*)]
+\item There is no isolated vertex and no vertex of degree $1$. (Take $Q=\{v\}$, or $Q=\bar\Gamma(v)$ with $k=2$, $e(Q)=1$ and $i=1$.)
+\item No low vertex $v$ is in a triangle. (Take $Q=\bar\Gamma(v)$, with $k\in\{3,4\}$, $e(Q)\ge k$ and $i=1$.)
+\item Two non-adjacent low vertices $v,v'$ have no common neighbour. (Take $Q=\bar\Gamma(v)\cup\bar\Gamma(v')$, which is connected, so that $k\le7$, $e(Q)\ge k-1$ and $i=2$.)
+\item Every vertex has at most one low neighbour, by (b) and (c).
+\item There is a high vertex, since a low vertex has degree at least $2$ and at most one low neighbour.
+\end{enumerate}
+
+\paragraph{The step.} Let $D_u=\max(\mu_u,\nu_u)$, and let $v$ be a high vertex for which $D:=D_v$ is smallest among the high vertices. Write $d\ge4$ for the degree of $v$, $\Gamma=\Gamma(v)$,
+$t_u=-M_{uv}$ for $u\in\Gamma$, so that $N_{uv}=1-t_u$, and $S'=S-\bar\Gamma(v)$ and $\xi=M[S',v]=N[S',v]$. As in Section~\ref{sec:proof}, $D>0$ and
+$|\xi|^2=\sum_\Gamma t_u(1-t_u)-\mu_v\nu_v$, and by \ref{F2} and \ref{F1}
+\[
+ \mathcal R(S',P)\le\sum_{S'}\bigl(\tfrac16+\tfrac13\mu_u+2\nu_u\bigr)-\tfrac73|\xi|^2/D .
+\]
+Since $\tau(S)\le\tau(S')+d$, it is enough to show that
+\[
+  T:=\sum_{u\in\bar\Gamma(v)}\bigl(\tfrac16+\tfrac13\mu_u+2\nu_u\bigr)+\tfrac73|\xi|^2/D-d\;\ge\;0 .
+\]
+By \ref{F2} we have $\mu_u\ge t_u^2/D$ and $\nu_u\ge(1-t_u)^2/D$ for $u\in\Gamma$. If $u$ is high then also $D_u\ge D$. At most one vertex of $\Gamma$ is low, and we call it $w$ if it exists.
+
+For $v$ itself, $\tfrac13\mu_v+2\nu_v\ge\tfrac13D$. If we use only the part $2|\xi|^2/D$ of the $\xi$ term, and write $\mu_v\nu_v=mD$ with $m=\min(\mu_v,\nu_v)$, we also have
+$\tfrac13\mu_v+2\nu_v+2|\xi|^2/D\ge\tfrac13D+\tfrac2D\sum_\Gamma t_u(1-t_u)$. Hence
+\begin{align}
+ T&\ge\tfrac16+\tfrac13D+\sum_\Gamma\bigl(\tfrac13\mu_u+2\nu_u-\tfrac56\bigr),\label{eq:T0}\\
+ T&\ge\tfrac16+\tfrac13D+\sum_\Gamma f_u,\qquad f_u:=\tfrac13\mu_u+2\nu_u+\tfrac2Dt_u(1-t_u)-\tfrac56.\label{eq:T2}
+\end{align}
+
+\begin{lemma}\label{lem:star}
+Let $\zeta_u\ge0$ for $u$ in a subset $\Gamma'$ of $\Gamma$, and let $Z=\sum\zeta_u$. Then
+\[
+ \sum_{\Gamma'}\bigl[\zeta_u^2\mu_u+\zeta_u(Z-\zeta_u)\nu_u\bigr]\ge\frac ZD\sum_{\Gamma'}\zeta_ut_u^2 .
+\]
+\end{lemma}
+\begin{proof}
+By \ref{F2}, $M[\Gamma']\ge tt^{\mathsf T}/D$ and $N[\Gamma']\ge(\mathbf 1-t)(\mathbf 1-t)^{\mathsf T}/D$. So $\zeta^{\mathsf T}M[\Gamma']\zeta\ge(\zeta\cdot t)^2/D$, and
+$\nu_u+\nu_{u'}-2N_{uu'}\ge(t_u-t_{u'})^2/D$ for $u\ne u'$. Multiply the second inequality by $\zeta_u\zeta_{u'}$, add over pairs, and add the first. The off-diagonal
+entries contribute $2\sum\zeta_u\zeta_{u'}(M_{uu'}-N_{uu'})\le0$, and the right-hand sides add up to
+$\bigl[\sum_{\text{pairs}}\zeta_u\zeta_{u'}(t_u-t_{u'})^2+(\zeta\cdot t)^2\bigr]/D=\frac ZD\sum\zeta_ut_u^2$.
+\end{proof}
+
+\paragraph{Types of neighbour.} A high vertex $u\in\Gamma$ has \emph{type $\mu$} if $\mu_u\ge D$, and otherwise \emph{type $\nu$}, in which case $\nu_u\ge D$. Let $Y$ be the set of
+$u\in\Gamma$ of type $\nu$ with $t_u<0$, and let $\Gamma'=\Gamma\setminus Y$ and $d'=|\Gamma'|$.
+
+For $u\in Y$ put $r=1-t_u>1$. Then $\nu_u\ge\max(D,r^2/D)\ge r>1$, so the term of $u$ in \eqref{eq:T0} is at least $\tfrac76$. We also have $f_u\ge\tfrac76$, because
+$2\nu_u+\tfrac2Dr(1-r)\ge2$: if $r>D$ it is at least $2r/D$, and if $1<r\le D$ it is at least $2D+\tfrac2Dr(1-r)$, which is concave in $r$ and is at least $2$ at $r=1$ and at $r=D$.
+
+For $t\ge0$ put $q=|1-t|$. We use two estimates:
+\begin{enumerate}[leftmargin=2.6em,label=(E\arabic*)]
+\item\label{E1} If $q\le1$, then $\max(D,q^2/D)+(1-q^2)/D\ge1$. (It is at least $D$, and at least $1/D$.)
+\item\label{E2} If $q>1$, so that $t=1+q$, and $g_1,g_2\ge0$ with $g_1+g_2=\tfrac13$, then
+$(1+g_2)\max(D,q^2/D)+(1-q^2)/D+g_1(1+q)^2/D\ge1$. (If $q\ge D$, the left side is at least $\frac1q+\frac q3\ge\frac2{\sqrt3}$. If $q<D$, it is concave in $q$ on $[1,D]$, larger than $D>1$ at
+$q=1$, and at least $\frac D3+\frac1D\ge\frac2{\sqrt3}$ at $q=D$.)
+\end{enumerate}
+
+\paragraph{Case $d'\le2$.} By \eqref{eq:T0}, $T\ge\tfrac16-\tfrac56d'+\tfrac76(d-d')\ge\tfrac16-\tfrac{10}6+\tfrac{14}6>0$.
+
+\paragraph{Case $d'=3$.} Then $Y$ is not empty. Lemma~\ref{lem:star} with $\zeta=1$ gives
+\[
+ \sum_{\Gamma'}\bigl(f_u+\tfrac56\bigr)\ge\frac1D\sum_{\Gamma'}\bigl[t_u^2+\tfrac43(1-t_u)^2+2t_u(1-t_u)\bigr]=\frac1D\sum_{\Gamma'}\bigl[1+\tfrac13(1-t_u)^2\bigr]\ge\frac3D ,
+\]
+so by \eqref{eq:T2} $T\ge\tfrac16+\tfrac D3+\tfrac3D-\tfrac{15}6+\tfrac76\ge2-\tfrac76>0$.
+
+\paragraph{Case $d'\ge5$, or $d'=4$ with no low vertex in $\Gamma'$.} Lemma~\ref{lem:star} with $\zeta_u^2=3/d'$, divided by $3$, gives
+$\sum_{\Gamma'}[\frac1{d'}\mu_u+(1-\frac1{d'})\nu_u]\ge\frac1D\sum_{\Gamma'}t_u^2$. With $g_1=\tfrac13-\frac1{d'}\ge0$ and $g_2=\frac1{d'}$, this shows that $\sum_{\Gamma'}f_u\ge\sum_{\Gamma'}g_u$, where
+\[
+ g_u=g_1\mu_u+(1+g_2)\nu_u+\tfrac1D\bigl[t_u^2+2t_u(1-t_u)\bigr]-\tfrac56 .
+\]
+If $u$ has type $\mu$, then $g_u\ge g_*:=g_1D+\frac1D-\tfrac56$. In the same way $g_w\ge\frac1D-\tfrac56$ for the low vertex. If $u$ has type $\nu$, then $g_u\ge1-\tfrac56>0$ by \ref{E1} and \ref{E2}. If
+$g_*\ge0$, then $T\ge\tfrac16+\tfrac D3+\tfrac1D-\tfrac56\ge\frac2{\sqrt3}-\tfrac23>0$. If $g_*<0$, then every term except that of $w$ is at least $g_*$. When $w$ is present we have $d'\ge5$ and
+\[
+ T\ge\frac{1-5d'}6+\frac{d'}D+\frac D3\Bigl[1+(d'-1)\Bigl(1-\frac3{d'}\Bigr)\Bigr]\ge\frac{1-5d'}6+2\sqrt{\frac{d'^2-3d'+3}3}\ge0 ,
+\]
+because $48(d'^2-3d'+3)-(5d'-1)^2=23d'^2-134d'+143>0$ for $d'\ge5$. When $w$ is absent the bound is larger, which settles $d'\ge5$, and for $d'=4$ we get
+$T\ge-\tfrac{19}6+\tfrac4D+\tfrac23D\ge2\sqrt{8/3}-\tfrac{19}6>0$.
+
+\paragraph{Case $d'=4$ with a low vertex $w\in\Gamma'$.} Lemma~\ref{lem:star} with $\zeta_w=1$ and $\zeta_u=\tfrac56$ for the other three vertices, divided by $3$, gives
+$\sum_{\Gamma'}f_u\ge\sum_{\Gamma'}g_u$, where now
+\begin{align*}
+ g_u&=\tfrac{11}{108}\mu_u+\tfrac{34}{27}\nu_u+\tfrac1D\bigl[\tfrac{35}{36}t_u^2+2t_u(1-t_u)\bigr]-\tfrac56\qquad(u\ne w),\\
+ g_w&=\tfrac76\nu_w+\tfrac1D\bigl[\tfrac76t_w^2+2t_w(1-t_w)\bigr]-\tfrac56\;\ge\;\tfrac{13}{12D}-\tfrac56 .
+\end{align*}
+If $u$ has type $\mu$, then $g_u\ge g_*:=\tfrac{11}{108}D+\tfrac{218}{225D}-\tfrac56$. If $u$ has type $\nu$, then $g_u>0$ by \ref{E1}, and by \ref{E2} with $g_1=\tfrac2{27}$ and $g_2=\tfrac7{27}$, since
+$\tfrac{35}{36}+\tfrac{11}{108}=1+\tfrac2{27}$. If $g_*\ge0$, then $T\ge\tfrac16+\tfrac D3+\tfrac{13}{12D}-\tfrac56\ge2\sqrt{13/36}-\tfrac23>0$. If $g_*<0$, then
+$T\ge-\tfrac{19}6+\tfrac{399}{100D}+\tfrac{23}{36}D>0$, because $4\cdot\tfrac{399}{100}\cdot\tfrac{23}{36}=\tfrac{3059}{300}>\tfrac{361}{36}$. This proves Lemma~\ref{lem:base}.\hfill\qedsymbol
+
+\subsection{Set-up}
+Let $w_u=d_u-c$ for the Laplacian energy and $w_u=c-d_u$ for the signless Laplacian energy, and let $W=\operatorname{diag}(w_u)$ and $X=W-A$. Then $\tr W=0$, and the energy is
+$\nuc X=2\Phi$ with $\Phi=\tr X^+=\tr X^-$. If $\Phi\ge\tfrac67\tau$ there is nothing to prove, so assume that $\Phi<\tfrac67\tau$. In particular $\Phi<n$. We also have
+\begin{equation}\label{eq:ntau}
+ n\le2\bigl(1+\tfrac1c\bigr)\tau .
+\end{equation}
+To see this, let $T$ be a minimum vertex cover. Its degrees add up to at least $cn/2$, so $\sum_T(d_u-c)\ge c(\tfrac n2-\tau)$, while $\sum_u(d_u-c)^+=\sum_uw_u^+\le\Phi<\tau$ by \ref{F1}.
+
+\paragraph{Parameters.} Let
+\begin{gather*}
+ R=\tfrac1\eta,\quad C_1=R+1,\quad\Lambda=\frac{256\,C_1^2}{\eta^3},\quad B=e^{\Lambda C_1},\quad\delta=\frac{\eta^5}{96B^2},\quad\eta_1=\frac{\eta^8\delta}{B^2},\\
+ \omega=\tfrac13\eta\eta_1,\quad\eta_3=\tfrac16\eta^2,\quad k_0=\lceil2/\omega\rceil,\quad c_0(\eta)=16\,\eta^{-5}\omega^{-k_0} .
+\end{gather*}
+We assume that $c\ge c_0(\eta)$. The inequalities between these numbers that we use are collected at the end of this appendix.
+
+\paragraph{Vertices of large degree.} Let $H_0=\{u:d_u-c>\eta_3c\}$, $V'=V\setminus H_0$, $G'=G[V']$ and $X'=X[V']$. Let $d'_u$ be the degrees in $G'$, and let $\mu_u$ and $\nu_u$ be the diagonal entries of $X'^+$ and $X'^-$,
+so that $\mu_u-\nu_u=w_u$ on $V'$.
+\begin{itemize}[leftmargin=1.6em]
+\item Since $\sum_u|d_u-c|\le2\Phi<2n$ and the positive and negative parts are equal, $|H_0|\le n/(\eta_3c)$ and $\sum_{H_0}d_u\le2n/\eta_3$.
+\item By Gershgorin's theorem $\|X'\|\le(1+2\eta_3)c$, and by \ref{F1} $\sum_{V'}(\mu_u+\nu_u)\le2n$.
+\item By \ref{F1} $\Phi\ge\tr X'^++\sum_{H_0}w_u^+$, and $\sum_{V'}w_u=-\sum_{H_0}w_u$, so $\sum_{V'}\mu_u-\tfrac67\sum_{V'}w_u\le\Phi$. Since $\mu_u-\tfrac67w_u=\tfrac67(\nu_u+\tfrac16\mu_u)$, this says that
+\begin{equation}\label{eq:budget}
+ \sum_{V'}\bigl(\nu_u+\tfrac16\mu_u\bigr)\le\tfrac76\Phi .
+\end{equation}
+\end{itemize}
+We shall prove that
+\begin{equation}\label{eq:goal}
+ \alpha(G')\ge\sum_{V'}\bigl(1-\nu_u-\tfrac16\mu_u\bigr)-12\eta n .
+\end{equation}
+This is enough, because then $\tau(G)\le|H_0|+|V'|-\alpha(G')\le\tfrac76\Phi+13\eta n$, and \eqref{eq:ntau} gives $2\Phi\ge(\tfrac{12}7-46\eta)\tau$.
+
+\paragraph{The cut.} The intervals $[\omega^{-(j-1)},\omega^{-j})$ for $1\le j\le k_0$ are disjoint, and the absolute values of the eigenvalues of $X'$ add up to at most $2n$. So for some $j$, with $K=\omega^{-j}$, the
+eigenvalues with $\omega K\le|\lambda|<K$ contribute at most $2n/k_0\le\omega n$. We have $1/\omega\le K\le\eta^5c/16$. Let $X'=X_b+X_s$, where $X_b$ is the spectral part with $|\lambda|\ge K$. Let
+\[
+ x=\operatorname{diag}X_b^-,\quad y=\operatorname{diag}X_b^+,\quad\sigma=\operatorname{diag}X_s^-,\quad\pi=\operatorname{diag}X_s^+,
+\]
+so that $\nu=x+\sigma$ and $\mu=y+\pi$. Then $\|X_s\|_F^2\le3\omega Kn$, $(X_s^2)_{uu}\le K(\mu_u+\nu_u)$, and $X_b$ has rank at most $2n/K$. Let $E$ be the off-diagonal part of $X_s$ and $E_u$ its row at $u$. For $u\ne v$,
+\begin{equation}\label{eq:offdiag}
+ -(X_b)_{uv}=A_{uv}+E_{uv}.
+\end{equation}
+
+\paragraph{Good vertices.} Let $V_0$ be the set of $u\in V'$ with $\mu_u+\nu_u\le R$, $|E_u|^2\le\eta_1K$ and $d'_u\ge(1-\eta_3)c$. These conditions fail for at most $2\eta n$, $\eta n$ and $\eta n$ vertices of $V'$. For
+the last one, note that $\sum_{V'}(c-d'_u)^+\le n+2n/\eta_3\le3n/\eta_3$. On $V_0$ we have
+\begin{equation}\label{eq:xy}
+ x_u+y_u\ge1-\eta^2 .
+\end{equation}
+Indeed, writing $e_u$ for the unit vector at $u$, we have $(1+2\eta_3)c\,(x_u+y_u)\ge(X_b^2)_{uu}=|X_be_u|^2$ and $|X_be_u|\ge|X'e_u|-|X_se_u|\ge\sqrt{d'_u}-\sqrt{KR}$, where $KR/c\le\eta^4/16$.
+
+\subsection{Sparse sets}
+\begin{lemma}\label{lem:sparse}
+Let $I\subseteq V_0$ span at most $\delta RKn$ edges. Then $\nuc{X_b[I]}\le\kappa n$ with $\kappa=\eta^2/(2B)$. In particular $\sum_I|x_u-y_u|\le\kappa n$.
+\end{lemma}
+\begin{proof}
+We have $X_b[I]=W[I]-A[I]-X_s[I]$ and $|w_u|\le R$ on $V_0$, so $\|X_b[I]\|_F^2\le2(R^2n+2\delta RKn)+6\omega Kn$. The rank of $X_b[I]$ is at most $2n/K$. Hence
+$\nuc{X_b[I]}^2\le n^2(4R^2/K+8\delta R+12\omega)$, and each of the three terms is at most $\eta^4/(12B^2)$. The last statement follows from \ref{F1}, since the diagonal of $X_b$ is $y-x$.
+\end{proof}
+
+\begin{lemma}\label{lem:dense}
+Let $U\subseteq V_0$ with $x_u\le1-\eta$ on $U$. There is a set $I\subseteq U$ that spans at most $\delta Kn$ edges and has $|I|\ge|U|/B-12\eta^3n/B$.
+\end{lemma}
+\begin{proof}
+We keep a set $S$ (at the start $S=U$), a set $I$ (at the start empty), PSD matrices $M$ and $N$ on $S$ with $M-N=X_b[S]$ (at the start $X_b^+[U]$ and $X_b^-[U]$), and numbers $s_w\ge0$ (at the start $0$), and we write
+$\psi_w=e^{\Lambda s_w}$.
+
+\emph{Freezing.} While some $u\in S$ has fewer than $\delta K$ neighbours in $S$, move it from $S$ to $I$. From then on $\psi_u$ does not change.
+
+\emph{Deletion.} Otherwise choose $u\in S$ as in \eqref{eq:choice} below. Let $S'=S\setminus\bar\Gamma(u)$, $a=M[S',u]$ and $b=N[S',u]$. By \eqref{eq:offdiag}, $b=a+e$ with $e=E[S',u]$. Write
+$(aa^{\mathsf T}-bb^{\mathsf T})/C_1=R_+-R_-$ as the difference of its positive and negative parts, and replace
+\[
+ M\to M[S']-\tfrac1{C_1}aa^{\mathsf T}+R_+,\qquad N\to N[S']-\tfrac1{C_1}bb^{\mathsf T}+R_-,\qquad s_w\to s_w+\tfrac1{C_1}a_w^2 .
+\]
+Then $M-N=X_b[S']$ still holds. Discard every $w\in S'$ for which the sum of all the entries $(R_+)_{ww}$ so far exceeds $1$, or the sum of the $(R_-)_{ww}$ exceeds $\eta/2$. Repeat until $S$ is empty.
+
+\emph{Invariants.} At the start of each deletion $M_{ww}\le y_w+1\le C_1$ and $N_{ww}\le1-\eta/2$, so the new matrices are PSD by \ref{F2}. Just before $R_+$ is added, the diagonal entry of the new $M$ is non-negative, so
+the new $s_w$ is at most $y_w$ plus the sum of the earlier $(R_+)_{ww}$, which is at most $C_1$. Hence $1\le\psi_w\le B$ throughout.
+
+\emph{Discarded vertices.} Each deletion removes at least $\delta K$ vertices, so there are at most $n/(\delta K)$ deletions, and the vectors $e$ satisfy $\sum|e|^2\le qn$ with $q=\eta_1/\delta=\eta^8/B^2$. Let $r_M$ be the sum of the traces
+of all the $R_+$. By \ref{F3} $\tr R_+\le2|a||e|/C_1$. As diagonal entries stay non-negative, $\sum|a|^2\le C_1(2n+r_M)$. By the Cauchy--Schwarz inequality $r_M^2\le\frac4{C_1}(2n+r_M)qn$, which gives $r_M\le4\sqrt q\,n$. The same
+bound holds for the $R_-$. So at most $4\sqrt q\,n(1+2/\eta)\le12\sqrt q\,n/\eta=12\eta^3n/B$ vertices are discarded.
+
+\emph{Choice of $u$.} We claim that some $u\in S$ satisfies
+\begin{equation}\label{eq:choice}
+ \frac\Lambda{C_1}\sum_{w\in S\setminus\bar\Gamma(u)}\psi_wM_{uw}^2\;\ge\sum_{w\in S\cap\bar\Gamma(u)}\psi_w .
+\end{equation}
+Let $Q$ be the sum of $\psi_u\psi_wM_{uw}^2$ over ordered pairs of distinct non-adjacent vertices of $S$, and let $W_u=\sum_{w\in S\cap\Gamma(u)}\psi_w\ge\delta K\ge B$. By the Schur product theorem
+$0\le\sum_{u,w\in S}\psi_u\psi_wM_{uw}^3$. The diagonal terms contribute at most $C_1^3B\sum\psi_u$, and the non-adjacent pairs at most $C_1Q$. For adjacent pairs \eqref{eq:offdiag} gives
+$M_{uw}=N_{uw}-1-E_{uw}$ with $N_{uw}\le1-\eta/2$, so $M_{uw}^3\le-\eta^3/64$ if $|E_{uw}|\le\eta/4$. For each $u$ this fails for at most $16\eta_1K/\eta^2$ neighbours, and then $M_{uw}^3\le C_1^3$. Therefore
+\[
+ \frac{\eta^3}{64}\sum_u\psi_uW_u\le C_1Q+\sum_u\psi_u\Bigl[BC_1^3+\frac{32C_1^3B\eta_1K}{\eta^2}\Bigr]\le C_1Q+\frac{\eta^3}{128}\sum_u\psi_uW_u ,
+\]
+so $Q\ge\frac{\eta^3}{128C_1}\sum\psi_uW_u$. Since $\psi_u\le B\le W_u$, the sum over $u$ of $\psi_u$ times the difference of the two sides of \eqref{eq:choice} is at least
+$\bigl[\frac{\Lambda\eta^3}{128C_1^2}-2\bigr]\sum\psi_uW_u=0$, which proves the claim.
+
+\emph{Conclusion.} The sum $\sum_{S\cup I}\psi_w$ is $|U|$ at the start. By \eqref{eq:choice} and $e^z\ge1+z$, a deletion does not decrease it, apart from the discarded vertices, which cost at most $B$ each. At the end it is at most
+$B|I|$, so $B|I|\ge|U|-12\eta^3n$. Each vertex of $I$ had fewer than $\delta K$ neighbours among the later ones, so $I$ spans at most $\delta Kn$ edges.
+\end{proof}
+
+\begin{corollary}\label{cor:U}
+The set $U=\{u\in V_0:x_u\le1-\eta,\ |x_u-y_u|\ge\eta\}$ has at most $\eta n$ elements.
+\end{corollary}
+\begin{proof}
+Take $I$ from Lemma~\ref{lem:dense}. By Lemma~\ref{lem:sparse} $\eta|I|\le\sum_I|x_u-y_u|\le\kappa n$, so $|U|\le B|I|+12\eta^3n\le\tfrac12\eta n+12\eta^3n\le\eta n$.
+\end{proof}
+
+\subsection{Random sparse sets}
+Let $h_u=\max(x_u,y_u)$.
+\begin{lemma}\label{lem:random}
+There is a random set $I\subseteq V_0$ that always spans at most $\delta RKn$ edges and for which the probabilities $\rho_u=\mathbb P(u\in I)$ satisfy $\sum_{V_0}(1-h_u-\rho_u)^+\le4\eta n$.
+\end{lemma}
+\begin{proof}
+\emph{Step 1: integer weights.} Let $g:V_0\to\{0,1,\dots,R\}$. Replace each $u$ by $g_u$ copies, and let $\tilde A$ and $\tilde E$ have the entries $A_{uv}$ and $E_{uv}$ between copies of $u\ne v$, and $0$ between copies of the same vertex. Let
+$Z=-(\tilde A+\tilde E)$. By \eqref{eq:offdiag}, $Z$ is the corresponding blow-up of
+\[
+ \bigl[X_b^++\operatorname{diag}(x-y)^+\bigr]-\bigl[X_b^-+\operatorname{diag}(y-x)^+\bigr],
+\]
+which is a difference of PSD matrices with the same diagonal $h$. So $\tr Z^+\le\sum g_uh_u$. The rows of $\tilde E$ satisfy $|\tilde E_u|^2\le R\eta_1K$.
+
+Start with all copies in a set $S$, and with $\tilde I$ empty. (i) If some vertex has fewer than $\delta K$ neighbours in $S$, move it from $S$ to $\tilde I$. (ii) Otherwise let $M$ and $N$ be the positive and negative parts of $Z[S]$. They
+have the same diagonal $h'$, because $Z$ has zero diagonal. Choose $v\in S$ with $h:=h'_v$ smallest, put $v$ in $\tilde I$, and delete $\bar\Gamma(v)$ from $S$. Repeat.
+
+Let $f(S)=\tr Z[S]^+$, which does not increase in (i). \emph{We claim that in {\rm(ii)}, with $d\ge\delta K$ the number of neighbours of $v$ in $S$, $f$ decreases by at least $(1-\eta)d$.} For $u\in\Gamma(v)$ put $t_u=-M_{uv}$ and
+$s_u=1+\tilde E_{uv}$, so that $N_{uv}=s_u-t_u$. On $S'=S\setminus\bar\Gamma(v)$ let $a=M[S',v]$ and $N[S',v]=a+e'$. Let $e$ be the row $\tilde E_v$ on $S$. Then $|e|^2\le rd$ with $r=R\eta_1/\delta=\eta^7/B^2$, so $\sqrt r\le\eta/8$. We have
+$h>0$, since otherwise $s=0$ and $|e|^2\ge d$. By \ref{F1}, \ref{F2} and \ref{F3}
+\[
+ f(S')\le\sum_{S'}h'_u-\frac{|a|^2}h+\frac{|a||e'|-a\cdot e'}h ,
+\]
+and $(MN)_{vv}=0$ reads $h^2-\sum t_u(s_u-t_u)+|a|^2+a\cdot e'=0$. Hence
+\begin{equation}\label{eq:drop}
+ f(S)-f(S')\ge\sum_{u\in\Gamma(v)}\Bigl[h'_u+\tfrac1ht_u(s_u-t_u)\Bigr]-\frac{|a||e'|}h .
+\end{equation}
+Here $h'_u\ge\max(h,t_u^2/h,(s_u-t_u)^2/h)$. The bracket is therefore at least $s_u$, and at least $s_u^2/(2h)$ if $s_u>0$, and at least $0$ if $s_u\le0$. (If $s>0$, we may assume that $t\le s/2$. If $t\le s-h$, the bracket is
+at least $s(s-t)/h\ge s$. If $t>s-h$, then $t(s-t)$ increases on $t\le s/2$, so $h+t(s-t)/h\ge s$. In both cases $s(s-t)/h\ge s^2/(2h)$. If $s\le0$, use $\max(t^2,(s-t)^2)\ge|t(s-t)|$.) The identity
+also gives $|a|^2-|a||e'|\le\tfrac14|s|^2$, where $|s|\le\sqrt d+|e|$, and so $|a|\le\tfrac12\sqrt d+\tfrac32|e|$.
+
+If $h\ge\tfrac14$, then \eqref{eq:drop} is at least $\sum s_u-4|a||e|\ge d(1-3\sqrt r-6r)$. If $h<\tfrac14$, then $\sum_{s_u>0}s_u^2\ge|s|^2-|e|^2\ge d-2\sqrt d|e|$, and \eqref{eq:drop} is at least
+$\frac dh\bigl(\tfrac12-\tfrac32\sqrt r-\tfrac32r\bigr)\ge\frac d{4h}\ge d$. As $3\sqrt r+6r\le\eta$, the claim follows.
+
+Summing over the steps, the number of copies that are not in $\tilde I$ is at most $(1-\eta)^{-1}\sum g_uh_u$. Since $\sum h_u\le2n$, we get $|\tilde I|\ge\sum g_u(1-h_u)-\tfrac52\eta Rn$. Each vertex of $\tilde I$ has fewer than $\delta K$
+neighbours among those put into $\tilde I$ later, so $\tilde I$ spans at most $\delta KRn$ edges. Let $I$ be the set of $u$ with a copy in $\tilde I$. It spans at most $\delta RKn$ edges and $\sum_Ig_u\ge|\tilde I|$.
+
+\emph{Step 2: weights in $[0,1]$.} Rounding $g\in[0,1]^{V_0}$ down to multiples of $1/R$ changes $\sum g_u(1-h_u)$ by at most $\eta n$ in the bad direction. So for every such $g$ there is a set $I\subseteq V_0$ that spans at most $\delta RKn$ edges
+and has $\sum_Ig_u\ge\sum g_u(1-h_u)-4\eta n$.
+
+\emph{Step 3.} By the minimax theorem there is one probability distribution on these sets for which $\sum g_u(1-h_u-\rho_u)\le4\eta n$ for all $g\in[0,1]^{V_0}$ at once. Taking the best $g$ gives the lemma.
+\end{proof}
+
+\subsection{Conclusion}
+We prove \eqref{eq:goal}. Let $V_1=V_0\setminus U$ with $U$ from Corollary~\ref{cor:U}, so that $|V'\setminus V_1|\le5\eta n$. Put $r_u=(1-h_u)^+$. Take the random set of Lemma~\ref{lem:random}, intersect it with $V_1$, and keep each $u$ independently with
+probability $\min(1,r_u/\rho_u)$. The new set $I$ still spans at most $\delta RKn$ edges, and $r_u-z_u\le\mathbb P(u\in I)\le r_u$ with $z_u\ge0$ and $\sum z_u\le4\eta n$.
+
+For each value of $I$ we apply Lemma~\ref{lem:base} to the graph $G[I]$ and the matrix $W[I]$. By Lemma~\ref{lem:sparse} and \ref{F1}, $\tr X'[I]^+\le\sum_I\pi_u+\kappa n$ and $\tr X'[I]\ge\sum_I(\pi_u-\sigma_u)-\kappa n$. This gives
+\[
+ \alpha(G')\ge|I|-\tau(G[I])\ge\sum_I\bigl(\tfrac56-\tfrac13\pi_u-2\sigma_u\bigr)-\tfrac{13}3\kappa n .
+\]
+We take the average over $I$, where replacing $\mathbb P(u\in I)$ by $r_u$ costs at most $\tfrac56z_u$:
+\[
+ \alpha(G')\ge\sum_{V_1}r_u\bigl(\tfrac56-\tfrac13\pi_u-2\sigma_u\bigr)-\tfrac{10}3\eta n-\tfrac{13}3\kappa n .
+\]
+It remains to compare the terms one vertex at a time. For $u\in V_1$ let
+\[
+ F_u=r_u\bigl(\tfrac56-\tfrac13\pi_u-2\sigma_u\bigr)-\bigl(1-\nu_u-\tfrac16\mu_u\bigr)=\tfrac56r_u-1+x_u+\tfrac16y_u+(1-2r_u)\bigl(\sigma_u+\tfrac16\pi_u\bigr).
+\]
+If $x_u\ge1-\eta$, then $r_u\le\eta\le\tfrac12$ and $F_u\ge-1+x_u\ge-\eta$. Otherwise $|x_u-y_u|<\eta$, because $u\notin U$. Then $h_u<1$, $r_u=1-h_u$ and $x_u+\tfrac16y_u\ge\tfrac76h_u-\eta$. By \eqref{eq:xy} $h_u\ge\tfrac12(1-\eta^2)$, so
+$1-2r_u\ge-\eta^2$, and $\sigma_u+\tfrac16\pi_u\le R=1/\eta$. Hence $F_u\ge\tfrac56(1-h_u)-1+\tfrac76h_u-2\eta=\tfrac13h_u-\tfrac16-2\eta\ge-3\eta$. So $F_u\ge-3\eta$ in both cases, and
+\[
+ \alpha(G')\ge\sum_{V'}\bigl(1-\nu_u-\tfrac16\mu_u\bigr)-\bigl(5+3+\tfrac{10}3\bigr)\eta n-\tfrac{13}3\kappa n ,
+\]
+where the error is at most $12\eta n$. This proves \eqref{eq:goal}, and with it Theorem~\ref{thm:limitexplicit}.
+
+\paragraph{Conditions on the parameters.} Let $\eta\le\tfrac1{10}$. Then $C_1\le1.1/\eta$ and $C_1^3\le1.331/\eta^3$, and $K\ge1/\omega=288B^4/\eta^{14}$.
+\begin{itemize}[leftmargin=1.6em]
+\item $\delta K\ge B$, since $K\ge96B^3/\eta^5$.
+\item $BC_1^3\le\frac{\eta^3}{256}\delta K$, since $K\ge256\cdot1.331\cdot96\,B^3/\eta^{11}$.
+\item $32C_1^3B\eta_1/\eta^2\le\frac{\eta^3}{256}\delta$, since $\eta_1/\delta=\eta^8/B^2$ and $B\ge8192\cdot1.331$.
+\item $4R^2/K$, $8\delta R$ and $12\omega$ are at most $\eta^4/(12B^2)$. The second is an equality.
+\item $|H_0|\le6n/(\eta^2c)\le\eta n$ and $3/(\eta_3^2c)=108/(\eta^4c)\le\eta$, since $c\ge16K/\eta^5$.
+\item $\frac{13}3\kappa=\frac{13\eta^2}{6B}<\frac\eta{100}$.
+\end{itemize}
+The value of $\log\log c_0(\eta)$ is of order $\eta^{-6}$.
