@@ -19,6 +19,9 @@ constant is at least $\tfrac32$ for planar graphs. For maximum degree 3 it is at
 the best constant, which is about 1.979.
 This has not been checked in Lean either.
 
+There are also results for particular classes. The best constant is $2$ for split graphs and $\tfrac{12}7$ for cographs, and the
+constant is at least $\tfrac85$ for triangle-free graphs. The last of these is computer-assisted, and none has been checked in Lean.
+
 As the average degree tends to infinity, the best constant tends to exactly $\tfrac{12}7$. This proof is by hand, and has not
 been checked in Lean.
 
@@ -34,6 +37,7 @@ been checked in Lean.
 | [`bounded-degree/`](bounded-degree) | Proof of the bounds for average degree at most 13.98, the certificates, two checkers and the referee report |
 | [`large-degree/`](large-degree) | Proof that the best constant tends to $\tfrac{12}7$ as the average degree grows, and the referee report |
 | [`bounded-max-degree/`](bounded-max-degree) | Results for graphs of maximum degree 2, 3 and 4, with certificates, two checkers and the referee report |
+| [`graph-classes/`](graph-classes) | Results for cographs, split graphs, chordal graphs, triangle-free graphs and graphs with few cycles, with certificates, checkers and the referee report |
 | [`regular-graphs/`](regular-graphs) | Evidence that the best constant is $\tfrac85$: results on unions of regular graphs, and the search for a smaller ratio |
 | [`vertex-bonus/`](vertex-bonus) | A conjecture for all diagonal matrices, and weaker statements that we can prove. Not reviewed |
 | [`seven-fifths/`](seven-fifths) | An earlier and weaker bound, kept as part of the record |
@@ -53,6 +57,8 @@ been checked in Lean.
 | Signless Laplacian energy $\ge \tfrac43\tau$ | Lean: `LapEnergy.signlessEnergy_ge` |
 | Laplacian energy $\ge \tfrac{36}{25}\tau$ | Written proof with exact computer checks, reviewed by a separate AI agent. **Not in Lean** |
 | Better constants for average degree at most 13.98 | Written proof with exact computer checks, reviewed by a separate AI agent. **Not in Lean** |
+| Constants for graphs of maximum degree 2, 3 and 4 | Written proofs, with exact computer checks for 3 and 4, reviewed by a separate AI agent. **Not in Lean** |
+| Results for particular classes of graphs | Written proofs, with exact computer checks for triangle-free graphs, reviewed by a separate AI agent that repaired one step. **Not in Lean** |
 | The best constant tends to $\tfrac{12}7$ for large average degree | Written proof, reviewed by a separate AI agent. **Not in Lean** |
 | $\tfrac43$ is best possible for general $W$ | Short written proof in the paper |
 | A connected 18-vertex graph with Laplacian energy below $2\tau$ | Short written proof, and exact arithmetic |

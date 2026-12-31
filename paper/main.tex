@@ -217,7 +217,7 @@ The theorem applies to several familiar classes of graphs, because their average
 \begin{corollary}\label{cor:classes}
 The inequality $\LE(G)\ge\lambda\,\tau(G)$ holds with
 \begin{enumerate}[leftmargin=1.8em,label=(\alph*)]
-\item $\lambda=\tfrac85$ if $G$ is outerplanar, or planar and triangle-free;
+\item $\lambda=\tfrac85$ if $G$ is outerplanar;
 \item $\lambda=\tfrac32$ if $G$ is planar.
 \end{enumerate}
 \end{corollary}
@@ -247,6 +247,31 @@ at most $16$ vertices (for $\Delta=3$) or $12$ vertices (for $\Delta=4$).
 
 We do not know the best constant for each average degree. For average degree at most $4$, the smallest ratio we have found is $\tfrac{40}{23}\approx1.739$,
 for the disjoint union of the Clebsch graph and four copies of $K_4$.
+
+For some classes of graphs the original conjecture is true, or the best constant is known.
+
+\begin{theorem}\label{thm:classes}
+Let $G$ be a graph with at least one edge.
+\begin{enumerate}[leftmargin=1.8em,label=(\alph*)]
+\item If every component of $G$ is a split graph or a trivially perfect graph, then $\LE(G)\ge2\tau(G)$.
+\item If every component of $G$ has at most one cycle, then $\LE(G)>\lambda_2\,\tau(G)$, with $\lambda_2$ as in Theorem~\ref{thm:maxdeg}, and
+this constant is best possible. If in addition no component is a $5$-cycle, then $\LE(G)\ge2\tau(G)$.
+\item If $G$ is a cograph, then $\LE(G)\ge\tfrac{12}7\,\tau(G)$, and this constant is best possible.
+\item If $G$ is triangle-free, then $\LE(G)\ge\tfrac85\,\tau(G)$ and $\QE(G)\ge\tfrac85\,\tau(G)$. If its average degree is also at most~$4$, then
+$\LE(G)\ge\tfrac{12}7\,\tau(G)$. This includes all planar triangle-free graphs.
+\item If $G$ is connected with $n$ vertices and $n-1+g$ edges, where $g\ge1$ and $n\ge255g$, then $\LE(G)>2\tau(G)$.
+\end{enumerate}
+\end{theorem}
+A split graph is one whose vertices can be divided into a clique and an independent set. A cograph is a graph that has no induced path on four
+vertices, and it is trivially perfect if it also has no induced $4$-cycle. The proofs are in the file \texttt{graph-classes/PROOF.md} in the repository. Part (d) relies on a computer
+check like that of Theorem~\ref{thm:bounded}, and part (b) on a small finite check. The other parts are by hand. A separate AI agent refereed the
+proofs. It found a mistake in the proof of (e) and repaired it, and it checked the certificates for (d) with its own program. For the ordinary graph energy,
+Samanta~\cite{SamantaCover} proved the bound $2\tau$ for bipartite graphs, split graphs and some other classes.
+
+Part (a) does not extend to chordal graphs, although split graphs and trivially perfect graphs are both chordal. Replace the vertices of a path on five
+vertices by cliques of sizes $900$, $1140$, $13$, $1140$ and $900$, and join consecutive cliques completely. Then $500$ copies of the
+resulting graph together with $48139$ copies of $K_{2000}$ form a chordal graph with average degree $2000$, $\tau=98274861$ and
+$\LE\approx2\tau-966.3$. The ratio is less than $2$ by only about $10^{-5}$.
 
 For graphs of very large average degree we know the best constant exactly.
 
@@ -504,7 +529,7 @@ It uses Lean~4.36.0 and Mathlib, contains no \texttt{sorry}, and depends only on
 graph, its Laplacian, its independence number and the eigenvalues are Mathlib's own definitions. The signless Laplacian and the two energies are
 defined in the file.
 
-Theorems~\ref{thm:universal}, \ref{thm:bounded}, \ref{thm:maxdeg} and~\ref{thm:limit}, the propositions in Sections~\ref{sec:results} and~\ref{sec:questions}, the counterexamples and the search over small graphs are not in this file,
+Theorems~\ref{thm:universal}, \ref{thm:bounded}, \ref{thm:maxdeg}, \ref{thm:classes} and~\ref{thm:limit}, the propositions in Sections~\ref{sec:results} and~\ref{sec:questions}, the counterexamples and the search over small graphs are not in this file,
 and Lean cannot tell us whether the results are new. Lean guarantees that the proofs are correct, but a reader still has to
 check that the three statements, and the definitions they use, say what we claim. These take up about twenty lines.
 
@@ -584,7 +609,7 @@ $\QE=\tfrac{312}{199}\tau\approx1.568\,\tau$.
 \begin{question}
 Which graphs satisfy $\LE(G)\ge2\tau(G)$? It holds for regular graphs, by the theorem of Kumar and Pragada, for graphs
 whose vertex cover number equals their matching number, and for disjoint unions of complete graphs, complete multipartite
-graphs and threshold graphs.
+graphs and threshold graphs. Theorem~\ref{thm:classes} gives more classes. It fails for some cographs and for some chordal graphs.
 \end{question}
 
 \todo{The experiments with $2703$ graphs and with strongly regular graphs in Question 2 have not been reviewed. See
@@ -626,7 +651,8 @@ agent working on large average degree proved Theorem~\ref{thm:limit}, which anot
 Theorem~\ref{thm:bounded} in its present form, with far fewer boxes, and a third proved Theorem~\ref{thm:universal}. An earlier attempt at the
 constant $1.44$ had been withdrawn because of a mistake in the cost of lost edges. Both theorems were refereed. The
 fourth agent looked for a counterexample to the conjecture in Question~\ref{q:bonus} and did not find one.
-\item The author then asked for results on particular classes of graphs. An agent proved Theorem~\ref{thm:maxdeg}, which was refereed.
+\item The author then asked for results on particular classes of graphs. One agent proved Theorem~\ref{thm:maxdeg} and another
+proved Theorem~\ref{thm:classes}. Both were refereed, and the referee repaired a mistake in the proof of Theorem~\ref{thm:classes}(e).
 \end{itemize}
 At each stage the author chose what to work on next and asked for the results to be reviewed independently. Most runs had a
 time limit. The author removed the limits on the evening of 29~December, because he suspected that they were making the
@@ -693,7 +719,7 @@ weekly limit partway through. Who can and cannot do this kind of work?
 \section{Use of AI}
 Claude produced the theorem, its proof, the counterexample, the Lean code, the figures and the first draft of all the
 text in black. We used Claude Fable~5.2 to find the counterexample, the first proof of Theorem~\ref{thm:main} and the first
-improvement on $\tfrac43$, and Claude Opus to review the proofs, find the short proof, prove Theorems~\ref{thm:universal}, \ref{thm:bounded}, \ref{thm:maxdeg} and~\ref{thm:limit}, and write
+improvement on $\tfrac43$, and Claude Opus to review the proofs, find the short proof, prove Theorems~\ref{thm:universal}, \ref{thm:bounded}, \ref{thm:maxdeg}, \ref{thm:classes} and~\ref{thm:limit}, and write
 the Lean file. The reviews were carried out by separate
 AI agents, and no human expert has reviewed the proofs. The author directed the work and takes responsibility for the
 paper.
@@ -759,6 +785,8 @@ energy--independence number conjectures, formally verified in Lean~4}, preprint 
 arXiv:2608.04367 (2026).
 \bibitem{Samanta} A.~Samanta, Deepshikha and K.~C.~Das, \emph{Energy of signed graphs and the vertex cover number},
 arXiv:2610.24146 (2026).
+\bibitem{SamantaCover} A.~Samanta, \emph{Improved bound of graph energy in terms of vertex cover number},
+arXiv:2507.00798 (2025).
 \bibitem{WangMa} L.~Wang and X.~Ma, \emph{Bounds of graph energy in terms of vertex cover number}, Linear Algebra Appl.
 \textbf{517} (2017), 207--216.
 \end{thebibliography}
