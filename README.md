@@ -21,7 +21,7 @@ For graphs of bounded average degree, another computer-assisted proof gives bett
 $\tfrac{12}7$ for average degree at most 3.59 and $\tfrac32$ for at most 6.90. In particular the
 constant is at least $\tfrac32$ for planar graphs. For maximum degree 3 it is at least $\tfrac{11}6$, and for maximum degree 2 we know
 the best constant, which is about 1.979.
-The bounds for average degree at most 4.77, 5.86 and 6.90 are proved in Lean, and the others are not.
+The bounds for bounded average degree are proved in Lean, and those for maximum degree 2 and 3 are not.
 
 There are also results for particular classes. The best constant is $2$ for split graphs and $\tfrac{12}7$ for cographs, and the
 constant is at least $\tfrac85$ for triangle-free graphs. The last of these is computer-assisted, and none has been checked in Lean.
@@ -65,8 +65,7 @@ and uses no computer calculation.
 | Laplacian energy $\ge \tfrac{28}{19}\tau$ | Lean: `LapEnergy.lapEnergy_ge_universal` |
 | Laplacian energy $\ge \tfrac85\tau$ when the average degree has fractional part in $[\tfrac9{32},\tfrac12]$ | Lean: `LapEnergy.lapEnergy_ge_of_fract` |
 | Laplacian energy $\ge \tfrac85\tau$ when the average degree is at most 5.65 | Written proof with a computer check in interval arithmetic, reviewed by a separate AI agent that wrote the checker. **In Lean only up to 4.77** |
-| Laplacian energy $\ge\tfrac85\tau$, $\tfrac{20}{13}\tau$, $\tfrac32\tau$ for average degree at most 4.77, 5.86, 6.90 | Lean: `LapEnergy.lapEnergy_ge_meanDegree_4`, `_5`, `_6` |
-| Laplacian energy $\ge\tfrac{12}7\tau$ for average degree at most 3.59 | Written proof with an exact computer check, reviewed by a separate AI agent. **Not in Lean** |
+| Laplacian energy $\ge\tfrac{12}7\tau$, $\tfrac85\tau$, $\tfrac{20}{13}\tau$, $\tfrac32\tau$ for average degree at most 3.59, 4.77, 5.86, 6.90 | Lean: `LapEnergy.lapEnergy_ge_meanDegree_3`, `_4`, `_5`, `_6` |
 | Constants for graphs of maximum degree 2, 3 and 4 | Written proofs, with exact computer checks for 3 and 4, reviewed by a separate AI agent. **Not in Lean** |
 | Results for particular classes of graphs | Written proofs, with exact computer checks for triangle-free graphs, reviewed by a separate AI agent that repaired one step. **Not in Lean** |
 | The best constant tends to $\tfrac{12}7$ for large average degree | Lean: `LapEnergy.limit_lap`, `LapEnergy.limit_signless`, `LapEnergy.limit_sharp_lap` and `LapEnergy.limit_sharp_signless` |
