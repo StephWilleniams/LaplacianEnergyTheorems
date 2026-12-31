@@ -26,17 +26,17 @@ This has not been checked in Lean.
 There are also results for particular classes. The best constant is $2$ for split graphs and $\tfrac{12}7$ for cographs, and the
 constant is at least $\tfrac85$ for triangle-free graphs. The last of these is computer-assisted, and none has been checked in Lean.
 
-As the average degree tends to infinity, the best constant tends to exactly $\tfrac{12}7$. This proof is by hand, and has not
-been checked in Lean.
+As the average degree tends to infinity, the best constant tends to exactly $\tfrac{12}7$. This is proved in Lean
+and uses no computer calculation.
 
-> **Status: working draft.** The main theorem, the bounds $\tfrac{28}{19}$ and $\tfrac85$ above, and the main examples are checked in Lean. The paper is unfinished, and no human expert has reviewed
+> **Status: working draft.** The main theorem, the bounds $\tfrac{28}{19}$ and $\tfrac85$ above (except for average degree at most 5.65), the limit $\tfrac{12}7$, and the main examples are checked in Lean. The paper is unfinished, and no human expert has reviewed
 > it. A literature search found no earlier version of the theorem, but MathSciNet and zbMATH have not been searched.
 
 ## What is here
 
 | Folder | Contents |
 | --- | --- |
-| [`lean/`](lean) | Lean 4 proofs of the main theorem, both corollaries, their sharpness, the 18-vertex counterexample, the graph with ratio $\tfrac85$, the bound $\tfrac{28}{19}$ for all graphs, and the bound $\tfrac85$ for average degrees away from an integer |
+| [`lean/`](lean) | Lean 4 proofs of the main theorem, both corollaries, their sharpness, the 18-vertex counterexample, the graph with ratio $\tfrac85$, the bound $\tfrac{28}{19}$ for all graphs, the limit $\tfrac{12}7$ for large average degree, and the bound $\tfrac85$ for average degrees away from an integer |
 | [`all-graphs/`](all-graphs) | Proof that the Laplacian energy is at least $\tfrac{28}{19}\tau$, its certificate, two checkers and the referee reports |
 | [`fractional-part/`](fractional-part) | Proof of the bound $\tfrac85$ when the average degree is not close to an integer, with certificates, an exact checker and the referee report |
 | [`small-average-degree/`](small-average-degree) | Proof of the bound $\tfrac85$ for average degree at most 5.65 and in some intervals up to 11.2, with certificates, a checker and the referee report |
@@ -68,7 +68,7 @@ been checked in Lean.
 | Better constants for average degree at most 6.90 | Written proof with exact computer checks, reviewed by a separate AI agent. **Not in Lean** |
 | Constants for graphs of maximum degree 2, 3 and 4 | Written proofs, with exact computer checks for 3 and 4, reviewed by a separate AI agent. **Not in Lean** |
 | Results for particular classes of graphs | Written proofs, with exact computer checks for triangle-free graphs, reviewed by a separate AI agent that repaired one step. **Not in Lean** |
-| The best constant tends to $\tfrac{12}7$ for large average degree | Written proof, reviewed by a separate AI agent. **Not in Lean** |
+| The best constant tends to $\tfrac{12}7$ for large average degree | Lean: `LapEnergy.limit_lap`, `LapEnergy.limit_signless`, `LapEnergy.limit_sharp_lap` and `LapEnergy.limit_sharp_signless` |
 | $\tfrac43$ is best possible for general $W$ | Lean: `LapEnergy.sharp_iff` and `LapEnergy.sharp_trace_zero` |
 | A connected 18-vertex graph with Laplacian energy below $2\tau$ | Lean: `LapEnergy.graph18_counterexample` |
 | A connected 13-vertex graph with signless Laplacian energy below $2\tau$ | Exact arithmetic |

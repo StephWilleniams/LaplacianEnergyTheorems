@@ -10,11 +10,19 @@ Lean 4.36.0 with Mathlib. No `sorry`, no `native_decide`, and only the three sta
 | `Graph54.lean` | `graph54_eight_fifths`: a graph with Laplacian energy exactly (8/5) tau |
 | `Fractional.lean` | `lapEnergy_ge_of_fract`, `signlessEnergy_ge_of_fract`, `posPart_ge_of_fract`: the bound 8/5 when the mean degree has fractional part in [9/32, 1/2] (for the signless energy, [1/2, 23/32]) |
 | `Universal.lean` | `lapEnergy_ge_universal`: the bound 28/19 for every graph |
+| `Limit.lean` | `limit_lap`, `limit_signless`: for every eps > 0 the bound 12/7 - eps holds when the mean degree is large enough |
+| `LimitSharp.lean` | `limit_sharp_lap`, `limit_sharp_signless`: 12/7 is best possible for large mean degree |
+| `BaseLemma2.lean` | `lemmaB`: a bound for tau for every graph and every real diagonal matrix, used for `Limit` |
 
 Everywhere `card V - indepNum` is the vertex cover number tau.
 
 `lake exe cache get` fetches Mathlib. Then `lake build` checks everything and takes about two hours on one core, most of it for `Strips/` and `Roots/`. Several files are built at
 the same time on a machine with more cores; with 16 GB of memory or less, use `LEAN_NUM_THREADS=1 lake build`.
+
+## The limit theorem
+
+No computer calculation is involved. `BaseLemma` and `BaseLemma2` prove `lemmaB`. `LimDense`, `LimWeight` and `LimSpec` find sets of vertices that span few edges and have large weight, and
+`LimCore` and `Limit` combine the two. The argument follows `../large-degree/PROOF.md`, but uses one fixed weight in place of the random set and the minimax theorem.
 
 ## How the proofs with computer checks are organised
 
