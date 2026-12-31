@@ -30,7 +30,7 @@ the result must be removed or presented as a calculation or a conjecture.
 | 23 | Enumeration of connected graphs (n <= 14 for LE, n <= 10 for QE) and the lemma behind it | a computation, cannot be done in Lean at this size; the lemma could be |
 | 24 | After `thm:fractional`: 41/25 for f in [11/32, 13/32], 3/2 for f in [9/32, 43/64] | no |
 | 25 | The example with QE = (312/199) tau | `graphQ_signlessEnergy` |
-| 26 | The connected graph with 1064 vertices | no |
+| 26 | The connected graph with 1064 vertices, LE < 1.641 tau | `connected_example` |
 | 27 | tr (I - A)^+ >= (3/2) n - alpha (open questions) | `sum_one_sub_ge`, `sum_sub_one_ge` |
 | 28 | Lemma `lem:base` and the other lemmas of the appendix on the limit theorem; Proposition `prop:local` | `lemmaB`, `Pair.star`, `sparse_dense`, `sparse_weight`, `core_limit`; `local_ineq` |
 | 29 | Equality in Lemma `lem:base` for disjoint edges with p = 1 | no |
