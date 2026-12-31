@@ -116,13 +116,17 @@ $Q=D+A$, the Laplacian and signless Laplacian energies are
 The Laplacian energy was introduced by Gutman and Zhou~\cite{GutmanZhou}.
 
 For the ordinary graph energy, Kumar and Pragada~\cite{KumarPragada} proved $\nuc{A}\ge 2\tau$, which had been
-conjectured by Fajtlowicz~\cite{Fajtlowicz}. Cazenave~\cite{Cazenave} lists the Laplacian analogue,
+conjectured by Fajtlowicz~\cite{Fajtlowicz} (Conjecture~543 in the survey of Aouchiche and Hansen~\cite{AouchicheHansen}). Cazenave~\cite{Cazenave} lists the Laplacian analogue,
 $\LE(G)\ge 2\tau$ for connected $G$, among automatically generated statements that resisted several AI systems
 (Table~1, entry~40). Weaker bounds for $\nuc A$ in terms of $\tau$ were known earlier~\cite{WangMa,Akbari}. Abiad et
 al.~\cite{Abiad} approached the problem through semidefinite programming, Mojallal~\cite{Mojallal} studied the case of
-equality, and Samanta, Deepshikha and Das~\cite{Samanta} extended the bound to signed graphs. In our search we found
-bounds of this kind only for matrices with zero diagonal, and we did not find a lower bound for $\LE$ or $\QE$ that is
-proportional to $\tau$.
+equality, and Samanta, Deepshikha and Das~\cite{Samanta} extended the bound to signed graphs. In our search we
+did not find a lower bound proportional to $\tau$ for any class of matrices with nonzero diagonal, or for $\LE$ or $\QE$ in general.
+
+The conjecture for $\LE$ is also related to an older one. Gutman et al.~\cite{GutmanEtAl} conjectured that $\nuc A\le\LE(G)$ for every graph, and
+Stevanovi\'c, Stankovi\'c and Milo\v sevi\'c~\cite{Stevanovic} and Liu and Liu~\cite{LiuLiu} found counterexamples. Since $\nuc A\ge2\tau$, every graph with $\LE(G)<2\tau$ is
+also a counterexample to the older conjecture. For bipartite graphs $\nuc A\le\LE(G)$ does hold, by a theorem of So et al.~\cite{SoEtAl}, so
+$\LE(G)\ge2\tau$ for these graphs follows from known results.
 
 \begin{theorem}\label{thm:main}
 For every finite simple graph $G$ and every real diagonal matrix $W$,
@@ -171,17 +175,17 @@ used in its proof is not of the form $D-cI$. In fact the constant for the Laplac
 For every finite simple graph, $\LE(G)\ge\tfrac{36}{25}\,\tau(G)$.
 \end{theorem}
 The proof is in the file \texttt{all-graphs/PROOF.md} in the repository. Like the proof
-of Theorem~\ref{thm:main} it is an induction that deletes a vertex $v$ and its neighbours, but it differs in four ways.
+of Theorem~\ref{thm:main} it is an induction that deletes a vertex $v$ and its neighbours. Two steps come from the proof of Kumar and Pragada~\cite{KumarPragada} for $\nuc A$:
+we add up the inequality for a single deletion over all vertices~$v$, and we then reduce the sum to one inequality for each edge. The rest of the argument differs in
+three ways.
 Let $c$ be the average degree or $9$, whichever is larger.
 \begin{enumerate}[leftmargin=1.8em]
 \item It uses the degrees. The induction is over matrices $P-A=M-N$ as in Section~\ref{sec:proof}, but only those with
 $p_u\ge d_u-c$ for every vertex $u$, and the
 inequality includes a small penalty for the edges that have been lost in earlier steps.
-\item Instead of choosing one vertex to delete, we average the inequality for a single step over all vertices.
 \item It uses further inequalities for the entries of $M$ and $N$. One of them comes from the Schur product theorem, by which the
 matrix with entries $M_{uv}^3$ is positive semidefinite.
-\item The average then splits into a sum over edges, so it is enough to prove one inequality for a pair of adjacent vertices, in six
-real variables. We divide the space into $1725$ boxes, and on each box we check that the Bernstein coefficients of a polynomial are
+\item The inequality for an edge has six real variables, and we prove it with a computer. We divide the space into $1725$ boxes, and on each box we check that the Bernstein coefficients of a polynomial are
 nonnegative, in exact arithmetic.
 \end{enumerate}
 A separate AI agent refereed the argument and found no gap. It also wrote its own program to check
@@ -313,6 +317,8 @@ With $c=2m/n$ we have $(Q-cI)-(L-cI)=2A$, so the first inequality is the triangl
 of Kumar and Pragada~\cite{KumarPragada}.
 \end{proof}
 
+\todo{The works of Fajtlowicz, Gutman et al., Liu and Liu, So et al. and Stevanovi\'c et al. are cited from other papers and database records. Read them, and check the
+current title of Ke's preprint.}
 \todo{Literature: search MathSciNet and zbMATH, which Claude cannot reach. Check whether $\LE+\QE\ge2\nuc A$ is in Abreu
 et al., Linear Algebra Appl.\ 435 (2011).}
 
@@ -425,8 +431,9 @@ hypothesis for $G[S]$ and Proposition~\ref{prop:local} give
 The neighbours of $v$ together with a vertex cover of $G[S]$ cover $G$, so $\tau(G)\le\tau(G[S])+d$.
 \end{proof}
 
-Kumar and Pragada~\cite{KumarPragada} also delete a vertex and its neighbours in their proof for $\nuc A$. We adapted
-this idea to matrices with a nonzero diagonal, but we do not use their theorem.
+The method is based on the proof of Kumar and Pragada~\cite{KumarPragada} for $\nuc A$. They also delete a vertex and its neighbours, use a
+Schur complement to bound the trace norm of what is left, and argue by induction. They sum over all vertices, where we choose a vertex at which $\max(\mu_v,\nu_v)$ is smallest, and
+we have to allow for a nonzero diagonal. We do not use their theorem.
 
 \section{Counterexamples to the original conjecture}
 \begin{proposition}\label{prop:counterexample}
@@ -772,21 +779,31 @@ apply induction to $G[S]$. \qed
 semidefinite programming}, arXiv:2509.05814 (2025).
 \bibitem{Akbari} S.~Akbari, S.~K\"u\c{c}\"uk\c{c}if\c{c}i, H.~Saveh and E.~\c{S}.~Yaz{\i}c{\i}, \emph{A lower bound for the
 energy of graphs in terms of the vertex cover number}, Discrete Math. \textbf{348} (2025), 114582.
-\bibitem{Balla} I.~Balla, \emph{Equiangular lines via matrix projection}, arXiv:2110.15842 (2021).
+\bibitem{AouchicheHansen} M.~Aouchiche and P.~Hansen, \emph{A survey of automated conjectures in spectral graph theory}, Linear Algebra Appl.
+\textbf{432} (2010), 2293--2322.
+\bibitem{Balla} I.~Balla, \emph{Equiangular lines via matrix projection}, Adv. Math. \textbf{482} (2025), 110620. Theorem numbers are those of arXiv:2110.15842.
 \bibitem{Cazenave} T.~Cazenave, \emph{Lemmas and conjectures in spectral graph theory}, arXiv:2611.03879v2 (2026).
-\bibitem{Fajtlowicz} S.~Fajtlowicz, \emph{On conjectures of Graffiti}, Discrete Math. \textbf{72} (1988), 113--118.
+\bibitem{Fajtlowicz} S.~Fajtlowicz, \emph{On conjectures of Graffiti.~II}, Congr. Numer. \textbf{60} (1987), 189--197.
+\bibitem{GutmanEtAl} I.~Gutman, N.~M.~M.~de Abreu, C.~T.~M.~Vinagre, A.~S.~Bonif\'acio and S.~Radenkovi\'c, \emph{Relation between energy and
+Laplacian energy}, MATCH Commun. Math. Comput. Chem. \textbf{59} (2008), 343--354.
 \bibitem{GutmanZhou} I.~Gutman and B.~Zhou, \emph{Laplacian energy of a graph}, Linear Algebra Appl. \textbf{414}
 (2006), 29--37.
 \bibitem{Ke} W.~Ke, \emph{Unbounded and small-order disproofs of the Laplacian and signless Laplacian
 energy--independence number conjectures, formally verified in Lean~4}, preprint (2026),
 \href{https://doi.org/10.5281/zenodo.25621230}{doi:10.5281/zenodo.25621230}.
 \bibitem{KumarPragada} H.~Kumar and S.~Pragada, \emph{Energy and independence number}, arXiv:2607.19817 (2026).
+\bibitem{LiuLiu} J.~Liu and B.~Liu, \emph{On relation between energy and Laplacian energy}, MATCH Commun. Math. Comput. Chem.
+\textbf{61} (2009), 403--406.
 \bibitem{Mojallal} S.~A.~Mojallal, \emph{Extremal graphs for the energy--independence number inequality},
 arXiv:2608.04367 (2026).
 \bibitem{Samanta} A.~Samanta, Deepshikha and K.~C.~Das, \emph{Energy of signed graphs and the vertex cover number},
 arXiv:2610.24146 (2026).
 \bibitem{SamantaCover} A.~Samanta, \emph{Improved bound of graph energy in terms of vertex cover number},
 arXiv:2507.00798 (2025).
+\bibitem{SoEtAl} W.~So, M.~Robbiano, N.~M.~M.~de Abreu and I.~Gutman, \emph{Applications of a theorem by Ky Fan in the theory of graph
+energy}, Linear Algebra Appl. \textbf{432} (2010), 2163--2169.
+\bibitem{Stevanovic} D.~Stevanovi\'c, I.~Stankovi\'c and M.~Milo\v sevi\'c, \emph{More on the relation between energy and Laplacian energy of
+graphs}, MATCH Commun. Math. Comput. Chem. \textbf{61} (2009), 395--401.
 \bibitem{WangMa} L.~Wang and X.~Ma, \emph{Bounds of graph energy in terms of vertex cover number}, Linear Algebra Appl.
 \textbf{517} (2017), 207--216.
 \end{thebibliography}

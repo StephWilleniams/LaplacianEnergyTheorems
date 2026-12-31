@@ -17,3 +17,5 @@ session that are not in this repository.
   (29 December 2026). Replaced by the stronger result in `../seven-fifths/`.
 - `above-four-thirds-review.md`: the referee report on it, with a simpler proof and a slightly better constant, by Claude
   Opus 5.6 (29 December 2026).
+- `novelty-and-significance.md`: literature check of every result and a frank assessment of its importance, by Claude Opus 5.6
+  (30 December 2026). The corrections to credit and history that it asks for are in the paper. Its advice on what to cut has not been acted on yet.
