@@ -74,8 +74,8 @@ at least $\tfrac43\,\tau(G)$. A recent, automatically generated conjecture propo
 the Laplacian energy, which was disproved independently by Ke and by us. We show that the best constant for the Laplacian energy
 tends to exactly $\tfrac{12}7$ as the average degree tends to infinity. For graphs in general it is at most $\tfrac85$, which we conjecture
 to be the true value, and at least $\tfrac{28}{19}\approx1.474$. We prove the conjectured bound $\tfrac85$ for every graph whose average degree has fractional part
-between $\tfrac9{32}$ and $\tfrac12$. The last two bounds rely on exact computer calculations. The main theorem and its corollary
-are formalised in Lean~4, but the other results are not.
+between $\tfrac9{32}$ and $\tfrac12$. The last two bounds rely on exact computer calculations. The main theorem, its corollary,
+the sharpness of the constant $\tfrac43$ and the two examples behind the statements about $2\tau(G)$ and $\tfrac85$ are formalised in Lean~4, but the other results are not.
 Most of the mathematics was produced by AI models under the direction of the author, and we describe that process.
 \end{abstract}
 
@@ -463,26 +463,31 @@ matrix $S$, where these products are $\pm i$. The condition cannot simply be dro
 $H=-A(K_4)$ with $W=I$ has $\nuc{H-W}=4$, whereas \eqref{eq:main} would require $\tfrac{16}3$.
 
 \section{What Lean checks}
-The file \texttt{lean/FourThirds.lean} proves three statements for every finite simple graph:
+The folder \texttt{lean} proves the following statements. In the first group, $G$ is any finite simple graph.
 \begin{center}
 \small
-\begin{tabular}{@{}ll@{}}
+\begin{tabular}{@{}lll@{}}
 \toprule
-Lean name & Statement\\
+File & Lean name & Statement\\
 \midrule
-\texttt{traceNorm\_ge} & Theorem~\ref{thm:main}, for every real diagonal $W$\\
-\texttt{lapEnergy\_ge} & $\LE(G)\ge\frac43(n-\alpha(G))$\\
-\texttt{signlessEnergy\_ge} & $\QE(G)\ge\frac43(n-\alpha(G))$\\
+\texttt{FourThirds} & \texttt{traceNorm\_ge} & Theorem~\ref{thm:main}, for every real diagonal $W$\\
+ & \texttt{lapEnergy\_ge} & $\LE(G)\ge\frac43(n-\alpha(G))$\\
+ & \texttt{signlessEnergy\_ge} & $\QE(G)\ge\frac43(n-\alpha(G))$\\
+\midrule
+\texttt{Sharp} & \texttt{sharp\_iff} & Proposition~\ref{prop:sharp}, the pairs $(\lambda,\kappa)$\\
+ & \texttt{sharp\_trace\_zero} & Proposition~\ref{prop:sharp}, trace zero\\
+\texttt{Graph18} & \texttt{graph18\_counterexample} & Proposition~\ref{prop:counterexample}\\
+\texttt{Graph54} & \texttt{graph54\_eight\_fifths} & Proposition~\ref{prop:eightfifths}\\
 \bottomrule
 \end{tabular}
 \end{center}
-It uses Lean~4.36.0 and Mathlib, contains no \texttt{sorry}, and depends only on Lean's three standard axioms. The
-graph, its Laplacian, its independence number and the eigenvalues are Mathlib's own definitions. The signless Laplacian and the two energies are
-defined in the file.
+The files use Lean~4.36.0 and Mathlib, contain no \texttt{sorry}, and depend only on Lean's three standard axioms. The
+graphs, the Laplacian, the independence number and the eigenvalues are Mathlib's own definitions. The signless Laplacian and the two energies are
+defined in the first file, and the two particular graphs in the last two. The larger one is defined in terms of the $27$ lines on a cubic surface, and Lean does not check that it comes from the generalised quadrangle.
 
-Theorems~\ref{thm:universal}, \ref{thm:fractional}, \ref{thm:bounded}, \ref{thm:maxdeg}, \ref{thm:classes} and~\ref{thm:limit}, the propositions in Sections~\ref{sec:results} and~\ref{sec:questions}, the counterexamples and the search over small graphs are not in this file,
-and Lean cannot tell us whether the results are new. Lean guarantees that the proofs are correct, but a reader still has to
-check that the three statements, and the definitions they use, say what we claim. These take up about twenty lines.
+The following are not in Lean: Theorems~\ref{thm:universal}, \ref{thm:fractional}, \ref{thm:bounded}, \ref{thm:maxdeg}, \ref{thm:classes} and~\ref{thm:limit}, the propositions that are not in the table, the smaller
+counterexamples and the search over small graphs. Lean cannot tell us whether the results are new. It guarantees that the proofs are correct, but a reader still has to
+check that the statements, and the definitions they use, say what we claim. These are short, and each has a comment that explains it.
 
 \section{Open questions}\label{sec:questions}
 \begin{question}

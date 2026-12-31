@@ -35,7 +35,7 @@ been checked in Lean.
 
 | Folder | Contents |
 | --- | --- |
-| [`lean/`](lean) | Lean 4 proof of the main theorem and both corollaries |
+| [`lean/`](lean) | Lean 4 proofs of the main theorem, both corollaries, their sharpness, the 18-vertex counterexample and the graph with ratio $\tfrac85$ |
 | [`all-graphs/`](all-graphs) | Proof that the Laplacian energy is at least $\tfrac{28}{19}\tau$, its certificate, two checkers and the referee reports |
 | [`fractional-part/`](fractional-part) | Proof of the bound $\tfrac85$ when the average degree is not close to an integer, with certificates, an exact checker and the referee report |
 | [`bounded-degree/`](bounded-degree) | Proof of the bounds for small average degree, the certificates, two checkers and the referee report |
@@ -66,14 +66,14 @@ been checked in Lean.
 | Constants for graphs of maximum degree 2, 3 and 4 | Written proofs, with exact computer checks for 3 and 4, reviewed by a separate AI agent. **Not in Lean** |
 | Results for particular classes of graphs | Written proofs, with exact computer checks for triangle-free graphs, reviewed by a separate AI agent that repaired one step. **Not in Lean** |
 | The best constant tends to $\tfrac{12}7$ for large average degree | Written proof, reviewed by a separate AI agent. **Not in Lean** |
-| $\tfrac43$ is best possible for general $W$ | Short written proof in the paper |
-| A connected 18-vertex graph with Laplacian energy below $2\tau$ | Short written proof, and exact arithmetic |
+| $\tfrac43$ is best possible for general $W$ | Lean: `LapEnergy.sharp_iff` and `LapEnergy.sharp_trace_zero` |
+| A connected 18-vertex graph with Laplacian energy below $2\tau$ | Lean: `LapEnergy.graph18_counterexample` |
 | A connected 13-vertex graph with signless Laplacian energy below $2\tau$ | Exact arithmetic |
-| A graph with Laplacian energy exactly $\tfrac85\tau$ | Written proof, and exact arithmetic |
+| A graph with Laplacian energy exactly $\tfrac85\tau$ | Lean: `LapEnergy.graph54_eight_fifths` |
 | Connected graphs with up to 14 vertices satisfy the original conjecture | Floating-point computer search, largely repeated by a separate AI agent |
 | A connected graph with Laplacian energy below $1.636716\tau$ | Exact arithmetic |
 
-The Lean file uses no `sorry` and only the three standard axioms (`propext`, `Classical.choice`, `Quot.sound`).
+The Lean files use no `sorry` and only the three standard axioms (`propext`, `Classical.choice`, `Quot.sound`).
 
 ## Checking the Lean proof
 
