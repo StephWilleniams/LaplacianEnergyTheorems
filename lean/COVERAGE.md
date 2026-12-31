@@ -23,7 +23,7 @@ the result must be removed or presented as a calculation or a conjecture.
 | 16 | Theorem `thm:bounded` | `lapEnergy_ge_meanDegree_3` to `_6` |
 | 17 | Corollary `cor:classes`: outerplanar, planar | for all graphs with m <= 2n or m <= 3n: `lapEnergy_ge_of_card_edges_le_two_mul`, `lapEnergy_ge_of_card_edges_le_three_mul`. Euler's formula is not in Lean |
 | 18 | Theorem `thm:maxdeg` (a), (b), (c) | (b), (c): `lapEnergy_ge_maxDegree_three`, `lapEnergy_ge_maxDegree_four`, `lapEnergy_ge_maxDegree_four'`. (a): `lapEnergy_gt_maxDegree_two`, `lam2_best` |
-| 19 | Theorem `thm:classes` (a) to (e) | (b): `lapEnergy_gt_lam2_of_oneCycle`, `lapEnergy_ge_two_tau_of_oneCycle`, `lam2_best`. (a): `lapEnergy_ge_two_tau_of_components`. (c): `lapEnergy_ge_of_cograph`, `cograph_best`. (d), (e): no |
+| 19 | Theorem `thm:classes` (a) to (e) | (b): `lapEnergy_gt_lam2_of_oneCycle`, `lapEnergy_ge_two_tau_of_oneCycle`, `lam2_best`. (a): `lapEnergy_ge_two_tau_of_components`. (c): `lapEnergy_ge_of_cograph`, `cograph_best`. (e): `lapEnergy_gt_two_tau_of_sparse`. (d): no |
 | 20 | The chordal example after `thm:classes` | `chordal_example` (LE < 2 tau - 966) |
 | 21 | Proposition `prop:cubic` | `regular_cubic`, without the example of equality |
 | 22 | Unions of regular graphs: the statement in the text of Appendix `app:regular` | no |

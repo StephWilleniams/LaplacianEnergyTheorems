@@ -18,6 +18,7 @@ Lean 4.36.0 with Mathlib. No `sorry`, no `native_decide`, and only the three sta
 | `FewCycles.lean`, `FewCyclesSharp.lean` | `lapEnergy_gt_lam2_of_oneCycle`, `lapEnergy_ge_two_tau_of_oneCycle`: graphs whose components have at most one cycle. `lapEnergy_gt_maxDegree_two`, `lam2_best`: the best constant for maximum degree 2. The `Cyc` files contain the proof and its certificates |
 | `ClassesA.lean`, `Multipartite.lean` | `lapEnergy_ge_two_tau_of_components`: LE >= 2 tau if every component is a split, trivially perfect or complete multipartite graph |
 | `ClassesC.lean` | `lapEnergy_ge_of_cograph`, `cograph_best`: the best constant for cographs is 12/7 |
+| `SparseConn.lean` | `lapEnergy_gt_two_tau_of_sparse`: LE > 2 tau for connected graphs with few cycles |
 | `SparseGraphs.lean` | the bounds 8/5 and 3/2 for graphs with at most 2n and 3n edges, which include all outerplanar and planar graphs (that fact is not proved, because Mathlib does not define them) |
 | `Equality.lean` | `lapEnergy_gt`, `signlessEnergy_gt`: 4/3 is strict if there is an edge. `traceNorm_eq_iff`: the equality case |
 | `KumarPragada.lean` | `energy_ge_two_tau`: the theorem of Kumar and Pragada on the ordinary graph energy. `lap_add_signless_ge_four_tau`: LE + QE >= 4 tau |

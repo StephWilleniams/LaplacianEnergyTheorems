@@ -519,6 +519,7 @@ File & Lean name & Statement\\
 \texttt{FewCyclesSharp} & \texttt{lam2\_best} & the constant $\lambda_2$ is best possible\\
 \texttt{Multipartite} & \texttt{lapEnergy\_ge\_two\_tau\_of\_components} & Theorem~\ref{thm:classes}, (a)\\
 \texttt{ClassesC} & \texttt{lapEnergy\_ge\_of\_cograph}, \texttt{cograph\_best} & Theorem~\ref{thm:classes}, (c)\\
+\texttt{SparseConn} & \texttt{lapEnergy\_gt\_two\_tau\_of\_sparse} & Theorem~\ref{thm:classes}, (e)\\
 \midrule
 \texttt{KumarPragada} & \texttt{energy\_ge\_two\_tau} & $\nuc A\ge2\tau$, theorem of Kumar and Pragada\\
  & \texttt{lap\_add\_signless\_ge} & Proposition~\ref{prop:sum}\\
@@ -543,9 +544,9 @@ Lean defines the energies as sums of $|\mu_i-c|$ over the eigenvalues, and $\tau
 Two AI agents, which used different models and did not see each other's work, compared the Lean statements and definitions with this paper. Both restated the theorems with their own definitions and let Lean derive these versions from ours. They
 found no statement that says something different from what we claim. Their reports are in the repository.
 
-\todo{Update this list as further results are proved in Lean. The audits do not yet cover \texttt{Equality}, \texttt{KumarPragada}, \texttt{FracCover}, \texttt{SparseGraphs}, \texttt{Regular}, \texttt{Examples1}, \texttt{Examples2}, \texttt{VertexBonus}, \texttt{Chordal}, \texttt{Hermitian}, \texttt{Connected1064}, \texttt{MaxDegree}, \texttt{FewCycles}, \texttt{FewCyclesSharp}, \texttt{ClassesA}, \texttt{ClassesC} and \texttt{Multipartite}; repeat them at the end.}
+\todo{Update this list as further results are proved in Lean. The audits do not yet cover \texttt{Equality}, \texttt{KumarPragada}, \texttt{FracCover}, \texttt{SparseGraphs}, \texttt{Regular}, \texttt{Examples1}, \texttt{Examples2}, \texttt{VertexBonus}, \texttt{Chordal}, \texttt{Hermitian}, \texttt{Connected1064}, \texttt{MaxDegree}, \texttt{FewCycles}, \texttt{FewCyclesSharp}, \texttt{ClassesA}, \texttt{ClassesC}, \texttt{Multipartite} and \texttt{SparseConn}; repeat them at the end.}
 The following are not in Lean: Theorem~\ref{thm:small} where Theorems~\ref{thm:fractional} and~\ref{thm:bounded} do not apply, the
-constants $\tfrac{41}{25}$ and $\tfrac32$ after Theorem~\ref{thm:fractional}, parts (d) and~(e) of Theorem~\ref{thm:classes}, the statement about unions of regular graphs in Appendix~\ref{app:regular}, and the search over small graphs. The other examples in the text are in the files \texttt{Examples1}, \texttt{Examples2}, \texttt{Chordal} and \texttt{Connected1064}. The file \texttt{lean/COVERAGE.md} lists every claim. Lean cannot tell us whether the results are new. It guarantees that the proofs are correct, but a reader still has to
+constants $\tfrac{41}{25}$ and $\tfrac32$ after Theorem~\ref{thm:fractional}, part (d) of Theorem~\ref{thm:classes}, the statement about unions of regular graphs in Appendix~\ref{app:regular}, and the search over small graphs. The other examples in the text are in the files \texttt{Examples1}, \texttt{Examples2}, \texttt{Chordal} and \texttt{Connected1064}. The file \texttt{lean/COVERAGE.md} lists every claim. Lean cannot tell us whether the results are new. It guarantees that the proofs are correct, but a reader still has to
 check that the statements, and the definitions they use, say what we claim. These are short, and each has a comment that explains it.
 
 \section{Open questions}\label{sec:questions}
@@ -747,7 +748,7 @@ apply induction to $G[S]$. \qed
 \input{limit-proof}
 
 \section{Graphs of small degree and particular classes}\label{app:classes}
-Of the results in this appendix, Theorem~\ref{thm:bounded}, Corollary~\ref{cor:classes}, Theorem~\ref{thm:maxdeg} and parts (a), (b) and (c) of Theorem~\ref{thm:classes} have been checked in Lean.
+Of the results in this appendix, Theorem~\ref{thm:bounded}, Corollary~\ref{cor:classes}, Theorem~\ref{thm:maxdeg} and parts (a), (b), (c) and (e) of Theorem~\ref{thm:classes} have been checked in Lean.
 
 The bound for all graphs can be improved when the average degree is small.
 
