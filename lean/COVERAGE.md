@@ -19,12 +19,12 @@ the result must be removed or presented as a calculation or a conjecture.
 | 12 | Proposition `prop:counterexample` | `graph18_counterexample`, `graph18_indepNum_eq` |
 | 13 | Other examples in that section: 20 vertices connected; C5 + 3 K2; K3 + K2 and K4 + 2 K2 for QE; the 13-vertex graph for QE | `graph20_counterexample`, `C5K2_example`, `K3K2_example`, `K4K2_example`, `graph13_counterexample` (for 20 and 13 vertices Lean proves LE < 31.7 and QE < 17.9, not the decimals) |
 | 14 | Proposition `prop:fractional`, and nuc(A - W) >= 2 tau for graphs with tau = matching number | `traceNorm_ge_two_fracCover`, `two_fracCover_ge`, `traceNorm_ge_two_tau_of_matching`, `traceNorm_ge_two_tau_of_bipartite` |
-| 15 | Remarks after 14: Hermitian matrices, oriented graphs, the signed K4 example | no |
+| 15 | Remarks after 14: Hermitian matrices, oriented graphs, the signed K4 example | `traceNorm_ge_hermitian`, `traceNorm_ge_oriented`, `signed_K4` |
 | 16 | Theorem `thm:bounded` | `lapEnergy_ge_meanDegree_3` to `_6` |
 | 17 | Corollary `cor:classes`: outerplanar, planar | for all graphs with m <= 2n or m <= 3n: `lapEnergy_ge_of_card_edges_le_two_mul`, `lapEnergy_ge_of_card_edges_le_three_mul`. Euler's formula is not in Lean |
 | 18 | Theorem `thm:maxdeg` (a), (b), (c) | no |
 | 19 | Theorem `thm:classes` (a) to (e) | no |
-| 20 | The chordal example after `thm:classes` | no |
+| 20 | The chordal example after `thm:classes` | `chordal_example` (LE < 2 tau - 966) |
 | 21 | Proposition `prop:cubic` | `regular_cubic`, without the example of equality |
 | 22 | Unions of regular graphs: the statement in the text of Appendix `app:regular` | no |
 | 23 | Enumeration of connected graphs (n <= 14 for LE, n <= 10 for QE) and the lemma behind it | a computation, cannot be done in Lean at this size; the lemma could be |

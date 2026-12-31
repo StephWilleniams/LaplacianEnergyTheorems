@@ -20,6 +20,8 @@ Lean 4.36.0 with Mathlib. No `sorry`, no `native_decide`, and only the three sta
 | `FracCover.lean` | `traceNorm_ge_two_fracCover`, `two_fracCover_ge`: the bound by the fractional vertex cover number, and LE >= 2 tau for bipartite graphs |
 | `Regular.lean` | `regular_cubic`: an inequality for the eigenvalues of regular graphs |
 | `Examples1.lean`, `Examples2.lean` | the examples in the paper with their exact energies or bounds for them, and the condition that every graph must satisfy if the best constant is 8/5 |
+| `Chordal.lean` | `chordal_example`: a chordal graph with LE < 2 tau |
+| `Hermitian.lean` | `traceNorm_ge_hermitian`, `traceNorm_ge_oriented`: the main theorem for Hermitian matrices |
 | `VertexBonus.lean` | `sum_one_sub_ge`: tr (I - A)^+ >= (3/2) n - alpha. `lapEnergy_ge_two_tau_of_regular` |
 | `BaseLemma2.lean` | `lemmaB`: a bound for tau for every graph and every real diagonal matrix, used for `Limit` |
 
