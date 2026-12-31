@@ -5,6 +5,8 @@ import Mathlib.Combinatorics.SimpleGraph.CycleGraph
 
 open Matrix Finset
 
+set_option maxRecDepth 100000
+
 namespace LapEnergy
 
 /-- A graph is chordal if it has no induced cycle of length at least 4. (`C ↪g G` are the embeddings of `C` as an induced subgraph.) -/
