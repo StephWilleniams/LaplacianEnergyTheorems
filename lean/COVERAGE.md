@@ -23,7 +23,7 @@ the result must be removed or presented as a calculation or a conjecture.
 | 16 | Theorem `thm:bounded` | `lapEnergy_ge_meanDegree_3` to `_6` |
 | 17 | Corollary `cor:classes`: outerplanar, planar | for all graphs with m <= 2n or m <= 3n: `lapEnergy_ge_of_card_edges_le_two_mul`, `lapEnergy_ge_of_card_edges_le_three_mul`. Euler's formula is not in Lean |
 | 18 | Theorem `thm:maxdeg` (a), (b), (c) | (b), (c): `lapEnergy_ge_maxDegree_three`, `lapEnergy_ge_maxDegree_four`, `lapEnergy_ge_maxDegree_four'`. (a): `lapEnergy_gt_maxDegree_two`, `lam2_best` |
-| 19 | Theorem `thm:classes` (a) to (e) | (b): `lapEnergy_gt_lam2_of_oneCycle`, `lapEnergy_ge_two_tau_of_oneCycle`, `lam2_best`. (a), (c), (d), (e): no |
+| 19 | Theorem `thm:classes` (a) to (e) | (b): `lapEnergy_gt_lam2_of_oneCycle`, `lapEnergy_ge_two_tau_of_oneCycle`, `lam2_best`. (a): `lapEnergy_ge_two_tau_of_components`. (c): `lapEnergy_ge_of_cograph`, `cograph_best`. (d), (e): no |
 | 20 | The chordal example after `thm:classes` | `chordal_example` (LE < 2 tau - 966) |
 | 21 | Proposition `prop:cubic` | `regular_cubic`, without the example of equality |
 | 22 | Unions of regular graphs: the statement in the text of Appendix `app:regular` | no |
@@ -36,7 +36,7 @@ the result must be removed or presented as a calculation or a conjecture.
 | 29 | Equality in Lemma `lem:base` for disjoint edges with p = 1 | no |
 | 30 | Question 2: the condition on every graph H if the best constant is 8/5 | `condition_nine` |
 | 31 | Open questions: the energy increases by at most 4 for each edge added when components are joined | `lapEnergy_add_edge_le` |
-| 32 | Open questions: LE >= 2 tau for regular graphs and for disjoint unions of complete, complete multipartite and threshold graphs; bipartite graphs | regular: `lapEnergy_ge_two_tau_of_regular`; bipartite: `lapEnergy_ge_two_tau_of_bipartite`; the others: no |
+| 32 | Open questions: LE >= 2 tau for regular graphs and for disjoint unions of complete, complete multipartite and threshold graphs; bipartite graphs | regular: `lapEnergy_ge_two_tau_of_regular`; bipartite: `lapEnergy_ge_two_tau_of_bipartite`; the others: `lapEnergy_ge_two_tau_of_components` |
 | 33 | The ratio 40/23 for the Clebsch graph with four copies of K4 | `clebsch_example` |
 | 34 | 11 is the smallest order of a counterexample if the graph need not be connected | a computation |
 | 35 | tau = n - alpha is the vertex cover number | `vertexCoverNum_eq` |

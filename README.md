@@ -24,7 +24,7 @@ the best constant, which is about 1.979.
 The bounds for bounded average degree and for maximum degree 2 and 3 are proved in Lean. The step to planar graphs (Euler's formula) is not.
 
 There are also results for particular classes. The best constant is $2$ for split graphs and $\tfrac{12}7$ for cographs, and the
-constant is at least $\tfrac85$ for triangle-free graphs. The last of these is computer-assisted, and none has been checked in Lean.
+constant is at least $\tfrac85$ for triangle-free graphs. The first two are proved in Lean. The last is computer-assisted and has not been checked in Lean.
 
 As the average degree tends to infinity, the best constant tends to exactly $\tfrac{12}7$. This is proved in Lean
 and uses no computer calculation.

@@ -517,6 +517,8 @@ File & Lean name & Statement\\
 \texttt{FewCycles} & \texttt{lapEnergy\_gt\_maxDegree\_two} & Theorem~\ref{thm:maxdeg}, (a)\\
  & \texttt{lapEnergy\_gt\_lam2\_of\_oneCycle} & Theorem~\ref{thm:classes}, (b)\\
 \texttt{FewCyclesSharp} & \texttt{lam2\_best} & the constant $\lambda_2$ is best possible\\
+\texttt{Multipartite} & \texttt{lapEnergy\_ge\_two\_tau\_of\_components} & Theorem~\ref{thm:classes}, (a)\\
+\texttt{ClassesC} & \texttt{lapEnergy\_ge\_of\_cograph}, \texttt{cograph\_best} & Theorem~\ref{thm:classes}, (c)\\
 \midrule
 \texttt{KumarPragada} & \texttt{energy\_ge\_two\_tau} & $\nuc A\ge2\tau$, theorem of Kumar and Pragada\\
  & \texttt{lap\_add\_signless\_ge} & Proposition~\ref{prop:sum}\\
@@ -541,9 +543,9 @@ Lean defines the energies as sums of $|\mu_i-c|$ over the eigenvalues, and $\tau
 Two AI agents, which used different models and did not see each other's work, compared the Lean statements and definitions with this paper. Both restated the theorems with their own definitions and let Lean derive these versions from ours. They
 found no statement that says something different from what we claim. Their reports are in the repository.
 
-\todo{Update this list as further results are proved in Lean. The audits do not yet cover \texttt{Equality}, \texttt{KumarPragada}, \texttt{FracCover}, \texttt{SparseGraphs}, \texttt{Regular}, \texttt{Examples1}, \texttt{Examples2}, \texttt{VertexBonus}, \texttt{Chordal}, \texttt{Hermitian}, \texttt{Connected1064}, \texttt{MaxDegree}, \texttt{FewCycles} and \texttt{FewCyclesSharp}; repeat them at the end.}
+\todo{Update this list as further results are proved in Lean. The audits do not yet cover \texttt{Equality}, \texttt{KumarPragada}, \texttt{FracCover}, \texttt{SparseGraphs}, \texttt{Regular}, \texttt{Examples1}, \texttt{Examples2}, \texttt{VertexBonus}, \texttt{Chordal}, \texttt{Hermitian}, \texttt{Connected1064}, \texttt{MaxDegree}, \texttt{FewCycles}, \texttt{FewCyclesSharp}, \texttt{ClassesA}, \texttt{ClassesC} and \texttt{Multipartite}; repeat them at the end.}
 The following are not in Lean: Theorem~\ref{thm:small} where Theorems~\ref{thm:fractional} and~\ref{thm:bounded} do not apply, the
-constants $\tfrac{41}{25}$ and $\tfrac32$ after Theorem~\ref{thm:fractional}, Theorem~\ref{thm:classes} except for part~(b), the statement about unions of regular graphs in Appendix~\ref{app:regular}, and the search over small graphs. The other examples in the text are in the files \texttt{Examples1}, \texttt{Examples2}, \texttt{Chordal} and \texttt{Connected1064}. The file \texttt{lean/COVERAGE.md} lists every claim. Lean cannot tell us whether the results are new. It guarantees that the proofs are correct, but a reader still has to
+constants $\tfrac{41}{25}$ and $\tfrac32$ after Theorem~\ref{thm:fractional}, parts (d) and~(e) of Theorem~\ref{thm:classes}, the statement about unions of regular graphs in Appendix~\ref{app:regular}, and the search over small graphs. The other examples in the text are in the files \texttt{Examples1}, \texttt{Examples2}, \texttt{Chordal} and \texttt{Connected1064}. The file \texttt{lean/COVERAGE.md} lists every claim. Lean cannot tell us whether the results are new. It guarantees that the proofs are correct, but a reader still has to
 check that the statements, and the definitions they use, say what we claim. These are short, and each has a comment that explains it.
 
 \section{Open questions}\label{sec:questions}
@@ -608,9 +610,8 @@ $\QE=\tfrac{312}{199}\tau\approx1.568\,\tau$.
 \end{question}
 
 \begin{question}
-Which graphs satisfy $\LE(G)\ge2\tau(G)$? It holds for regular graphs, by the theorem of Kumar and Pragada, for graphs
-whose vertex cover number equals their matching number, and for disjoint unions of complete graphs, complete multipartite
-graphs and threshold graphs. Theorem~\ref{thm:classes} gives more classes. It fails for some cographs and for some chordal graphs.
+Which graphs satisfy $\LE(G)\ge2\tau(G)$? It holds for regular graphs, by the theorem of Kumar and Pragada, and for graphs
+whose vertex cover number equals their matching number. Theorem~\ref{thm:classes} gives more classes. It fails for some cographs and for some chordal graphs.
 \end{question}
 
 \todo{The experiments with $2703$ graphs and with strongly regular graphs in Question 2 have not been reviewed. See
@@ -746,7 +747,7 @@ apply induction to $G[S]$. \qed
 \input{limit-proof}
 
 \section{Graphs of small degree and particular classes}\label{app:classes}
-Of the results in this appendix, Theorem~\ref{thm:bounded}, Corollary~\ref{cor:classes}, Theorem~\ref{thm:maxdeg} and part (b) of Theorem~\ref{thm:classes} have been checked in Lean.
+Of the results in this appendix, Theorem~\ref{thm:bounded}, Corollary~\ref{cor:classes}, Theorem~\ref{thm:maxdeg} and parts (a), (b) and (c) of Theorem~\ref{thm:classes} have been checked in Lean.
 
 The bound for all graphs can be improved when the average degree is small.
 
@@ -809,7 +810,7 @@ For some classes of graphs the original conjecture is true, or the best constant
 \begin{theorem}\label{thm:classes}
 Let $G$ be a graph with at least one edge.
 \begin{enumerate}[leftmargin=1.8em,label=(\alph*)]
-\item If every component of $G$ is a split graph or a trivially perfect graph, then $\LE(G)\ge2\tau(G)$.
+\item If every component of $G$ is a split graph, a trivially perfect graph or a complete multipartite graph, then $\LE(G)\ge2\tau(G)$.
 \item If every component of $G$ has at most one cycle, then $\LE(G)>\lambda_2\,\tau(G)$, with $\lambda_2$ as in Theorem~\ref{thm:maxdeg}, and
 this constant is best possible. If in addition no component is a $5$-cycle, then $\LE(G)\ge2\tau(G)$.
 \item If $G$ is a cograph, then $\LE(G)\ge\tfrac{12}7\,\tau(G)$, and this constant is best possible.
@@ -819,7 +820,7 @@ $\LE(G)\ge\tfrac{12}7\,\tau(G)$. This includes all planar triangle-free graphs.
 \end{enumerate}
 \end{theorem}
 A split graph is one whose vertices can be divided into a clique and an independent set. A cograph is a graph that has no induced path on four
-vertices, and it is trivially perfect if it also has no induced $4$-cycle. The proofs are in the file \texttt{graph-classes/PROOF.md} in the repository. Part (d) relies on a computer
+vertices, and it is trivially perfect if it also has no induced $4$-cycle. The proofs are in the file \texttt{graph-classes/PROOF.md} in the repository, except that the case of (a) in which components of different kinds occur together with complete multipartite graphs was proved directly in Lean. Part (d) relies on a computer
 check like that of Theorem~\ref{thm:bounded}, and part (b) on a small finite check. The other parts are by hand. A separate AI agent refereed the
 proofs. It found a mistake in the proof of (e) and repaired it, and it checked the certificates for (d) with its own program. A second referee, which was a different model, found a step without proof in a lemma behind (b), and supplied the argument. For the ordinary graph energy,
 Samanta~\cite{SamantaCover} proved the bound $2\tau$ for bipartite graphs, split graphs and some other classes.
