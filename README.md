@@ -15,7 +15,8 @@ been checked in Lean. The best constant is between $\tfrac{36}{25}$ and $\tfrac8
 
 For graphs of bounded average degree, another computer-assisted proof gives better constants. For example, the constant is
 $\tfrac{12}7$ for average degree at most 3.59, $\tfrac85$ for at most 4.77, and $\tfrac{36}{25}$ for at most 9.96. In particular the
-constant is at least $\tfrac{12}7$ for graphs of maximum degree 3, $\tfrac85$ for maximum degree 4, and $\tfrac32$ for planar graphs.
+constant is at least $\tfrac32$ for planar graphs. For maximum degree 3 it is at least $\tfrac{11}6$, and for maximum degree 2 we know
+the best constant, which is about 1.979.
 This has not been checked in Lean either.
 
 As the average degree tends to infinity, the best constant tends to exactly $\tfrac{12}7$. This proof is by hand, and has not
@@ -32,6 +33,7 @@ been checked in Lean.
 | [`all-graphs/`](all-graphs) | Proof that the Laplacian energy is at least $\tfrac{36}{25}\tau$, its certificate, two checkers and the referee report |
 | [`bounded-degree/`](bounded-degree) | Proof of the bounds for average degree at most 13.98, the certificates, two checkers and the referee report |
 | [`large-degree/`](large-degree) | Proof that the best constant tends to $\tfrac{12}7$ as the average degree grows, and the referee report |
+| [`bounded-max-degree/`](bounded-max-degree) | Results for graphs of maximum degree 2, 3 and 4, with certificates, two checkers and the referee report |
 | [`regular-graphs/`](regular-graphs) | Evidence that the best constant is $\tfrac85$: results on unions of regular graphs, and the search for a smaller ratio |
 | [`vertex-bonus/`](vertex-bonus) | A conjecture for all diagonal matrices, and weaker statements that we can prove. Not reviewed |
 | [`seven-fifths/`](seven-fifths) | An earlier and weaker bound, kept as part of the record |

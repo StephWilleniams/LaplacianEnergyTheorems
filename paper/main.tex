@@ -217,17 +217,33 @@ The theorem applies to several familiar classes of graphs, because their average
 \begin{corollary}\label{cor:classes}
 The inequality $\LE(G)\ge\lambda\,\tau(G)$ holds with
 \begin{enumerate}[leftmargin=1.8em,label=(\alph*)]
-\item $\lambda=\tfrac{12}7$ if every vertex of $G$ has degree at most $3$;
-\item $\lambda=\tfrac85$ if every vertex of $G$ has degree at most $4$;
 \item $\lambda=\tfrac85$ if $G$ is outerplanar, or planar and triangle-free;
 \item $\lambda=\tfrac32$ if $G$ is planar.
 \end{enumerate}
 \end{corollary}
 \begin{proof}
-The average degree is at most $3$ in (a) and at most $4$ in (b). By Euler's formula it is less than $4$ in (c) and less than
-$6$ in (d). The constants for these values are in the table.
+By Euler's formula the average degree is less than $4$ in (a) and less than $6$ in (b). The constants for these values are in the
+table.
 \end{proof}
-Part (b) includes the graphs of carbon skeletons of molecules, for which graph energy was first studied.
+When every vertex has small degree we can do better.
+
+\begin{theorem}\label{thm:maxdeg}
+Let $G$ be a graph with at least one edge and maximum degree at most $\Delta$.
+\begin{enumerate}[leftmargin=1.8em,label=(\alph*)]
+\item If $\Delta=2$, then $\LE(G)>\lambda_2\,\tau(G)$ with $\lambda_2=\frac{43\sqrt5-15}{41}\approx1.9793$, and this constant is best possible.
+\item If $\Delta=3$, then $\LE(G)\ge\tfrac{11}6\,\tau(G)$.
+\item If $\Delta=4$, then $\LE(G)\ge\tfrac{12}7\,\tau(G)$, and $\LE(G)\ge\tfrac74\,\tau(G)$ unless the average degree is between $2.93$ and $3.05$.
+\end{enumerate}
+\end{theorem}
+The proofs are in the file \texttt{bounded-max-degree/PROOF.md} in the repository. Part (a) is by hand, and the extremal graphs are disjoint
+unions of copies of $C_5$ and $K_2$. Parts (b) and (c) use the method of Theorem~\ref{thm:bounded} and a similar computer check. A separate AI
+agent refereed the proofs and checked the boxes with its own program. Part (c) includes the graphs of carbon skeletons of
+molecules, for which graph energy was first studied.
+
+We conjecture that the best constants for $\Delta=3$ and $\Delta=4$ are $16\sqrt{15}-60\approx1.9677$ and $\tfrac{15}8$. The first is a limit
+of ratios for disjoint unions of copies of $K_3$ and of the Wagner graph, which is the M\"obius ladder on $8$ vertices. The second is the ratio
+for four copies of $K_3$ and one copy of the circulant graph $C_{12}(2,3)$. We tested both numerically for all graphs whose components have
+at most $16$ vertices (for $\Delta=3$) or $12$ vertices (for $\Delta=4$).
 
 We do not know the best constant for each average degree. For average degree at most $4$, the smallest ratio we have found is $\tfrac{40}{23}\approx1.739$,
 for the disjoint union of the Clebsch graph and four copies of $K_4$.
@@ -488,7 +504,7 @@ It uses Lean~4.36.0 and Mathlib, contains no \texttt{sorry}, and depends only on
 graph, its Laplacian, its independence number and the eigenvalues are Mathlib's own definitions. The signless Laplacian and the two energies are
 defined in the file.
 
-Theorems~\ref{thm:universal}, \ref{thm:bounded} and~\ref{thm:limit}, the propositions in Sections~\ref{sec:results} and~\ref{sec:questions}, the counterexamples and the search over small graphs are not in this file,
+Theorems~\ref{thm:universal}, \ref{thm:bounded}, \ref{thm:maxdeg} and~\ref{thm:limit}, the propositions in Sections~\ref{sec:results} and~\ref{sec:questions}, the counterexamples and the search over small graphs are not in this file,
 and Lean cannot tell us whether the results are new. Lean guarantees that the proofs are correct, but a reader still has to
 check that the three statements, and the definitions they use, say what we claim. These take up about twenty lines.
 
@@ -610,6 +626,7 @@ agent working on large average degree proved Theorem~\ref{thm:limit}, which anot
 Theorem~\ref{thm:bounded} in its present form, with far fewer boxes, and a third proved Theorem~\ref{thm:universal}. An earlier attempt at the
 constant $1.44$ had been withdrawn because of a mistake in the cost of lost edges. Both theorems were refereed. The
 fourth agent looked for a counterexample to the conjecture in Question~\ref{q:bonus} and did not find one.
+\item The author then asked for results on particular classes of graphs. An agent proved Theorem~\ref{thm:maxdeg}, which was refereed.
 \end{itemize}
 At each stage the author chose what to work on next and asked for the results to be reviewed independently. Most runs had a
 time limit. The author removed the limits on the evening of 29~December, because he suspected that they were making the
@@ -676,7 +693,7 @@ weekly limit partway through. Who can and cannot do this kind of work?
 \section{Use of AI}
 Claude produced the theorem, its proof, the counterexample, the Lean code, the figures and the first draft of all the
 text in black. We used Claude Fable~5.2 to find the counterexample, the first proof of Theorem~\ref{thm:main} and the first
-improvement on $\tfrac43$, and Claude Opus to review the proofs, find the short proof, prove Theorems~\ref{thm:universal}, \ref{thm:bounded} and~\ref{thm:limit}, and write
+improvement on $\tfrac43$, and Claude Opus to review the proofs, find the short proof, prove Theorems~\ref{thm:universal}, \ref{thm:bounded}, \ref{thm:maxdeg} and~\ref{thm:limit}, and write
 the Lean file. The reviews were carried out by separate
 AI agents, and no human expert has reviewed the proofs. The author directed the work and takes responsibility for the
 paper.
