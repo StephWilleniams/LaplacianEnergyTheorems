@@ -10,8 +10,8 @@ Laplacian energy of every graph are at least $\tfrac43\,\tau(G)$.
 
 This replaces a conjecture with constant $2$, which is false.
 
-For the Laplacian energy alone, a longer, computer-assisted proof improves $\tfrac43$ to $\tfrac{28}{19}\approx1.474$. This proof has not
-been checked in Lean. The best constant is between $\tfrac{28}{19}$ and $\tfrac85$, and is open.
+For the Laplacian energy alone, a longer, computer-assisted proof improves $\tfrac43$ to $\tfrac{28}{19}\approx1.474$. This is also proved
+in Lean. The best constant is between $\tfrac{28}{19}$ and $\tfrac85$, and is open.
 
 If the fractional part of the average degree is between $\tfrac9{32}$ and $\tfrac12$, the constant is at least $\tfrac85$, whatever the size of the
 average degree. This is also computer-assisted, and it is proved in Lean.
@@ -20,7 +20,7 @@ For graphs of bounded average degree, another computer-assisted proof gives bett
 $\tfrac{12}7$ for average degree at most 3.59, $\tfrac85$ for at most 4.77, and $\tfrac32$ for at most 6.90. In particular the
 constant is at least $\tfrac32$ for planar graphs. For maximum degree 3 it is at least $\tfrac{11}6$, and for maximum degree 2 we know
 the best constant, which is about 1.979.
-This has not been checked in Lean either.
+This has not been checked in Lean.
 
 There are also results for particular classes. The best constant is $2$ for split graphs and $\tfrac{12}7$ for cographs, and the
 constant is at least $\tfrac85$ for triangle-free graphs. The last of these is computer-assisted, and none has been checked in Lean.
@@ -28,14 +28,14 @@ constant is at least $\tfrac85$ for triangle-free graphs. The last of these is c
 As the average degree tends to infinity, the best constant tends to exactly $\tfrac{12}7$. This proof is by hand, and has not
 been checked in Lean.
 
-> **Status: working draft.** The first theorem is checked in Lean. The paper is unfinished, and no human expert has reviewed
+> **Status: working draft.** The main theorem, the bounds $\tfrac{28}{19}$ and $\tfrac85$ above, and the main examples are checked in Lean. The paper is unfinished, and no human expert has reviewed
 > it. A literature search found no earlier version of the theorem, but MathSciNet and zbMATH have not been searched.
 
 ## What is here
 
 | Folder | Contents |
 | --- | --- |
-| [`lean/`](lean) | Lean 4 proofs of the main theorem, both corollaries, their sharpness, the 18-vertex counterexample, the graph with ratio $\tfrac85$, and the bound $\tfrac85$ for average degrees away from an integer |
+| [`lean/`](lean) | Lean 4 proofs of the main theorem, both corollaries, their sharpness, the 18-vertex counterexample, the graph with ratio $\tfrac85$, the bound $\tfrac{28}{19}$ for all graphs, and the bound $\tfrac85$ for average degrees away from an integer |
 | [`all-graphs/`](all-graphs) | Proof that the Laplacian energy is at least $\tfrac{28}{19}\tau$, its certificate, two checkers and the referee reports |
 | [`fractional-part/`](fractional-part) | Proof of the bound $\tfrac85$ when the average degree is not close to an integer, with certificates, an exact checker and the referee report |
 | [`bounded-degree/`](bounded-degree) | Proof of the bounds for small average degree, the certificates, two checkers and the referee report |
@@ -60,7 +60,7 @@ been checked in Lean.
 | Main theorem, every graph and every real diagonal $W$ | Lean: `LapEnergy.traceNorm_ge` |
 | Laplacian energy $\ge \tfrac43\tau$ | Lean: `LapEnergy.lapEnergy_ge` |
 | Signless Laplacian energy $\ge \tfrac43\tau$ | Lean: `LapEnergy.signlessEnergy_ge` |
-| Laplacian energy $\ge \tfrac{28}{19}\tau$ | Written proof with exact computer checks. A different AI model reviewed the argument, and a separate agent wrote the second checker. **Not in Lean** |
+| Laplacian energy $\ge \tfrac{28}{19}\tau$ | Lean: `LapEnergy.lapEnergy_ge_universal` |
 | Laplacian energy $\ge \tfrac85\tau$ when the average degree has fractional part in $[\tfrac9{32},\tfrac12]$ | Lean: `LapEnergy.lapEnergy_ge_of_fract` |
 | Better constants for average degree at most 6.90 | Written proof with exact computer checks, reviewed by a separate AI agent. **Not in Lean** |
 | Constants for graphs of maximum degree 2, 3 and 4 | Written proofs, with exact computer checks for 3 and 4, reviewed by a separate AI agent. **Not in Lean** |
@@ -85,7 +85,7 @@ lake exe cache get
 lake build
 ```
 
-The build takes between half an hour and an hour on one core, and prints the axioms used by each theorem. See [`lean/README.md`](lean/README.md) for the list of theorems.
+The build takes about two hours on one core, and prints the axioms used by each theorem. See [`lean/README.md`](lean/README.md) for the list of theorems.
 
 ## Checking the certificates
 

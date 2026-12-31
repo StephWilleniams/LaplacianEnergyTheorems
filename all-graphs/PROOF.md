@@ -2,7 +2,7 @@
 
 STATUS 2026-12-30. 28/19 = 1.4737. Sections 1-6 are proofs by hand. Section 7 reduces the remaining inequality (EI) to finitely many inequalities between rational numbers (the certificate: 40 lines of multipliers and 7658 boxes), which two programs verify in exact integer arithmetic.
 Written by one AI agent. The argument was refereed for the constant 16/11, with the same text and other numbers, by a different AI model, which found no error (REVIEW.md). The numbers for 28/19 are checked in section 0.1. A third agent wrote the second program from the text, and it accepts the certificates for both constants (REVIEW-certificate.md).
-Not checked in Lean, and not read by a human expert.
+The theorem has since been proved in Lean (`../lean/Universal.lean`). It has not been read by a human expert.
 In this repository `cert/n7.txt` is `multipliers.txt`, `cert/n7.tree` is `boxes.tree`, `check_full.py` is `check.py` and `chk11.cpp` is `check_independent.cpp`. The certificate `n8` for 16/11, which the reviews mention, the search programs and the test scripts are not included.
 
 ## 0. Statement

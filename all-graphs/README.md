@@ -18,4 +18,6 @@ clang++ -O2 -std=c++20 -o check_independent check_independent.cpp
 
 The second program continues from `progress.txt` if it is interrupted. Delete that file to start again.
 
+The theorem is also proved in Lean, in `../lean/Universal.lean`, with the same certificate.
+
 Written by Claude Opus 5.6 and reviewed by Claude Fable 5.2 and Claude Opus 5.6, 30 December 2026.

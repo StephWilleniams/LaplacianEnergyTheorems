@@ -9,20 +9,24 @@ Lean 4.36.0 with Mathlib. No `sorry`, no `native_decide`, and only the three sta
 | `Graph18.lean` | `graph18_counterexample`: a connected graph with 18 vertices and Laplacian energy below 2 tau |
 | `Graph54.lean` | `graph54_eight_fifths`: a graph with Laplacian energy exactly (8/5) tau |
 | `Fractional.lean` | `lapEnergy_ge_of_fract`, `signlessEnergy_ge_of_fract`, `posPart_ge_of_fract`: the bound 8/5 when the mean degree has fractional part in [9/32, 1/2] (for the signless energy, [1/2, 23/32]) |
+| `Universal.lean` | `lapEnergy_ge_universal`: the bound 28/19 for every graph |
 
 Everywhere `card V - indepNum` is the vertex cover number tau.
 
-`lake exe cache get` fetches Mathlib. Then `lake build` checks everything and takes between half an hour and an hour on one core, most of it for `Strips/`. Several files are built at
+`lake exe cache get` fetches Mathlib. Then `lake build` checks everything and takes about two hours on one core, most of it for `Strips/` and `Roots/`. Several files are built at
 the same time on a machine with more cores; with 16 GB of memory or less, use `LEAN_NUM_THREADS=1 lake build`.
 
-## How the last theorem is organised
+## How the proofs with computer checks are organised
 
 - `Kron`, `KronSound`: polynomial arithmetic that the kernel can run quickly, and the proof that a successful test means that a polynomial is
   nonnegative on a box.
 - `MatrixFacts`: the lemmas about matrices.
 - `Edge2`, `Check2`, `Cert2`, `Sound2`, `Edge2Real`: the inequality for an edge, the checker, and its soundness.
-- `Frac`, `Frac2`: the sum over edges and the induction.
-- `Strips/`: generated data, with 47949 boxes, each checked by the kernel.
+- `Frac`, `Frac2`: the sum over edges and the induction for `Fractional`.
+- `Edge3`, `Check3`, `Cert3`, `Sound3`, `Sound3b`, `Edge3Real`, `Edge3EI`: the inequality for an edge, the checker and its soundness for `Universal`.
+- `Univ1` to `Univ4`: the matrix inequalities, the lost edges, the small cases and the induction for `Universal`.
+- `Roots/`, `RootData`, `RootsAll`: generated data for `Universal`, with 7658 boxes and 29858 tests. It is the certificate in `../all-graphs`.
+- `Strips/`: generated data for `Fractional`, with 47949 boxes, each checked by the kernel.
 
 The data in `Strips/` are not the certificates in `../fractional-part/certificates`. They prove the same inequality with rounded multipliers and were made by the programs
-in `generators/`. Run those programs inside that folder.
+in `generators/`. Run those programs inside that folder. `make_roots.py` writes `Roots/`, `RootData.lean` and `RootsAll.lean`. The generators do not have to be trusted: a mistake in them can only make Lean reject the data.

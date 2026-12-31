@@ -11,7 +11,7 @@
 - [ ] Export the chat logs, remove personal details, add them to `logs/`
 - [ ] Check the timeline and the model versions against the logs
 - [ ] After the first full draft: ask Gemini 4 Neon to review it, save its comments in `notes/`, describe this in the paper
-- [ ] Formalise the final constant for all graphs in Lean, once we stop improving it
+- [x] Formalise the bound 28/19 for all graphs in Lean (`lean/Universal.lean`)
 - [ ] Have the LaTeX version of the 12/7 proof (Appendix B) compared with `large-degree/PROOF.md`
 - [ ] Read the older papers that are cited from records only
 - [ ] Companion page: add the results for particular classes
