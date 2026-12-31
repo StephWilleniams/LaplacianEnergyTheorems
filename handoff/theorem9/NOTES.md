@@ -1,0 +1,23 @@
+# NOTES (elementary route, 8/5)
+## Ideas (31 Dec)
+- K_n (j=n-1) forces b >= , K_2 (j=n+1) forces b <= : see obst.py: exact windows where (S) without penalty is FALSE.
+- New ingredients to test in LP: weights omega_v on T_v; edge variable s_uv = #triangles on uv in R,Q; families Q', Y, Y*; tr(WMWN)>=0; penalty table phi(j,d) with convex increments Delta_j(d); weighted Caro-Wei (exponential clocks).
+- obst.py result: (S) without penalty is FALSE for c in about (4.93,5.06), (5.88,6.09), (6.84,7.12), (7.82,8.14), (8.79,9.16), (9.77,10.17): K_n (p=n-1-c) forces b >= ((n-1)a - Phi)/(n(c-n+1)), K_2 with both j=n+1 forces b <= (Phi-a)/S. No multipliers/families can help there; a penalty for lost edges is NECESSARY.
+- lpp.py: LP with penalty table Del_j(d) (nondecreasing in d) as variables, triangles s, degree 1 inside. At c=5, b=.64: margin +.0002 with only Del_6=.008 (coarse grid). So the penalty DOES repair c=5 in floating point.
+- map1.txt: LP map with penalty (base families, NM=4, coarse): positive on [4.7,~5.87] (c=5 : 0), [6.04,6.77], [7.07,7.72], [8.09,>8.55]; negative just below integers >=6. (sent to main)
+- Obstruction below integers (c=6,b=.667) from LP duals: K_2 with both j=7 (needs penalty sum Del_7(2..7)>= .067) versus 7-regular state j7,d7,p=1,m=.285,t=.715 (triangle free, N_uv=nu), which pays the loss 6*Del. Idea: exact penalty only for K_2 components (needs s_xy>=4 to be created).
+- t4.py: ingredients: triangles s useless, Q useless, kappa>=0 ok, multipliers affine in m (NM=2) as good as 4 nodes, Del const per j costs ~.004. S needed only for more margin at 4.77-6.7 (without S: 4.85 .034,4.95 .018,5.05 .031,5.4 .032,5.8 .008,6.1 .005-.015,6.7 .005), but needed from 7 on.
+- lpc.py: fast LP on slices, classes {1},{2},{3..j}, affine in m. At c=5 margin ~ -.0003 (fine grid). Three states bind at/below integers: K_n; K_2 with j=n+1 both; (n+1)-regular triangle-free with nu=m, t=1-m (at c=5: d=6, m=.2622: N=mJ, fractional SRG n=19, eigenvalues 1, -3.5). All families K,S3 are EQUALITIES there -> only better tau bound/IH helps.
+- Idea under test: non-monotone table phi (Del may be negative for first lost edges), loss <= k*L_j(d), L_j(d)>=avg of top k increments, triangles s tracked.
+- t7: general table (neg. increments + triangles): c=5 .0007, c=5.95 -.0076, 6.0 -.031. t8: dropping the K_2 constraint altogether: c=5 +.012, 6.0 -.023, 6.95 -.032, 8 -.084: so gaps just below 6,7,8.. are out of reach of these families.
+- Certificate format & generator: genc.cpp (float), chkc.py (exact).
+- genc.cpp works: ~300 leaves for a slice of width .05 (!). wr.py writes LP solution as rationals. Next: chkc.py exact checker, drive.py adaptive slices.
+- chkc.py exact checker works (5 s/slice), mut.py mutations rejected. drive.py (d1.log): slices in cert/ cover [4.76,4.98],[5.04,5.7875],[6.0675,6.705],[7.125,7.3875],[7.4475,7.645] with 18297 leaves (first pass, coarse adversary).
+- drive.py now adds generator failure points to the LP (works). Base families reach about [4.76,4.99],[5.005,5.85],[6.04,6.76],[7.07,7.70],[8.11,8.3],[9.1x,9.25]; coarse LP numbers for c>8.3 were too optimistic.
+- Family (Y) (free z per edge, as in Universal) gives +.02-.03 for c>=8: adding to lpc.py (Y=True). z must be shared by degree corners in a leaf.
+- WISHES from main: (1) Y-certificates for [4.76,5.905] minus tiny nbhd of 5, [6.035,6.83],[7.06,7.78],[8.08,8.75],[9.09,9.73],[10.10,10.71], safe distance from ends, clean final list; (2) exact hand argument near c=5 (Lemma H style), else say exactly why false; (3) every certificate through chkc.py (2nd checker: referee appointed by main); (4) consistency tests of vertex+edge inequality on K_n,K_ab,GQ(2,4),Clebsch,unions,random. PROOF.md matters as much as certificates.
+- c=5: b=16/25 exactly, j=4 cells "hand" (kappa=1, others 0, no kernel, Del_4=0): Lemma H for pairs; LP on the rest.
+- t14: with b=16/25, hand cells j=4, Y, classes c5 + m split .35: margin at c=5 is +.0005 for all other pairs (c=4.99 .0028, 5.01 .0031, 5.02 .0051). So c=5 may close completely. New uniform format (geny.cpp, chky.py): roots = cell pairs, leaf L zu zv + 6 y's per corner combo.
+- !! five2.py: slice [4.98,5] complete (float generator), b=16/25, Del_6~.008, one class per degree, m-splits, 3036 leaves: try/f_4.98_5.{txt,tree}. To the right [5,5.005] one root still open.
+- !!! chky.py (exact, new format with Y, hand cells) ACCEPTS try/f_4.98_5 (c=5 included). [5,5.01] generated too (try/f_5_5.01).
+- drive2.py: full driver with Y -> certY/, log d2_*.log. Then run chky.py on all.

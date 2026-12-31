@@ -24,7 +24,7 @@ the best constant, which is about 1.979.
 The bounds for bounded average degree and for maximum degree 2 and 3 are proved in Lean. The step to planar graphs (Euler's formula) is not.
 
 There are also results for particular classes. The best constant is $2$ for split graphs and $\tfrac{12}7$ for cographs, and the
-constant is at least $\tfrac85$ for triangle-free graphs. The first two are proved in Lean. The last is computer-assisted and has not been checked in Lean.
+constant is at least $\tfrac85$ for triangle-free graphs. The last of these is computer-assisted. All three are proved in Lean.
 
 As the average degree tends to infinity, the best constant tends to exactly $\tfrac{12}7$. This is proved in Lean
 and uses no computer calculation.
@@ -53,6 +53,7 @@ and uses no computer calculation.
 | [`scripts/`](scripts) | Exact checks of the examples in the paper |
 | [`notes/`](notes) | Reports written by the AI agents, kept as they were |
 | [`logs/`](logs) | Chat logs (to be added) |
+| [`handoff/`](handoff) | Unfinished work: a new proof that may improve the bound for small average degree (not reviewed), and the Lean files for two more constants. See [`HANDOFF.md`](HANDOFF.md) |
 | [`TODO.md`](TODO.md) | What is left to do |
 
 ## What has been checked
@@ -68,7 +69,7 @@ and uses no computer calculation.
 | Laplacian energy $\ge\tfrac{12}7\tau$, $\tfrac85\tau$, $\tfrac{20}{13}\tau$, $\tfrac32\tau$ for average degree at most 3.59, 4.77, 5.86, 6.90 | Lean: `LapEnergy.lapEnergy_ge_meanDegree_3`, `_4`, `_5`, `_6` |
 | Constants for graphs of maximum degree 3 and 4 | Lean: `LapEnergy.lapEnergy_ge_maxDegree_three`, `LapEnergy.lapEnergy_ge_maxDegree_four` |
 | The best constant for graphs of maximum degree 2, and for graphs whose components have at most one cycle | Lean: `LapEnergy.lapEnergy_gt_maxDegree_two`, `LapEnergy.lapEnergy_gt_lam2_of_oneCycle`, `LapEnergy.lam2_best` |
-| Results for particular classes of graphs | Written proofs, with exact computer checks for triangle-free graphs, reviewed by a separate AI agent that repaired one step. **Not in Lean** |
+| Results for particular classes of graphs | Lean: `LapEnergy.lapEnergy_ge_two_tau_of_components`, `LapEnergy.lapEnergy_ge_of_cograph`, `LapEnergy.lapEnergy_ge_of_triangleFree`, `LapEnergy.lapEnergy_gt_two_tau_of_sparse` and others |
 | The best constant tends to $\tfrac{12}7$ for large average degree | Lean: `LapEnergy.limit_lap`, `LapEnergy.limit_signless`, `LapEnergy.limit_sharp_lap` and `LapEnergy.limit_sharp_signless` |
 | $\tfrac43$ is best possible for general $W$ | Lean: `LapEnergy.sharp_iff` and `LapEnergy.sharp_trace_zero` |
 | A connected 18-vertex graph with Laplacian energy below $2\tau$ | Lean: `LapEnergy.graph18_counterexample` |
@@ -89,7 +90,7 @@ lake exe cache get
 lake build
 ```
 
-The build takes about two hours on one core, and prints the axioms used by each theorem. See [`lean/README.md`](lean/README.md) for the list of theorems.
+The build takes about two and a half hours on one core, and prints the axioms used by each theorem. See [`lean/README.md`](lean/README.md) for the list of theorems.
 
 ## Checking the certificates
 

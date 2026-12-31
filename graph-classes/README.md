@@ -4,7 +4,7 @@ Here LE is the Laplacian energy and tau the vertex cover number. Disjoint unions
 
 | Class | LE >= 2 tau? | Constant | Best possible? |
 | --- | --- | --- | --- |
-| Components that are split graphs or trivially perfect graphs | yes | 2 | yes |
+| Components that are split, trivially perfect or complete multipartite graphs | yes | 2 | yes |
 | Cographs | no | 12/7 | yes |
 | Chordal, interval and proper interval graphs | no | 28/19 (from `all-graphs/`) | not known |
 | At most one cycle in each component | yes if no component is a 5-cycle | (43 sqrt5 - 15)/41 = 1.9793 | yes |
@@ -13,7 +13,8 @@ Here LE is the Laplacian energy and tau the vertex cover number. Disjoint unions
 
 Only the triangle-free case needs a large computer check.
 
-- `PROOF.md`: the proofs. `REVIEW.md` and `REVIEW2.md`: two referee reports, by different models. Each repaired one step.
+- `PROOF-SHORT.md`: shorter proofs for split and trivially perfect graphs, few cycles, and connected graphs with few cycles. They are the ones that Lean checked. The text itself has not been reviewed.
+- `PROOF.md`: the first proofs. `REVIEW.md` and `REVIEW2.md`: two referee reports, by different models. Each repaired one step.
 - `check.py`, `check_fast.py` and `certificates/`: the check for triangle-free graphs in exact arithmetic, by the author of the proof.
 - `check_independent.cpp`: the same check, written by the referee from the text of the proof (needs Clang 16 or later).
 - `check_unicyclic.py`: exact version of the finite check in Lemma 5.1.

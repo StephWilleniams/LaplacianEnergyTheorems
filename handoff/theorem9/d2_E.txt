@@ -1,0 +1,53 @@
+certY/y_4.76_4.96 level 0 margin 0.0099 leaves 256 5s
+certY/y_4.96_4.98 level 0 margin 0.0073 leaves 240 4s
+done 4.76 249/50 496
+certY/y_5.01_5.21 level 0 margin 0.0070 leaves 383 6s
+certY/y_5.21_5.41 level 0 margin 0.0637 leaves 194 3s
+certY/y_5.41_5.61 level 0 margin 0.0557 leaves 147 6s
+certY/y_5.61_5.81 level 0 margin 0.0090 leaves 242 5s
+certY/y_5.81_5.87 level 0 margin 0.0041 leaves 226 4s
+certY/y_5.87_5.89 level 0 margin 0.0024 leaves 258 5s
+certY/y_5.89_5.9 level 0 margin 0.0009 leaves 331 3s
+done 5.01 59/10 1781
+certY/y_6.04_6.14 level 0 margin 0.0027 leaves 450 4s
+certY/y_6.14_6.34 level 0 margin 0.0319 leaves 277 3s
+certY/y_6.34_6.54 level 0 margin 0.0388 leaves 184 6s
+certY/y_6.54_6.74 level 0 margin 0.0066 leaves 352 5s
+certY/y_6.74_6.78 level 0 margin 0.0039 leaves 273 4s
+certY/y_6.78_6.8 level 0 margin 0.0005 leaves 352 4s
+certY/y_6.8_6.805 level 0 margin 0.0003 leaves 405 4s
+certY/y_6.805_6.82 level 1 margin 0.0004 leaves 702 6s
+done 6.04 341/50 2995
+certY/y_7.07_7.13 level 0 margin 0.0023 leaves 410 4s
+certY/y_7.13_7.23 level 0 margin 0.0259 leaves 259 2s
+certY/y_7.23_7.43 level 0 margin 0.0203 leaves 343 3s
+certY/y_7.43_7.63 level 0 margin 0.0221 leaves 261 4s
+certY/y_7.63_7.69 level 0 margin 0.0100 leaves 206 3s
+certY/y_7.69_7.73 level 0 margin 0.0010 leaves 391 3s
+certY/y_7.73_7.735 level 0 margin 0.0015 leaves 313 4s
+certY/y_7.735_7.74 level 0 margin 0.0003 leaves 435 5s
+certY/y_7.74_7.75 level 1 margin 0.0031 leaves 559 7s
+certY/y_7.75_7.76 level 1 margin 0.0006 leaves 746 8s
+certY/y_7.76_7.77 level 2 margin 0.0046 leaves 1690 25s
+done 7.07 777/100 5613
+certY/y_8.09_8.11 level 0 margin 0.0017 leaves 426 2s
+certY/y_8.11_8.15 level 0 margin 0.0091 leaves 298 2s
+certY/y_8.15_8.21 level 0 margin 0.0207 leaves 261 1s
+certY/y_8.21_8.31 level 0 margin 0.0115 leaves 305 2s
+certY/y_8.31_8.51 level 0 margin 0.0079 leaves 336 3s
+certY/y_8.51_8.61 level 0 margin 0.0205 leaves 222 2s
+certY/y_8.61_8.67 level 0 margin 0.0049 leaves 248 2s
+certY/y_8.67_8.69 level 0 margin 0.0014 leaves 303 2s
+certY/y_8.69_8.695 level 0 margin 0.0008 leaves 336 3s
+certY/y_8.695_8.715 level 1 margin 0.0002 leaves 913 11s
+certY/y_8.715_8.735 level 2 margin 0.0032 leaves 1812 28s
+certY/y_8.735_8.74 level 2 margin 0.0029 leaves 1831 34s
+done 8.09 437/50 7291
+certY/y_9.1_9.12 level 1 margin 0.0014 leaves 820 7s
+certY/y_9.12_9.13 level 0 margin 0.0069 leaves 320 2s
+certY/y_9.13_9.15 level 0 margin 0.0094 leaves 298 1s
+certY/y_9.15_9.19 level 0 margin 0.0133 leaves 274 1s
+certY/y_9.19_9.25 level 0 margin 0.0094 leaves 304 1s
+certY/y_9.25_9.31 level 0 margin 0.0046 leaves 414 4s
+certY/y_9.31_9.35 level 0 margin 0.0012 leaves 390 3s
+certY/y_9.35_9.36 level 0 margin 0.0008 leaves 351 3s

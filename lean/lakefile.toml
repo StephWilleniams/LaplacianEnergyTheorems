@@ -8,7 +8,7 @@ rev = "v4.36.0"
 
 [[lean_lib]]
 name = "LaplacianEnergy"
-roots = ["FourThirds", "Sharp", "Graph18", "Graph54", "Fractional", "Universal", "LimitSharp", "Limit", "Bounded", "BoundedThree", "VertexCover", "Equality", "KumarPragada", "FracCover", "SparseGraphs", "Regular", "Examples1", "Examples2", "VertexBonus", "Chordal", "Hermitian", "Connected1064", "MaxDegree", "FewCycles", "FewCyclesSharp", "ClassesA", "ClassesC", "Multipartite", "SparseConn", "StatementCheck"]
+roots = ["FourThirds", "Sharp", "Graph18", "Graph54", "Fractional", "Universal", "LimitSharp", "Limit", "Bounded", "BoundedThree", "VertexCover", "Equality", "KumarPragada", "FracCover", "SparseGraphs", "Regular", "Examples1", "Examples2", "VertexBonus", "Chordal", "Hermitian", "Connected1064", "MaxDegree", "FewCycles", "FewCyclesSharp", "ClassesA", "ClassesC", "Multipartite", "SparseConn", "TriangleFree", "UnionsRegular", "StatementCheck"]
 globs = ["FourThirds", "EnergyTools", "Sharp", "Graph18", "Graph54Data", "Graph54", "MatrixFacts", "Kron", "KronSound", "Edge2", "Check2", "Sound2", "Cert2", "Edge2Real", "Frac", "Frac2", "Strips.+", "Fractional", "Edge3", "Check3", "Cert3", "RootData", "Sound3", "Sound3b", "Edge3Real", "Edge3EI",
   "Univ1", "Univ2", "Univ3", "Univ4", "Roots.+", "RootsAll", "Universal",
   "BaseLemma", "BaseLemma2", "LimitSharp", "LimDense", "LimWeight", "LimSpec", "LimCore", "Limit",
@@ -19,4 +19,5 @@ globs = ["FourThirds", "EnergyTools", "Sharp", "Graph18", "Graph54Data", "Graph5
   "GQ39Data", "GQ39Defs", "GQ39Rows", "GQ39", "Connected1064",
   "MdEdge", "MdAa", "MdAb", "MdBa", "MdBb", "MdCa", "MdCb", "MdSound", "MdReal", "MdInd", "MaxDegree",
   "CycCert", "CycCertData", "CycTools", "CycBound", "CycGraph", "CycInd", "FewCycles", "FewCyclesSharp",
-  "ClsTools", "TrivPerf", "SplitG", "SplitThm", "Cotree", "CotreeIneq", "ClassesA", "ClassesC", "Multipartite", "TreeInd", "SparseConn", "StatementCheck"]
+  "ClsTools", "TrivPerf", "SplitG", "SplitThm", "Cotree", "CotreeIneq", "ClassesA", "ClassesC", "Multipartite", "TreeInd", "SparseConn", 
+  "TfEdge", "TfAData", "TfBData", "TriFree.+", "TfStatic", "TfACert", "TfBCert", "TfSound", "TfVertex", "TfReal", "TfInd", "TfMain", "TriangleFree", "RegularUnion", "UnionsRegular", "StatementCheck"]

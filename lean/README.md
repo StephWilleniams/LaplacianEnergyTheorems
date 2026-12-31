@@ -19,10 +19,12 @@ Lean 4.36.0 with Mathlib. No `sorry`, no `native_decide`, and only the three sta
 | `ClassesA.lean`, `Multipartite.lean` | `lapEnergy_ge_two_tau_of_components`: LE >= 2 tau if every component is a split, trivially perfect or complete multipartite graph |
 | `ClassesC.lean` | `lapEnergy_ge_of_cograph`, `cograph_best`: the best constant for cographs is 12/7 |
 | `SparseConn.lean` | `lapEnergy_gt_two_tau_of_sparse`: LE > 2 tau for connected graphs with few cycles |
+| `TriangleFree.lean` | `lapEnergy_ge_of_triangleFree`, `signlessEnergy_ge_of_triangleFree`: 8/5 for triangle-free graphs, and 12/7 if the mean degree is at most 4. The `Tf` files and `TriFree/` contain the proof and the certificates (80508 boxes), written by `generators/trianglefree.py` |
 | `SparseGraphs.lean` | the bounds 8/5 and 3/2 for graphs with at most 2n and 3n edges, which include all outerplanar and planar graphs (that fact is not proved, because Mathlib does not define them) |
 | `Equality.lean` | `lapEnergy_gt`, `signlessEnergy_gt`: 4/3 is strict if there is an edge. `traceNorm_eq_iff`: the equality case |
 | `KumarPragada.lean` | `energy_ge_two_tau`: the theorem of Kumar and Pragada on the ordinary graph energy. `lap_add_signless_ge_four_tau`: LE + QE >= 4 tau |
 | `FracCover.lean` | `traceNorm_ge_two_fracCover`, `two_fracCover_ge`: the bound by the fractional vertex cover number, and LE >= 2 tau for bipartite graphs |
+| `UnionsRegular.lean` | `unions_of_regular`: a union of regular graphs with integer mean degree and LE < (8/5) tau has a component with a small independence number |
 | `Regular.lean` | `regular_cubic`: an inequality for the eigenvalues of regular graphs |
 | `Examples1.lean`, `Examples2.lean` | the examples in the paper with their exact energies or bounds for them, and the condition that every graph must satisfy if the best constant is 8/5 |
 | `Chordal.lean` | `chordal_example`: a chordal graph with LE < 2 tau |
@@ -38,7 +40,7 @@ Everywhere `card V - indepNum` is the vertex cover number tau. `VertexCover.lean
 Two AI agents, Claude Fable 5.2 and Claude Opus 5.6, independently compared the statements and definitions with the paper on 31 December 2026. Their reports are in `audit/`. `StatementCheck.lean` was written by the first of them:
 it defines the quantities again, shows that they agree with those used here, and restates the theorems in those terms.
 
-`lake exe cache get` fetches Mathlib. Then `lake build` checks everything and takes about two hours on one core, most of it for `Strips/` and `Roots/`. Several files are built at
+`lake exe cache get` fetches Mathlib. Then `lake build` checks everything and takes about two and a half hours on one core, most of it for `Strips/` and `Roots/`. Several files are built at
 the same time on a machine with more cores; with 16 GB of memory or less, use `LEAN_NUM_THREADS=1 lake build`.
 
 ## Small mean degree
