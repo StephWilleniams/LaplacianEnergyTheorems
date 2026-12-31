@@ -16,4 +16,9 @@ python3 check.py certificates/st_0.8_0.375_0.40625.txt progress.txt 3600
 
 The arguments are the certificate, a file for the progress (delete it to start again) and a time limit in seconds. The program prints `PROVED` at the end.
 
+The theorem is also proved in Lean, in `../lean/Fractional.lean`, with its own certificates.
+
+`certificates-other-constants/` has nine more files for the same proof with other constants, which `check.py` also proves: 1.64 for fractional part between
+11/32 and 13/32, and 3/2 between 15/32 and 43/64. The names contain the constant a, which is half of the bound, and the end points of the range.
+
 Written by Claude Opus 5.6 and reviewed by Claude Opus 5.6 and Claude Fable 5.2, 30 December 2026.

@@ -1,20 +1,12 @@
 name = "LaplacianEnergyTheorems"
-defaultTargets = ["FourThirds", "EnergyTools", "Graph18", "Graph54", "Sharp"]
+defaultTargets = ["LaplacianEnergy"]
+
 [[require]]
 name = "mathlib"
 git = "https://github.com/leanprover-community/mathlib4"
 rev = "v4.36.0"
-[[lean_lib]]
-name = "FourThirds"
 
 [[lean_lib]]
-name = "EnergyTools"
-
-[[lean_lib]]
-name = "Graph18"
-
-[[lean_lib]]
-name = "Graph54"
-
-[[lean_lib]]
-name = "Sharp"
+name = "LaplacianEnergy"
+roots = ["FourThirds", "Sharp", "Graph18", "Graph54", "Fractional"]
+globs = ["FourThirds", "EnergyTools", "Sharp", "Graph18", "Graph54Data", "Graph54", "MatrixFacts", "Kron", "KronSound", "Edge2", "Check2", "Sound2", "Cert2", "Edge2Real", "Frac", "Frac2", "Strips.+", "Fractional"]

@@ -75,7 +75,7 @@ the Laplacian energy, which was disproved independently by Ke and by us. We show
 tends to exactly $\tfrac{12}7$ as the average degree tends to infinity. For graphs in general it is at most $\tfrac85$, which we conjecture
 to be the true value, and at least $\tfrac{28}{19}\approx1.474$. We prove the conjectured bound $\tfrac85$ for every graph whose average degree has fractional part
 between $\tfrac9{32}$ and $\tfrac12$. The last two bounds rely on exact computer calculations. The main theorem, its corollary,
-the sharpness of the constant $\tfrac43$ and the two examples behind the statements about $2\tau(G)$ and $\tfrac85$ are formalised in Lean~4, but the other results are not.
+the sharpness of the constant $\tfrac43$, the bound $\tfrac85$ for these average degrees, and the two examples behind the statements about $2\tau(G)$ and $\tfrac85$ are formalised in Lean~4. The other results are not.
 Most of the mathematics was produced by AI models under the direction of the author, and we describe that process.
 \end{abstract}
 
@@ -240,7 +240,8 @@ $\QE(G)\ge\tfrac85\,\tau(G)$.
 The proof is in the file \texttt{fractional-part/PROOF.md} in the repository. Let $c$ be the average degree. The graphs that limit the constant in the inequalities of
 Theorem~\ref{thm:main} are complete graphs with $W=\pm I$, and the diagonal entries $d_u-c$ of $L-cI$ cannot be $\pm1$ when $c$ is not an integer. This property only concerns the
 diagonal entries and not the degrees, so it survives when vertices are deleted, and no penalty for lost edges is needed. The rest of the proof is like that of
-Theorem~\ref{thm:universal}. A separate AI agent refereed it and found no error, and it proved the inequality for an edge with its own program in exact arithmetic. We are not aware of another bound for the
+Theorem~\ref{thm:universal}. A separate AI agent refereed it and found no error, and it proved the inequality for an edge with its own program in exact arithmetic. The theorem was then proved in Lean, including the
+computer check. The same proof with other numbers gives $\LE(G)\ge\tfrac{41}{25}\,\tau(G)$ for $\tfrac{11}{32}\le f\le\tfrac{13}{32}$ and $\LE(G)\ge\tfrac32\,\tau(G)$ for $\tfrac9{32}\le f\le\tfrac{43}{64}$. These two statements were checked in exact arithmetic but not in Lean. We are not aware of another bound for the
 Laplacian energy that depends on the fractional part of the average degree. Among the graphs that we tried, the ratio $\LE/\tau$ is smallest when the average degree is an integer.
 
 Although $\LE$ and $\QE$ can each be smaller than $2\tau$, this cannot happen for both on the same graph.
@@ -434,7 +435,7 @@ therefore has between $11$ and $13$ vertices.
 
 \section{Other matrices}
 The method also gives information about matrices other than $A$. The results in this section have been reviewed by an AI
-agent, but they are not in the Lean file.
+agent, but they are not in Lean.
 
 A \emph{fractional vertex cover} gives each vertex a weight between $0$ and $1$ so that the two ends of every edge have
 total weight at least $1$, and $\tau_f(G)$ is the smallest possible sum of the weights.
@@ -478,14 +479,20 @@ File & Lean name & Statement\\
  & \texttt{sharp\_trace\_zero} & Proposition~\ref{prop:sharp}, trace zero\\
 \texttt{Graph18} & \texttt{graph18\_counterexample} & Proposition~\ref{prop:counterexample}\\
 \texttt{Graph54} & \texttt{graph54\_eight\_fifths} & Proposition~\ref{prop:eightfifths}\\
+\midrule
+\texttt{Fractional} & \texttt{lapEnergy\_ge\_of\_fract} & Theorem~\ref{thm:fractional}, for $\LE$\\
+ & \texttt{signlessEnergy\_ge\_of\_fract} & Theorem~\ref{thm:fractional}, for $\QE$\\
 \bottomrule
 \end{tabular}
 \end{center}
 The files use Lean~4.36.0 and Mathlib, contain no \texttt{sorry}, and depend only on Lean's three standard axioms. The
 graphs, the Laplacian, the independence number and the eigenvalues are Mathlib's own definitions. The signless Laplacian and the two energies are
-defined in the first file, and the two particular graphs in the last two. The larger one is defined in terms of the $27$ lines on a cubic surface, and Lean does not check that it comes from the generalised quadrangle.
+defined in the first file, and the two particular graphs in their own files. The larger one is defined in terms of the $27$ lines on a cubic surface, and Lean does not check that it comes from the generalised quadrangle.
 
-The following are not in Lean: Theorems~\ref{thm:universal}, \ref{thm:fractional}, \ref{thm:bounded}, \ref{thm:maxdeg}, \ref{thm:classes} and~\ref{thm:limit}, the propositions that are not in the table, the smaller
+For Theorem~\ref{thm:fractional} the inequality for an edge is verified by Lean's kernel on $47949$ boxes, which takes about half an hour. The multipliers are rounded versions of those in the repository, so
+this is a second proof of the inequality and not a check of the first.
+
+The following are not in Lean: Theorems~\ref{thm:universal}, \ref{thm:bounded}, \ref{thm:maxdeg}, \ref{thm:classes} and~\ref{thm:limit}, the propositions that are not in the table, the smaller
 counterexamples and the search over small graphs. Lean cannot tell us whether the results are new. It guarantees that the proofs are correct, but a reader still has to
 check that the statements, and the definitions they use, say what we claim. These are short, and each has a comment that explains it.
 

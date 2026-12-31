@@ -1,6 +1,6 @@
 /-
 A connected graph with 18 vertices and `LE(G) < 2 τ(G)`.
-The numbers in the certificate `gd, gb` come from `gen18.py`.
+The numbers in the certificate `gd, gb` come from `generators/gen18.py`.
 -/
 import EnergyTools
 

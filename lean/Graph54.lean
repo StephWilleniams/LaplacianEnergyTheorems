@@ -1,78 +1,50 @@
 /-
-A graph with 54 vertices and `LE(G) = (8/5) τ(G)`: the collinearity graph of the generalised quadrangle
-GQ(2,4) (the 27 lines on a smooth cubic surface, joined when they meet) together with three `K₉`.
+A graph with 54 vertices and `LE(G) = (8/5) τ(G)`. The graph is defined in Graph54Data.lean.
 -/
 import EnergyTools
+import Graph54Data
 
 open Matrix Finset
 
 namespace LapEnergy
-
-/-- The 27 lines on a cubic surface: `a i`, `b i` (`i < 6`) and `c i j` (`i < j < 6`). -/
-inductive Line where
-  | a (i : Fin 6) | b (i : Fin 6) | c (i j : Fin 6) (h : i < j)
-deriving DecidableEq, Fintype
-
-/-- When two lines meet: `a i` meets `b j` for `i ≠ j`; `a i` and `b i` meet `c i j` and `c j i`;
-`c i j` meets `c k l` when `{i,j}` and `{k,l}` are disjoint. -/
-def Line.meets : Line → Line → Prop
-  | .a i, .b j => i ≠ j
-  | .a i, .c j k _ => i = j ∨ i = k
-  | .b i, .c j k _ => i = j ∨ i = k
-  | .c i j _, .c k l _ => i ≠ k ∧ i ≠ l ∧ j ≠ k ∧ j ≠ l
-  | _, _ => False
-
-instance : DecidableRel Line.meets := fun x y => by
-  cases x <;> cases y <;> unfold Line.meets <;> infer_instance
-
-/-- The graph of the 27 lines (`fromRel` symmetrises the relation). It is the collinearity graph of GQ(2,4). -/
-def gq24 : SimpleGraph Line := SimpleGraph.fromRel Line.meets
-
-instance : DecidableRel gq24.Adj := fun u v => by
-  unfold gq24; rw [SimpleGraph.fromRel_adj]; infer_instance
-
-abbrev V54 := Line ⊕ (Fin 3 × Fin 9)
-
-/-- `gq24` and three disjoint copies of `K₉`: `(i,x)` and `(j,y)` are adjacent if `i = j` and `x ≠ y`. -/
-def graph54 : SimpleGraph V54 where
-  Adj
-    | .inl x, .inl y => gq24.Adj x y
-    | .inr p, .inr q => p.1 = q.1 ∧ p.2 ≠ q.2
-    | _, _ => False
-  symm := ⟨by rintro (x | p) (y | q) h
-              · exact gq24.adj_symm h
-              · exact h
-              · exact h
-              · exact ⟨h.1.symm, h.2.symm⟩⟩
-  loopless := ⟨by rintro (x | p) h
-                  · exact gq24.irrefl h
-                  · exact h.2 rfl⟩
-
-instance : DecidableRel graph54.Adj := fun u v => by
-  rcases u with x | p <;> rcases v with y | q <;> unfold graph54 <;> dsimp only <;> infer_instance
-
 namespace G54
 
-lemma card_line : Fintype.card Line = 27 := by decide +kernel
+lemma X_eq : ∀ u v, X u v = X' u v := by
+  rintro (x | p) (y | q)
+  · have e : graph54.Adj (.inl x) (.inl y) ↔ gq24.Adj x y := Iff.rfl
+    simp only [X, X', degL, e, Sum.inl.injEq]
+    by_cases h : x = y
+    · subst h; simp
+    · by_cases h2 : gq24.Adj x y <;> simp [h, h2]
+  · have e : ¬ graph54.Adj (.inl x) (.inr q) := id
+    simp [X, X', e]
+  · have e : ¬ graph54.Adj (.inr p) (.inl y) := id
+    simp [X, X', e]
+  · have e : graph54.Adj (.inr p) (.inr q) ↔ p.1 = q.1 ∧ p.2 ≠ q.2 := Iff.rfl
+    simp only [X, X', degC, e, Sum.inr.injEq, Prod.ext_iff]
+    by_cases h : p.1 = q.1 <;> by_cases h2 : p.2 = q.2 <;> simp [h, h2]
+lemma sq1 : ∀ u v, ∑ w, X' u w * X' w v = Y u v := by
+  rintro (x | p) (y | q) <;> rw [Fintype.sum_sum_type]
+  · simpa [X', Y, XL, YL] using sqL x y
+  · simp [X', Y]
+  · simp [X', Y]
+  · simpa [X', Y, XC, YC] using sqC p q
+lemma cube1 : ∀ u v, ∑ w, Y u w * X' w v = 54 * X' u v - 3 * Y u v := by
+  rintro (x | p) (y | q) <;> rw [Fintype.sum_sum_type]
+  · simpa [X', Y, XL, YL] using cubeL x y
+  · simp [X', Y]
+  · simp [X', Y]
+  · simpa [X', Y, XC, YC] using cubeC p q
+end G54
+end LapEnergy
 
-/-- `L - 9` as an integer matrix, and its square. -/
-def X (u v : V54) : ℤ := (if u = v then (graph54.degree u : ℤ) - 9 else 0) - if graph54.Adj u v then 1 else 0
-def Y : V54 → V54 → ℤ
-  | .inl x, .inl y => if x = y then 11 else if gq24.Adj x y then -1 else 5
-  | .inr p, .inr q => if p.1 = q.1 then 9 else 0
-  | _, _ => 0
-/-- `X` written out. -/
-def X' : V54 → V54 → ℤ
-  | .inl x, .inl y => if x = y then 1 else if gq24.Adj x y then -1 else 0
-  | .inr p, .inr q => if p.1 = q.1 then -1 else 0
-  | _, _ => 0
-lemma X_eq : ∀ u v, X u v = X' u v := by decide +kernel
-lemma sq1 : ∀ u v, ∑ w, X' u w * X' w v = Y u v := by decide +kernel
-lemma cube1 : ∀ u v, ∑ w, Y u w * X' w v = 54 * X' u v - 3 * Y u v := by decide +kernel
+namespace LapEnergy
+namespace G54
 
 lemma edges : graph54.edgeFinset.card = 243 := by
   have h := graph54.sum_degrees_eq_twice_card_edges
-  have h2 : ∑ u, graph54.degree u = 486 := by decide +kernel
+  have h2 : ∑ u, graph54.degree u = 486 := by
+    rw [Fintype.sum_sum_type]; simp only [degL, degC]; simp [card_line]
   omega
 
 /-- All lines as an explicit list. -/
@@ -173,7 +145,7 @@ lemma graph54_energy : lapEnergy graph54 = 72 := by
         Finset.card_univ, hn]
       norm_num
     rw [this]
-    have h0 : ∑ u, X' u u = 0 := by decide +kernel
+    have h0 : ∑ u, X' u u = 0 := by rw [Fintype.sum_sum_type]; simp [X', card_line]
     have : ∑ u, (X' u u : ℝ) = 0 := by exact_mod_cast h0
     rw [this]; norm_num
   have s2 : ∑ i, hH.eigenvalues i ^ 2 = 540 + 18 * 486 - 81 * 54 := by
@@ -184,7 +156,7 @@ lemma graph54_energy : lapEnergy graph54 = 72 := by
       simp only [Matrix.add_mul, Matrix.mul_add, Matrix.smul_mul, Matrix.mul_smul, Matrix.one_mul,
         Matrix.mul_one, smul_add, smul_smul]
       ext u v; simp only [Matrix.add_apply, Matrix.sub_apply, Matrix.smul_apply, smul_eq_mul]; ring
-    have h0 : ∑ u, Y u u = 540 := by decide +kernel
+    have h0 : ∑ u, Y u u = 540 := by rw [Fintype.sum_sum_type]; simp [Y, card_line]
     have h1 : ∑ u, (Y u u : ℝ) = 540 := by exact_mod_cast h0
     rw [e, Matrix.trace_sub, Matrix.trace_add, Matrix.trace_smul, Matrix.trace_smul, Matrix.trace_one,
       hn, ← sum_eigenvalues hH, s1]

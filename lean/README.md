@@ -1,0 +1,28 @@
+# Lean proofs
+
+Lean 4.36.0 with Mathlib. No `sorry`, no `native_decide`, and only the three standard axioms (`propext`, `Classical.choice`, `Quot.sound`).
+
+| File | Main theorems (all in the namespace `LapEnergy`) |
+| --- | --- |
+| `FourThirds.lean` | `traceNorm_ge`, `lapEnergy_ge`, `signlessEnergy_ge`: the bound 4/3 |
+| `Sharp.lean` | `sharp_iff`, `sharp_trace_zero`: 4/3 is best possible for general diagonal matrices |
+| `Graph18.lean` | `graph18_counterexample`: a connected graph with 18 vertices and Laplacian energy below 2 tau |
+| `Graph54.lean` | `graph54_eight_fifths`: a graph with Laplacian energy exactly (8/5) tau |
+| `Fractional.lean` | `lapEnergy_ge_of_fract`, `signlessEnergy_ge_of_fract`, `posPart_ge_of_fract`: the bound 8/5 when the mean degree has fractional part in [9/32, 1/2] (for the signless energy, [1/2, 23/32]) |
+
+Everywhere `card V - indepNum` is the vertex cover number tau.
+
+`lake exe cache get` fetches Mathlib. Then `lake build` checks everything and takes between half an hour and an hour on one core, most of it for `Strips/`. Several files are built at
+the same time on a machine with more cores; with 16 GB of memory or less, use `LEAN_NUM_THREADS=1 lake build`.
+
+## How the last theorem is organised
+
+- `Kron`, `KronSound`: polynomial arithmetic that the kernel can run quickly, and the proof that a successful test means that a polynomial is
+  nonnegative on a box.
+- `MatrixFacts`: the lemmas about matrices.
+- `Edge2`, `Check2`, `Cert2`, `Sound2`, `Edge2Real`: the inequality for an edge, the checker, and its soundness.
+- `Frac`, `Frac2`: the sum over edges and the induction.
+- `Strips/`: generated data, with 47949 boxes, each checked by the kernel.
+
+The data in `Strips/` are not the certificates in `../fractional-part/certificates`. They prove the same inequality with rounded multipliers and were made by the programs
+in `generators/`. Run those programs inside that folder.

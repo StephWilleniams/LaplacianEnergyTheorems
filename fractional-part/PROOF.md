@@ -1,7 +1,7 @@
 # LE(G) >= (8/5) tau(G) when the mean degree has fractional part in [9/32, 1/2]
 
 STATUS 2026-12-30. Section 1 and sections 4.1-4.3 are proofs by hand. They reduce the theorem to one inequality on edges (EI), which is certified by seven files of multipliers and a computer check.
-Written by one AI agent and refereed by another (REVIEW.md), which re-derived every step and found no error. A third agent, a different AI model, also re-derived the argument by hand. The referee wrote `check.py` from the text, and it proves (EI) for all seven files in exact integer arithmetic. Not checked in Lean, and not read by a human expert.
+Written by one AI agent and refereed by another (REVIEW.md), which re-derived every step and found no error. A third agent, a different AI model, also re-derived the argument by hand. The referee wrote `check.py` from the text, and it proves (EI) for all seven files in exact integer arithmetic. The theorem has since been proved in Lean (`../lean/Fractional.lean`). It has not been read by a human expert.
 The author's own two checkers, `chk.cpp` and `chk2.py`, use floating point with controlled rounding. They are described in 4.4 and accept all seven files, but they are not included here because `check.py` replaces them. The numbers in the certificate files are the shortest decimals of double precision numbers and must be read as such; they are then multiples of 2^-20.
 Section numbers are those of a longer working document. Sections 2, 3 and 5 of it are not included.
 
