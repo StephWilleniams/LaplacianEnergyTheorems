@@ -73,7 +73,8 @@ $\tfrac43$ cannot be improved. It follows that the Laplacian and signless Laplac
 at least $\tfrac43\,\tau(G)$. A recent, automatically generated conjecture proposed the larger bound $2\tau(G)$ for
 the Laplacian energy, which was disproved independently by Ke and by us. We show that the best constant for the Laplacian energy
 tends to exactly $\tfrac{12}7$ as the average degree tends to infinity. For graphs in general it is at most $\tfrac85$, which we conjecture
-to be the true value, and at least $\tfrac{28}{19}\approx1.474$. The last bound relies on exact computer calculations. The main theorem and its corollary
+to be the true value, and at least $\tfrac{28}{19}\approx1.474$. We prove the conjectured bound $\tfrac85$ for every graph whose average degree has fractional part
+between $\tfrac9{32}$ and $\tfrac12$. The last two bounds rely on exact computer calculations. The main theorem and its corollary
 are formalised in Lean~4, but the other results are not.
 Most of the mathematics was produced by AI models under the direction of the author, and we describe that process.
 \end{abstract}
@@ -93,7 +94,9 @@ This paper asks how small the energy can be when we know the number of guards. A
 that the energy is always at least twice the number of guards. This is false: there is a network with $18$ junctions
 which needs $12$ guards but has an energy of about $23.61$, slightly less than $24$. We prove that the energy is always
 at least $\tfrac43$ times the number of guards, whatever the network. A longer proof, which needs a computer, raises this to
-about $1.47$. We do not know the best possible multiplier, but we do know that it is somewhere between $1.47$ and $1.6$.
+about $1.47$. We do not know the best possible multiplier, but we do know that it is somewhere between $1.47$ and $1.6$. The
+difficult networks seem to be those whose average number of roads per junction is close to a whole number. If the average ends in something between $.29$ and $.5$, such as
+$7.4$ or $100.3$, we can prove that the multiplier is at least $1.6$.
 
 To prove the first of these bounds we take the network apart in steps. At each step we choose a junction, post guards on all of its
 neighbours, and then remove the junction and those neighbours. Every road that disappears has a guard at one end, so
@@ -224,9 +227,21 @@ nonnegative, in exact arithmetic.
 \end{enumerate}
 A different AI model refereed the argument, for the slightly smaller constant $\tfrac{16}{11}$, and found no error. Only the numbers change for $\tfrac{28}{19}$. Another agent wrote its own program to check
 the boxes, working only from the written proof, and this program accepts all of them. Theorem~\ref{thm:universal} has not been checked in
-Lean, and nothing else in this paper depends on it. Our calculations suggest that no argument which deletes one vertex and its neighbours at a time in this way can prove a constant larger than about $1.52$.
+Lean, and nothing else in this paper depends on it. Our calculations suggest that no argument which deletes one vertex and its neighbours at a time in this way can prove a constant larger than about $1.52$ for all graphs.
 
 \todo{Formalise Theorem~\ref{thm:universal} in Lean, and decide whether its proof should be an appendix.}
+
+We can prove the conjectured bound for many of the graphs whose average degree is not close to an integer.
+
+\begin{theorem}\label{thm:fractional}
+Let $f$ be the fractional part of the average degree of $G$. If $\tfrac9{32}\le f\le\tfrac12$, then $\LE(G)\ge\tfrac85\,\tau(G)$. If $\tfrac12\le f\le\tfrac{23}{32}$, then
+$\QE(G)\ge\tfrac85\,\tau(G)$.
+\end{theorem}
+The proof is in the file \texttt{fractional-part/PROOF.md} in the repository. Let $c$ be the average degree. The graphs that limit the constant in the inequalities of
+Theorem~\ref{thm:main} are complete graphs with $W=\pm I$, and the diagonal entries $d_u-c$ of $L-cI$ cannot be $\pm1$ when $c$ is not an integer. This property only concerns the
+diagonal entries and not the degrees, so it survives when vertices are deleted, and no penalty for lost edges is needed. The rest of the proof is like that of
+Theorem~\ref{thm:universal}. A separate AI agent refereed it and found no error, and it proved the inequality for an edge with its own program in exact arithmetic. We are not aware of another bound for the
+Laplacian energy that depends on the fractional part of the average degree. Among the graphs that we tried, the ratio $\LE/\tau$ is smallest when the average degree is an integer.
 
 Although $\LE$ and $\QE$ can each be smaller than $2\tau$, this cannot happen for both on the same graph.
 \begin{proposition}
@@ -464,14 +479,14 @@ It uses Lean~4.36.0 and Mathlib, contains no \texttt{sorry}, and depends only on
 graph, its Laplacian, its independence number and the eigenvalues are Mathlib's own definitions. The signless Laplacian and the two energies are
 defined in the file.
 
-Theorems~\ref{thm:universal}, \ref{thm:bounded}, \ref{thm:maxdeg}, \ref{thm:classes} and~\ref{thm:limit}, the propositions in Sections~\ref{sec:results} and~\ref{sec:questions}, the counterexamples and the search over small graphs are not in this file,
+Theorems~\ref{thm:universal}, \ref{thm:fractional}, \ref{thm:bounded}, \ref{thm:maxdeg}, \ref{thm:classes} and~\ref{thm:limit}, the propositions in Sections~\ref{sec:results} and~\ref{sec:questions}, the counterexamples and the search over small graphs are not in this file,
 and Lean cannot tell us whether the results are new. Lean guarantees that the proofs are correct, but a reader still has to
 check that the three statements, and the definitions they use, say what we claim. These take up about twenty lines.
 
 \section{Open questions}\label{sec:questions}
 \begin{question}
 What is the largest constant $\lambda^*$ with $\LE(G)\ge\lambda^*\tau(G)$ for every graph? We know
-$\tfrac{28}{19}\le\lambda^*\le\tfrac85$.
+$\tfrac{28}{19}\le\lambda^*\le\tfrac85$, and by Theorem~\ref{thm:fractional} a graph with $\LE(G)<\tfrac85\tau(G)$ cannot have an average degree whose fractional part is between $\tfrac9{32}$ and $\tfrac12$.
 \end{question}
 
 \begin{question}
@@ -552,6 +567,8 @@ proof in Section~\ref{sec:proof}, which Claude formalised in Lean.
 in the cost of lost edges.
 \item On 30~December Claude Fable~5.2 read all the notes and proposed four plans, one of which led to Theorem~\ref{thm:limit}. The author then asked for results on
 particular classes of graphs, which are in Appendix~\ref{app:classes}.
+\item That evening the author asked for a literature search for methods from other fields that might reach the constant $\tfrac85$. One agent tested a stronger conjecture that came out of it, which
+was false. While working out why, it found Theorem~\ref{thm:fractional}.
 \item On the same day an agent compared every result with the literature. It found that an earlier draft of this paper did not give Kumar and Pragada enough credit for the
 method, and it advised us to move most of the smaller results out of the main text. We have done both.
 \end{itemize}
@@ -611,7 +628,7 @@ weekly limit partway through. Who can and cannot do this kind of work?
 \section{Use of AI}
 Claude produced the theorem, its proof, the counterexample, the Lean code, the figures and the first draft of all the
 text in black. We used Claude Fable~5.2 to find the counterexample, the first proof of Theorem~\ref{thm:main} and the first
-improvement on $\tfrac43$, and Claude Opus to review the proofs, find the short proof, prove Theorems~\ref{thm:universal}, \ref{thm:bounded}, \ref{thm:maxdeg}, \ref{thm:classes} and~\ref{thm:limit}, and write
+improvement on $\tfrac43$, and Claude Opus to review the proofs, find the short proof, prove Theorems~\ref{thm:universal}, \ref{thm:fractional}, \ref{thm:bounded}, \ref{thm:maxdeg}, \ref{thm:classes} and~\ref{thm:limit}, and write
 the Lean file. The reviews were carried out by separate
 AI agents, and no human expert has reviewed the proofs. The author directed the work and takes responsibility for the
 paper.
