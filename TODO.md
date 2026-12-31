@@ -13,7 +13,8 @@
 - [ ] After the first full draft: ask Gemini 4 Neon to review it, save its comments in `notes/`, describe this in the paper
 - [x] Formalise the bound 28/19 for all graphs in Lean (`lean/Universal.lean`)
 - [x] Formalise the 12/7 limit theorem in Lean (`lean/Limit.lean`, `lean/LimitSharp.lean`)
-- [ ] Replace Appendix B by the simpler argument used in Lean, or compare it with `large-degree/PROOF.md`
+- [x] Replace Appendix B by the simpler argument used in Lean
+- [x] Have the new text of Appendix B read against the Lean files by a separate reviewer (`large-degree/REVIEW-SHORT.md`)
 - [ ] Read the older papers that are cited from records only
 - [ ] Companion page: add the results for particular classes
 - [ ] Contact Cazenave and Ke
