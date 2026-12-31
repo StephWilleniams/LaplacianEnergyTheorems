@@ -513,6 +513,7 @@ File & Lean name & Statement\\
 \texttt{BoundedThree} & \texttt{lapEnergy\_ge\_meanDegree\_3} & Theorem~\ref{thm:bounded}, $c=3.59$\\
 \texttt{Bounded} & \texttt{lapEnergy\_ge\_meanDegree\_4}, \texttt{\_5}, \texttt{\_6} & Theorem~\ref{thm:bounded}, other columns\\
 \texttt{SparseGraphs} & \texttt{lapEnergy\_ge\_of\_card\_edges\_\dots} & Corollary~\ref{cor:classes}, without Euler's formula\\
+\texttt{MaxDegree} & \texttt{lapEnergy\_ge\_maxDegree\_three}, \texttt{\_four} & Theorem~\ref{thm:maxdeg}, (b) and (c)\\
 \midrule
 \texttt{KumarPragada} & \texttt{energy\_ge\_two\_tau} & $\nuc A\ge2\tau$, theorem of Kumar and Pragada\\
  & \texttt{lap\_add\_signless\_ge} & Proposition~\ref{prop:sum}\\
@@ -537,9 +538,9 @@ Lean defines the energies as sums of $|\mu_i-c|$ over the eigenvalues, and $\tau
 Two AI agents, which used different models and did not see each other's work, compared the Lean statements and definitions with this paper. Both restated the theorems with their own definitions and let Lean derive these versions from ours. They
 found no statement that says something different from what we claim. Their reports are in the repository.
 
-\todo{Update this list as further results are proved in Lean. The audits do not yet cover \texttt{Equality}, \texttt{KumarPragada}, \texttt{FracCover}, \texttt{SparseGraphs}, \texttt{Regular}, \texttt{Examples1}, \texttt{Examples2}, \texttt{VertexBonus}, \texttt{Chordal}, \texttt{Hermitian} and \texttt{Connected1064}; repeat them at the end.}
+\todo{Update this list as further results are proved in Lean. The audits do not yet cover \texttt{Equality}, \texttt{KumarPragada}, \texttt{FracCover}, \texttt{SparseGraphs}, \texttt{Regular}, \texttt{Examples1}, \texttt{Examples2}, \texttt{VertexBonus}, \texttt{Chordal}, \texttt{Hermitian}, \texttt{Connected1064} and \texttt{MaxDegree}; repeat them at the end.}
 The following are not in Lean: Theorem~\ref{thm:small} where Theorems~\ref{thm:fractional} and~\ref{thm:bounded} do not apply, the
-constants $\tfrac{41}{25}$ and $\tfrac32$ after Theorem~\ref{thm:fractional}, Theorems~\ref{thm:maxdeg} and~\ref{thm:classes}, the statement about unions of regular graphs in Appendix~\ref{app:regular}, and the search over small graphs. The other examples in the text are in the files \texttt{Examples1}, \texttt{Examples2}, \texttt{Chordal} and \texttt{Connected1064}. The file \texttt{lean/COVERAGE.md} lists every claim. Lean cannot tell us whether the results are new. It guarantees that the proofs are correct, but a reader still has to
+constants $\tfrac{41}{25}$ and $\tfrac32$ after Theorem~\ref{thm:fractional}, Theorem~\ref{thm:maxdeg}~(a), Theorem~\ref{thm:classes}, the statement about unions of regular graphs in Appendix~\ref{app:regular}, and the search over small graphs. The other examples in the text are in the files \texttt{Examples1}, \texttt{Examples2}, \texttt{Chordal} and \texttt{Connected1064}. The file \texttt{lean/COVERAGE.md} lists every claim. Lean cannot tell us whether the results are new. It guarantees that the proofs are correct, but a reader still has to
 check that the statements, and the definitions they use, say what we claim. These are short, and each has a comment that explains it.
 
 \section{Open questions}\label{sec:questions}
@@ -742,7 +743,7 @@ apply induction to $G[S]$. \qed
 \input{limit-proof}
 
 \section{Graphs of small degree and particular classes}\label{app:classes}
-Of the results in this appendix, only Theorem~\ref{thm:bounded} and Corollary~\ref{cor:classes} have been checked in Lean.
+Of the results in this appendix, Theorem~\ref{thm:bounded}, Corollary~\ref{cor:classes} and parts (b) and (c) of Theorem~\ref{thm:maxdeg} have been checked in Lean.
 
 The bound for all graphs can be improved when the average degree is small.
 
@@ -789,7 +790,7 @@ Let $G$ be a graph with at least one edge and maximum degree at most $\Delta$.
 \end{theorem}
 The proofs are in the file \texttt{bounded-max-degree/PROOF.md} in the repository. Part (a) is by hand, and the constant is
 approached by disjoint unions of copies of $C_5$ and $K_2$. Parts (b) and (c) use the method of Theorem~\ref{thm:bounded} and a similar computer check. A separate AI
-agent refereed the proofs and checked the boxes with its own program. Part (c) includes the graphs of carbon skeletons of
+agent refereed the proofs and checked the boxes with its own program. Parts (b) and (c) were then proved in Lean. Part (c) includes the graphs of carbon skeletons of
 molecules, for which graph energy was first studied.
 
 We conjecture that the best constants for $\Delta=3$ and $\Delta=4$ are $16\sqrt{15}-60\approx1.9677$ and $\tfrac{15}8$. The first is a limit

@@ -14,6 +14,7 @@ Lean 4.36.0 with Mathlib. No `sorry`, no `native_decide`, and only the three sta
 | `LimitSharp.lean` | `limit_sharp_lap`, `limit_sharp_signless`: 12/7 is best possible for large mean degree |
 | `Bounded.lean` | `lapEnergy_ge_meanDegree_n` for n = 4 to 13: the bound 4n/(3n-2) when the mean degree is at most 4.77, 5.86, 6.90, 7.93, ... For n = 7 to 13 `Universal.lean` is at least as strong |
 | `BoundedThree.lean` | `lapEnergy_ge_meanDegree_3`: the bound 12/7 when the mean degree is at most 3.59 |
+| `MaxDegree.lean` | `lapEnergy_ge_maxDegree_three`, `lapEnergy_ge_maxDegree_four`, `lapEnergy_ge_maxDegree_four'`: maximum degree 3 and 4. The `Md` files contain the checker, its soundness and the certificates |
 | `SparseGraphs.lean` | the bounds 8/5 and 3/2 for graphs with at most 2n and 3n edges, which include all outerplanar and planar graphs (that fact is not proved, because Mathlib does not define them) |
 | `Equality.lean` | `lapEnergy_gt`, `signlessEnergy_gt`: 4/3 is strict if there is an edge. `traceNorm_eq_iff`: the equality case |
 | `KumarPragada.lean` | `energy_ge_two_tau`: the theorem of Kumar and Pragada on the ordinary graph energy. `lap_add_signless_ge_four_tau`: LE + QE >= 4 tau |
