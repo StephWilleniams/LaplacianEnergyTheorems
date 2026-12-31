@@ -12,12 +12,18 @@ Lean 4.36.0 with Mathlib. No `sorry`, no `native_decide`, and only the three sta
 | `Universal.lean` | `lapEnergy_ge_universal`: the bound 28/19 for every graph |
 | `Limit.lean` | `limit_lap`, `limit_signless`: for every eps > 0 the bound 12/7 - eps holds when the mean degree is large enough |
 | `LimitSharp.lean` | `limit_sharp_lap`, `limit_sharp_signless`: 12/7 is best possible for large mean degree |
+| `Bounded.lean` | `lapEnergy_ge_meanDegree_n` for n = 4 to 13: the bound 4n/(3n-2) when the mean degree is at most 4.77, 5.86, 6.90, 7.93, ... |
 | `BaseLemma2.lean` | `lemmaB`: a bound for tau for every graph and every real diagonal matrix, used for `Limit` |
 
 Everywhere `card V - indepNum` is the vertex cover number tau.
 
 `lake exe cache get` fetches Mathlib. Then `lake build` checks everything and takes about two hours on one core, most of it for `Strips/` and `Roots/`. Several files are built at
 the same time on a machine with more cores; with 16 GB of memory or less, use `LEAN_NUM_THREADS=1 lake build`.
+
+## Small mean degree
+
+`BdEdge`, `BdCert4` to `BdCert13`, `BdSound`, `BdReal`, `BdCore` and `BdInd` prove `Bounded`. The data are the certificates in `../bounded-degree/certificates`, converted by `generators/bounded.py`.
+`BdSound.lean` is written by `generators/bounded_sound.py`.
 
 ## The limit theorem
 
