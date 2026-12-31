@@ -8,15 +8,20 @@ Lean 4.36.0 with Mathlib. No `sorry`, no `native_decide`, and only the three sta
 | `Sharp.lean` | `sharp_iff`, `sharp_trace_zero`: 4/3 is best possible for general diagonal matrices |
 | `Graph18.lean` | `graph18_counterexample`: a connected graph with 18 vertices and Laplacian energy below 2 tau |
 | `Graph54.lean` | `graph54_eight_fifths`: a graph with Laplacian energy exactly (8/5) tau |
-| `Fractional.lean` | `lapEnergy_ge_of_fract`, `signlessEnergy_ge_of_fract`, `posPart_ge_of_fract`: the bound 8/5 when the mean degree has fractional part in [9/32, 1/2] (for the signless energy, [1/2, 23/32]) |
+| `Fractional.lean` | `lapEnergy_ge_of_fract`, `signlessEnergy_ge_of_fract`, and the inequality `posPart_ge_of_fract` for general weights behind them: the bound 8/5 when the mean degree has fractional part in [9/32, 1/2] (for the signless energy, [1/2, 23/32]) |
 | `Universal.lean` | `lapEnergy_ge_universal`: the bound 28/19 for every graph |
 | `Limit.lean` | `limit_lap`, `limit_signless`: for every eps > 0 the bound 12/7 - eps holds when the mean degree is large enough |
 | `LimitSharp.lean` | `limit_sharp_lap`, `limit_sharp_signless`: 12/7 is best possible for large mean degree |
-| `Bounded.lean` | `lapEnergy_ge_meanDegree_n` for n = 4 to 13: the bound 4n/(3n-2) when the mean degree is at most 4.77, 5.86, 6.90, 7.93, ... |
+| `Bounded.lean` | `lapEnergy_ge_meanDegree_n` for n = 4 to 13: the bound 4n/(3n-2) when the mean degree is at most 4.77, 5.86, 6.90, 7.93, ... For n = 7 to 13 `Universal.lean` is at least as strong |
 | `BoundedThree.lean` | `lapEnergy_ge_meanDegree_3`: the bound 12/7 when the mean degree is at most 3.59 |
 | `BaseLemma2.lean` | `lemmaB`: a bound for tau for every graph and every real diagonal matrix, used for `Limit` |
 
-Everywhere `card V - indepNum` is the vertex cover number tau.
+Everywhere `card V - indepNum` is the vertex cover number tau. `VertexCover.lean` proves that it equals Mathlib's `vertexCoverNum`.
+
+`COVERAGE.md` lists every claim of the paper and says whether it is in Lean.
+
+Two AI agents, Claude Fable 5.2 and Claude Opus 5.6, independently compared the statements and definitions with the paper on 31 December 2026. Their reports are in `audit/`. `StatementCheck.lean` was written by the first of them:
+it defines the quantities again, shows that they agree with those used here, and restates the theorems in those terms.
 
 `lake exe cache get` fetches Mathlib. Then `lake build` checks everything and takes about two hours on one core, most of it for `Strips/` and `Roots/`. Several files are built at
 the same time on a machine with more cores; with 16 GB of memory or less, use `LEAN_NUM_THREADS=1 lake build`.

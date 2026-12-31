@@ -8,9 +8,10 @@ rev = "v4.36.0"
 
 [[lean_lib]]
 name = "LaplacianEnergy"
-roots = ["FourThirds", "Sharp", "Graph18", "Graph54", "Fractional", "Universal", "LimitSharp", "Limit", "Bounded", "BoundedThree"]
+roots = ["FourThirds", "Sharp", "Graph18", "Graph54", "Fractional", "Universal", "LimitSharp", "Limit", "Bounded", "BoundedThree", "VertexCover", "StatementCheck"]
 globs = ["FourThirds", "EnergyTools", "Sharp", "Graph18", "Graph54Data", "Graph54", "MatrixFacts", "Kron", "KronSound", "Edge2", "Check2", "Sound2", "Cert2", "Edge2Real", "Frac", "Frac2", "Strips.+", "Fractional", "Edge3", "Check3", "Cert3", "RootData", "Sound3", "Sound3b", "Edge3Real", "Edge3EI",
   "Univ1", "Univ2", "Univ3", "Univ4", "Roots.+", "RootsAll", "Universal",
   "BaseLemma", "BaseLemma2", "LimitSharp", "LimDense", "LimWeight", "LimSpec", "LimCore", "Limit",
   "BdEdge", "BdCert4", "BdCert5", "BdCert6", "BdCert7", "BdCert8", "BdCert9", "BdCert10", "BdCert11", "BdCert12", "BdCert13", "BdSound", "BdReal", "BdCore", "BdInd", "Bounded",
-  "BdsEdge", "BdsData3", "BdsCert3a", "BdsCert3b", "BdsCert3c", "BdsCert3d", "BdsCert3", "BdsSound", "BdsInd", "BoundedThree"]
+  "BdsEdge", "BdsData3", "BdsCert3a", "BdsCert3b", "BdsCert3c", "BdsCert3d", "BdsCert3", "BdsSound", "BdsInd", "BoundedThree",
+  "VertexCover", "StatementCheck"]

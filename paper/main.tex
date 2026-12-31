@@ -75,7 +75,7 @@ the Laplacian energy, which was disproved independently by Ke and by us. We show
 tends to exactly $\tfrac{12}7$ as the average degree tends to infinity. For graphs in general it is at most $\tfrac85$, which we conjecture
 to be the true value, and at least $\tfrac{28}{19}\approx1.474$. We prove the conjectured bound $\tfrac85$ for every graph whose average degree is at most $5.65$ or has fractional part
 between $\tfrac9{32}$ and $\tfrac12$. These last bounds rely on computer calculations. All of these results are
-formalised in Lean~4, except that the bound $\tfrac85$ for small average degree is formalised only up to average degree $4.77$.
+formalised in Lean~4, except that the bound $\tfrac85$ for average degree at most $5.65$ is formalised only up to $4.77$ and where the result for fractional parts applies.
 Most of the mathematics was produced by AI models under the direction of the author, and we describe that process.
 \end{abstract}
 
@@ -192,7 +192,7 @@ $\QE$ we use $s+4$ copies of $H$ and $2s$ copies of $K_{s+4}$, as the appendix e
 For graphs in general the best constant is smaller than $\tfrac{12}7$.
 
 \begin{proposition}\label{prop:eightfifths}
-There is a graph on $54$ vertices with $\LE(G)=\tfrac85\tau(G)$.
+There is a graph on $54$ vertices with $\LE(G)=72$ and $\tau(G)=45$, so that $\LE(G)=\tfrac85\tau(G)$.
 \end{proposition}
 \begin{proof}
 Let $H$ be the collinearity graph of the generalised quadrangle $GQ(2,4)$, which is the graph of the $27$ lines on a
@@ -495,7 +495,7 @@ File & Lean name & Statement\\
 \midrule
 \texttt{Sharp} & \texttt{sharp\_iff} & Proposition~\ref{prop:sharp}, the pairs $(\lambda,\kappa)$\\
  & \texttt{sharp\_trace\_zero} & Proposition~\ref{prop:sharp}, trace zero\\
-\texttt{Graph18} & \texttt{graph18\_counterexample} & Proposition~\ref{prop:counterexample}\\
+\texttt{Graph18} & \texttt{graph18\_counterexample} & Proposition~\ref{prop:counterexample}, without $\tau=12$\\
 \texttt{Graph54} & \texttt{graph54\_eight\_fifths} & Proposition~\ref{prop:eightfifths}\\
 \midrule
 \texttt{Universal} & \texttt{lapEnergy\_ge\_universal} & Theorem~\ref{thm:universal}\\
@@ -517,12 +517,19 @@ defined in the first file, and the two particular graphs in their own files. The
 
 For Theorems~\ref{thm:universal} and~\ref{thm:fractional} the inequality for an edge is verified by Lean's kernel, without trusting any other program. For Theorem~\ref{thm:universal} it uses the certificate in the
 repository, with $7658$ boxes and $29858$ tests. For Theorem~\ref{thm:fractional} it uses $47949$ boxes with multipliers that are rounded versions of those in the repository, so this is a second proof
-of the inequality and not a check of the first. The whole folder takes about two hours to check on one processor core.
+of the inequality and not a check of the first. Theorem~\ref{thm:bounded} is proved in the same way from the certificates in the repository. The whole folder takes about two hours to check on one processor core.
 
 The Lean proof of Theorem~\ref{thm:limit} uses no computer calculation. It is the proof in Appendix~\ref{app:limit}. The Lean statement says that $c_0$ exists and does not give a value.
 
-The following are not in Lean: Theorems~\ref{thm:small}, \ref{thm:maxdeg} and~\ref{thm:classes}, the propositions that are not in the table, the smaller
-counterexamples and the search over small graphs. Lean cannot tell us whether the results are new. It guarantees that the proofs are correct, but a reader still has to
+Lean defines the energies as sums of $|\mu_i-c|$ over the eigenvalues, and $\tau$ as $n-\alpha$. A separate file proves that $n-\alpha$ is the vertex cover number.
+
+Two AI agents, which used different models and did not see each other's work, compared the Lean statements and definitions with this paper. Both restated the theorems with their own definitions and let Lean derive these versions from ours. They
+found no statement that says something different from what we claim. Their reports are in the repository.
+
+\todo{Update this list as further results are proved in Lean.}
+The following are not in Lean: that the inequalities in Corollary~\ref{cor:energies} are strict, Proposition~\ref{prop:equality}, the bound for $\LE+\QE$, Theorem~\ref{thm:small} where Theorems~\ref{thm:fractional} and~\ref{thm:bounded} do not apply, the
+constants $\tfrac{41}{25}$ and $\tfrac32$ after Theorem~\ref{thm:fractional}, Proposition~\ref{prop:fractional} and the remarks after it, Corollary~\ref{cor:classes}, Theorems~\ref{thm:maxdeg} and~\ref{thm:classes}, the results in Appendix~\ref{app:regular} and Section~\ref{sec:questions}, the
+examples other than the graphs with $18$ and $54$ vertices and those that show that our constants are best possible, and the search over small graphs. The file \texttt{lean/COVERAGE.md} lists every claim. Lean cannot tell us whether the results are new. It guarantees that the proofs are correct, but a reader still has to
 check that the statements, and the definitions they use, say what we claim. These are short, and each has a comment that explains it.
 
 \section{Open questions}\label{sec:questions}
@@ -565,7 +572,7 @@ proof is short and is in the folder \texttt{vertex-bonus} of the repository.
 
 \begin{question}
 What is the best constant for graphs of a given average degree? Theorem~\ref{thm:bounded} gives a lower bound for average
-degree at most $6.90$, and by Theorem~\ref{thm:limit} the best constant tends to $\tfrac{12}7$ when the average degree tends to infinity.
+degree at most $6.90$, and by Theorem~\ref{thm:limit} the best constant for graphs of average degree at least $c$ tends to $\tfrac{12}7$ when $c$ tends to infinity.
 \end{question}
 
 \begin{question}
@@ -601,7 +608,7 @@ December 2026.
 \begin{itemize}[leftmargin=1.4em]
 \item The author asked Claude to solve a major open problem in mathematics. Claude replied that it could not, and offered to look for a smaller one. After two false starts it chose
 entry~40 of Cazenave's list.
-\item By 17~December an agent had found the $20$-vertex counterexample, which we checked in Lean. The next day agents proved $\LE\ge\frac{12}{11}\tau$ and proposed the statement
+\item By 17~December an agent had found the $20$-vertex counterexample, which we checked in Lean on the same day. The next day agents proved $\LE\ge\frac{12}{11}\tau$ and proposed the statement
 that is now Theorem~\ref{thm:main}. We then stopped for eleven days.
 \item On 24~December Ke published independent counterexamples. We found them on 29~December, when we searched the literature again before posting our own.
 \item On 29~December an agent proved Theorem~\ref{thm:main}, using a computer calculation for some small cases. A second agent refereed the proof and replaced it with the shorter
@@ -615,7 +622,7 @@ was false. While working out why, it found Theorem~\ref{thm:fractional}. Another
 followed an idea from work on random eigenvectors, which led to Theorem~\ref{thm:small}.
 \item On the same day an agent compared every result with the literature. It found that an earlier draft of this paper did not give Kumar and Pragada enough credit for the
 method, and it advised us to move most of the smaller results out of the main text. We have done both.
-\item In the night to 31~December an agent proved Theorems~\ref{thm:universal} and~\ref{thm:fractional} in Lean, together with the examples and the sharpness of Theorem~\ref{thm:main}. It found no error in the
+\item In the night to 31~December an agent proved Theorems~\ref{thm:universal} and~\ref{thm:fractional} in Lean, together with the examples with $18$ and $54$ vertices and the sharpness of Theorem~\ref{thm:main}. It found no error in the
 written proofs. In the morning of 31~December the same agent proved Theorem~\ref{thm:limit} in Lean and simplified the argument while doing so. It also proved Theorem~\ref{thm:bounded} in Lean.
 \end{itemize}
 At each stage the author chose what to work on next. Most runs had a time limit until the evening of 29~December, when the author removed the limits because he suspected that they were making the agents stop early.
