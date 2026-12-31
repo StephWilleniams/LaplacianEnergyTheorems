@@ -7,21 +7,21 @@ the result must be removed or presented as a calculation or a conjecture.
 | --- | --- | --- |
 | 1 | Theorem `thm:main` | `traceNorm_ge` |
 | 2 | Corollary `cor:energies`, the two inequalities | `lapEnergy_ge`, `signlessEnergy_ge` |
-| 3 | Corollary `cor:energies`, strict if G has an edge | no |
+| 3 | Corollary `cor:energies`, strict if G has an edge | `lapEnergy_gt`, `signlessEnergy_gt` |
 | 4 | Proposition `prop:sharp` | `sharp_iff`, `sharp_trace_zero` |
-| 5 | Proposition `prop:equality` | no |
+| 5 | Proposition `prop:equality` | `traceNorm_eq_iff` |
 | 6 | Theorem `thm:limit` | `limit_lap`, `limit_signless`, `limit_sharp_lap`, `limit_sharp_signless` |
 | 7 | Proposition `prop:eightfifths` | `graph54_eight_fifths` |
 | 8 | Theorem `thm:universal` | `lapEnergy_ge_universal` |
 | 9 | Theorem `thm:fractional` | `lapEnergy_ge_of_fract`, `signlessEnergy_ge_of_fract` |
 | 10 | Theorem `thm:small` | only for average degree at most 4.77, and where claim 9 applies |
-| 11 | LE + QE >= 2 nuc(A) >= 4 tau (uses the theorem of Kumar and Pragada) | no |
+| 11 | LE + QE >= 2 nuc(A) >= 4 tau (uses the theorem of Kumar and Pragada) | `lap_add_signless_ge`, `lap_add_signless_ge_four_tau`, `energy_ge_two_tau` |
 | 12 | Proposition `prop:counterexample` | `graph18_counterexample`, without the value tau = 12 |
 | 13 | Other examples in that section: 20 vertices connected; C5 + 3 K2; K3 + K2 and K4 + 2 K2 for QE; the 13-vertex graph for QE | no |
-| 14 | Proposition `prop:fractional`, and nuc(A - W) >= 2 tau for graphs with tau = matching number | no |
+| 14 | Proposition `prop:fractional`, and nuc(A - W) >= 2 tau for graphs with tau = matching number | `traceNorm_ge_two_fracCover`, `two_fracCover_ge`, `traceNorm_ge_two_tau_of_matching`, `traceNorm_ge_two_tau_of_bipartite` |
 | 15 | Remarks after 14: Hermitian matrices, oriented graphs, the signed K4 example | no |
 | 16 | Theorem `thm:bounded` | `lapEnergy_ge_meanDegree_3` to `_6` |
-| 17 | Corollary `cor:classes`: outerplanar, planar | no (as statements about graphs with m <= 2n - 3 or m <= 3n - 6 they follow from 16) |
+| 17 | Corollary `cor:classes`: outerplanar, planar | for all graphs with m <= 2n or m <= 3n: `lapEnergy_ge_of_card_edges_le_two_mul`, `lapEnergy_ge_of_card_edges_le_three_mul`. Euler's formula is not in Lean |
 | 18 | Theorem `thm:maxdeg` (a), (b), (c) | no |
 | 19 | Theorem `thm:classes` (a) to (e) | no |
 | 20 | The chordal example after `thm:classes` | no |

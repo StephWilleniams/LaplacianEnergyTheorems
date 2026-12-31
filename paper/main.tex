@@ -262,12 +262,11 @@ interval arithmetic. A separate AI agent refereed the proof, found no error in t
 This method cannot prove the conjecture by itself. For the graph $H$ in Proposition~\ref{prop:eightfifths} the expected size of the random set is about $5.25$, while $\alpha(H)=6$.
 
 Although $\LE$ and $\QE$ can each be smaller than $2\tau$, this cannot happen for both on the same graph.
-\begin{proposition}
+\begin{proposition}\label{prop:sum}
 For every graph, $\LE(G)+\QE(G)\ge2\nuc A\ge4\tau(G)$.
 \end{proposition}
 \begin{proof}
-With $c=2m/n$ we have $(Q-cI)-(L-cI)=2A$, so the first inequality is the triangle inequality. The second is the theorem
-of Kumar and Pragada~\cite{KumarPragada}.
+With $c=2m/n$ we have $(Q-cI)-(L-cI)=2A$, so the first inequality is the triangle inequality. The second is the theorem of Kumar and Pragada~\cite{KumarPragada}. We have also proved their theorem in Lean, following the method that is described in Section~\ref{sec:proof}.
 \end{proof}
 
 \subsection{Particular classes of graphs}
@@ -451,8 +450,7 @@ We checked this example in exact arithmetic. The smallest connected counterexamp
 therefore has between $11$ and $13$ vertices.
 
 \section{Other matrices}
-The method also gives information about matrices other than $A$. The results in this section have been reviewed by an AI
-agent, but they are not in Lean.
+The method also gives information about matrices other than $A$. The results in this section have been reviewed by an AI agent. Proposition~\ref{prop:fractional} and the remark on bipartite graphs after it are also proved in Lean, but the remarks on other matrices are not.
 
 A \emph{fractional vertex cover} gives each vertex a weight between $0$ and $1$ so that the two ends of every edge have
 total weight at least $1$, and $\tau_f(G)$ is the smallest possible sum of the weights.
@@ -461,12 +459,12 @@ total weight at least $1$, and $\tau_f(G)$ is the smallest possible sum of the w
 If $G$ has an edge, then $\nuc{A-W}\ge2\tau_f(G)\ge\tau(G)+1$ for every real diagonal $W$.
 \end{proposition}
 \begin{proof}
-By linear programming duality, $\tau_f(G)$ is the largest total weight of a fractional matching. A largest fractional
-matching can be chosen to consist of disjoint edges of weight $1$ and disjoint odd cycles whose edges have weight
-$\tfrac12$. Let $U$ be the matrix that swaps the ends of each of these edges, rotates each cycle by one step, and is zero
-on the remaining vertices. Then $U$ has operator norm at most $1$ and zero diagonal, so
-$\nuc{A-W}\ge\tr(U^{\mathsf T}(A-W))=\tr(U^{\mathsf T}A)=2\tau_f(G)$. For the second inequality, take an optimal
-fractional cover with values $0,\tfrac12,1$, and let $a$ and $b$ be the numbers of ones and halves, so that
+Let $B$ be the bipartite double cover of $G$. It has two vertices $v'$ and $v''$ for every vertex $v$ of $G$, and $u'$ is joined to $v''$ whenever $uv$ is an edge of $G$. By K\"onig's theorem $B$ has a vertex cover $C$ and a
+matching $M$ with $|C|=|M|$. Let $x_v=\tfrac12|C\cap\{v',v''\}|$. This is a fractional vertex cover of $G$ with values $0,\tfrac12,1$ and total weight $\tfrac12|C|$. For any fractional vertex cover $y$, the sum of $y_u+y_v$ over the edges $u'v''$ of $M$ is
+at least $|M|$ and at most $2\sum_vy_v$. Hence $x$ is optimal and $|M|=2\tau_f(G)$. Let $U$ be the matrix with $U_{uv}=1$ if $u'v''\in M$ and $U_{uv}=0$ otherwise. It has at most one $1$ in each row and in each column, so its operator norm is at most $1$, and its diagonal is
+zero. Therefore $\nuc{A-W}\ge\tr(U^{\mathsf T}(A-W))=\tr(U^{\mathsf T}A)=|M|=2\tau_f(G)$.
+
+For the second inequality let $a$ and $b$ be the numbers of ones and halves among the $x_v$, so that
 $2\tau_f=2a+b$. If $b=0$ then $\tau\le a$ and $a\ge1$. If $b\ge1$, the vertices with nonzero values still cover $G$ when we
 leave out one vertex of value $\tfrac12$, because its neighbours all have nonzero values, and so $\tau\le a+b-1$.
 \end{proof}
@@ -484,7 +482,7 @@ $H=-A(K_4)$ with $W=I$ has $\nuc{H-W}=4$, whereas \eqref{eq:main} would require 
 The folder \texttt{lean} proves the following statements. In the first group, $G$ is any finite simple graph.
 \begin{center}
 \small
-\setlength{\tabcolsep}{5pt}
+\footnotesize\setlength{\tabcolsep}{4pt}
 \begin{tabular}{@{}lll@{}}
 \toprule
 File & Lean name & Statement\\
@@ -492,6 +490,8 @@ File & Lean name & Statement\\
 \texttt{FourThirds} & \texttt{traceNorm\_ge} & Theorem~\ref{thm:main}, for every real diagonal $W$\\
  & \texttt{lapEnergy\_ge} & $\LE(G)\ge\frac43(n-\alpha(G))$\\
  & \texttt{signlessEnergy\_ge} & $\QE(G)\ge\frac43(n-\alpha(G))$\\
+\texttt{Equality} & \texttt{lapEnergy\_gt}, \texttt{signlessEnergy\_gt} & Corollary~\ref{cor:energies}, strict inequalities\\
+ & \texttt{traceNorm\_eq\_iff} & Proposition~\ref{prop:equality}\\
 \midrule
 \texttt{Sharp} & \texttt{sharp\_iff} & Proposition~\ref{prop:sharp}, the pairs $(\lambda,\kappa)$\\
  & \texttt{sharp\_trace\_zero} & Proposition~\ref{prop:sharp}, trace zero\\
@@ -508,6 +508,11 @@ File & Lean name & Statement\\
 \midrule
 \texttt{BoundedThree} & \texttt{lapEnergy\_ge\_meanDegree\_3} & Theorem~\ref{thm:bounded}, $c=3.59$\\
 \texttt{Bounded} & \texttt{lapEnergy\_ge\_meanDegree\_4}, \texttt{\_5}, \texttt{\_6} & Theorem~\ref{thm:bounded}, other columns\\
+\texttt{SparseGraphs} & \texttt{lapEnergy\_ge\_of\_card\_edges\_\dots} & Corollary~\ref{cor:classes}, without Euler's formula\\
+\midrule
+\texttt{KumarPragada} & \texttt{energy\_ge\_two\_tau} & $\nuc A\ge2\tau$, theorem of Kumar and Pragada\\
+ & \texttt{lap\_add\_signless\_ge} & Proposition~\ref{prop:sum}\\
+\texttt{FracCover} & \texttt{traceNorm\_ge\_two\_fracCover} & Proposition~\ref{prop:fractional}\\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -526,9 +531,9 @@ Lean defines the energies as sums of $|\mu_i-c|$ over the eigenvalues, and $\tau
 Two AI agents, which used different models and did not see each other's work, compared the Lean statements and definitions with this paper. Both restated the theorems with their own definitions and let Lean derive these versions from ours. They
 found no statement that says something different from what we claim. Their reports are in the repository.
 
-\todo{Update this list as further results are proved in Lean.}
-The following are not in Lean: that the inequalities in Corollary~\ref{cor:energies} are strict, Proposition~\ref{prop:equality}, the bound for $\LE+\QE$, Theorem~\ref{thm:small} where Theorems~\ref{thm:fractional} and~\ref{thm:bounded} do not apply, the
-constants $\tfrac{41}{25}$ and $\tfrac32$ after Theorem~\ref{thm:fractional}, Proposition~\ref{prop:fractional} and the remarks after it, Corollary~\ref{cor:classes}, Theorems~\ref{thm:maxdeg} and~\ref{thm:classes}, the results in Appendix~\ref{app:regular} and Section~\ref{sec:questions}, the
+\todo{Update this list as further results are proved in Lean. The audits do not yet cover \texttt{Equality}, \texttt{KumarPragada}, \texttt{FracCover} and \texttt{SparseGraphs}; repeat them at the end.}
+The following are not in Lean: Theorem~\ref{thm:small} where Theorems~\ref{thm:fractional} and~\ref{thm:bounded} do not apply, the
+constants $\tfrac{41}{25}$ and $\tfrac32$ after Theorem~\ref{thm:fractional}, the remarks on Hermitian matrices after Proposition~\ref{prop:fractional}, Theorems~\ref{thm:maxdeg} and~\ref{thm:classes}, the results in Appendix~\ref{app:regular} and Section~\ref{sec:questions}, the
 examples other than the graphs with $18$ and $54$ vertices and those that show that our constants are best possible, and the search over small graphs. The file \texttt{lean/COVERAGE.md} lists every claim. Lean cannot tell us whether the results are new. It guarantees that the proofs are correct, but a reader still has to
 check that the statements, and the definitions they use, say what we claim. These are short, and each has a comment that explains it.
 
@@ -732,7 +737,7 @@ apply induction to $G[S]$. \qed
 \input{limit-proof}
 
 \section{Graphs of small degree and particular classes}\label{app:classes}
-Of the results in this appendix, only Theorem~\ref{thm:bounded} has been checked in Lean.
+Of the results in this appendix, only Theorem~\ref{thm:bounded} and Corollary~\ref{cor:classes} have been checked in Lean.
 
 The bound for all graphs can be improved when the average degree is small.
 
@@ -765,8 +770,7 @@ The inequality $\LE(G)\ge\lambda\,\tau(G)$ holds with
 \end{enumerate}
 \end{corollary}
 \begin{proof}
-By Euler's formula the average degree is less than $4$ in (a) and less than $6$ in (b). The constants for these values are in the
-table.
+By Euler's formula the average degree is less than $4$ in (a) and less than $6$ in (b). The constants for these values are in the table. (Lean proves the two bounds for all graphs with at most $2n$ and at most $3n$ edges. It does not prove Euler's formula, because Mathlib does not define planar graphs.)
 \end{proof}
 When every vertex has small degree we can do better.
 

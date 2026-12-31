@@ -14,6 +14,10 @@ Lean 4.36.0 with Mathlib. No `sorry`, no `native_decide`, and only the three sta
 | `LimitSharp.lean` | `limit_sharp_lap`, `limit_sharp_signless`: 12/7 is best possible for large mean degree |
 | `Bounded.lean` | `lapEnergy_ge_meanDegree_n` for n = 4 to 13: the bound 4n/(3n-2) when the mean degree is at most 4.77, 5.86, 6.90, 7.93, ... For n = 7 to 13 `Universal.lean` is at least as strong |
 | `BoundedThree.lean` | `lapEnergy_ge_meanDegree_3`: the bound 12/7 when the mean degree is at most 3.59 |
+| `SparseGraphs.lean` | the bounds 8/5 and 3/2 for graphs with at most 2n and 3n edges, which include all outerplanar and planar graphs (that fact is not proved, because Mathlib does not define them) |
+| `Equality.lean` | `lapEnergy_gt`, `signlessEnergy_gt`: 4/3 is strict if there is an edge. `traceNorm_eq_iff`: the equality case |
+| `KumarPragada.lean` | `energy_ge_two_tau`: the theorem of Kumar and Pragada on the ordinary graph energy. `lap_add_signless_ge_four_tau`: LE + QE >= 4 tau |
+| `FracCover.lean` | `traceNorm_ge_two_fracCover`, `two_fracCover_ge`: the bound by the fractional vertex cover number, and LE >= 2 tau for bipartite graphs |
 | `BaseLemma2.lean` | `lemmaB`: a bound for tau for every graph and every real diagonal matrix, used for `Limit` |
 
 Everywhere `card V - indepNum` is the vertex cover number tau. `VertexCover.lean` proves that it equals Mathlib's `vertexCoverNum`.
