@@ -6,3 +6,4 @@
 *.cb2
 *.toc
 .DS_Store
+__pycache__/
