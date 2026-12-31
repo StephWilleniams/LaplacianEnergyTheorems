@@ -19,7 +19,7 @@
 - [ ] Hexagon: ORCID, TeX source, Lean file as an ancillary file
 
 ## Open mathematics
-- [ ] The exact constant for the Laplacian energy, between 36/25 and 8/5
+- [ ] The exact constant for the Laplacian energy, between 28/19 and 8/5
 - [ ] The smallest connected counterexamples
 - [ ] The constant for connected graphs
 - [ ] Which graphs satisfy the original conjecture

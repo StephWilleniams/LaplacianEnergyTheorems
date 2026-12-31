@@ -10,11 +10,11 @@ Laplacian energy of every graph are at least $\tfrac43\,\tau(G)$.
 
 This replaces a conjecture with constant $2$, which is false.
 
-For the Laplacian energy alone, a longer, computer-assisted proof improves $\tfrac43$ to $\tfrac{36}{25}=1.44$. This proof has not
-been checked in Lean. The best constant is between $\tfrac{36}{25}$ and $\tfrac85$, and is open.
+For the Laplacian energy alone, a longer, computer-assisted proof improves $\tfrac43$ to $\tfrac{28}{19}\approx1.474$. This proof has not
+been checked in Lean. The best constant is between $\tfrac{28}{19}$ and $\tfrac85$, and is open.
 
 For graphs of bounded average degree, another computer-assisted proof gives better constants. For example, the constant is
-$\tfrac{12}7$ for average degree at most 3.59, $\tfrac85$ for at most 4.77, and $\tfrac{36}{25}$ for at most 9.96. In particular the
+$\tfrac{12}7$ for average degree at most 3.59, $\tfrac85$ for at most 4.77, and $\tfrac32$ for at most 6.90. In particular the
 constant is at least $\tfrac32$ for planar graphs. For maximum degree 3 it is at least $\tfrac{11}6$, and for maximum degree 2 we know
 the best constant, which is about 1.979.
 This has not been checked in Lean either.
@@ -33,14 +33,14 @@ been checked in Lean.
 | Folder | Contents |
 | --- | --- |
 | [`lean/`](lean) | Lean 4 proof of the main theorem and both corollaries |
-| [`all-graphs/`](all-graphs) | Proof that the Laplacian energy is at least $\tfrac{36}{25}\tau$, its certificate, two checkers and the referee report |
-| [`bounded-degree/`](bounded-degree) | Proof of the bounds for average degree at most 13.98, the certificates, two checkers and the referee report |
+| [`all-graphs/`](all-graphs) | Proof that the Laplacian energy is at least $\tfrac{28}{19}\tau$, its certificate, two checkers and the referee reports |
+| [`bounded-degree/`](bounded-degree) | Proof of the bounds for small average degree, the certificates, two checkers and the referee report |
 | [`large-degree/`](large-degree) | Proof that the best constant tends to $\tfrac{12}7$ as the average degree grows, and the referee report |
 | [`bounded-max-degree/`](bounded-max-degree) | Results for graphs of maximum degree 2, 3 and 4, with certificates, two checkers and the referee report |
 | [`graph-classes/`](graph-classes) | Results for cographs, split graphs, chordal graphs, triangle-free graphs and graphs with few cycles, with certificates, checkers and the referee report |
 | [`regular-graphs/`](regular-graphs) | Evidence that the best constant is $\tfrac85$: results on unions of regular graphs, and the search for a smaller ratio |
 | [`vertex-bonus/`](vertex-bonus) | A conjecture for all diagonal matrices, and weaker statements that we can prove. Not reviewed |
-| [`seven-fifths/`](seven-fifths) | An earlier and weaker bound, kept as part of the record |
+| [`superseded/`](superseded) | Earlier and weaker bounds, kept as part of the record |
 | [`paper/`](paper) | The paper: LaTeX source, figure and PDF |
 | [`companion/`](companion) | An interactive page that explains the results. Download `index.html` and open it in a browser |
 | [`scripts/`](scripts) | Exact checks of the examples in the paper |
@@ -55,8 +55,8 @@ been checked in Lean.
 | Main theorem, every graph and every real diagonal $W$ | Lean: `LapEnergy.traceNorm_ge` |
 | Laplacian energy $\ge \tfrac43\tau$ | Lean: `LapEnergy.lapEnergy_ge` |
 | Signless Laplacian energy $\ge \tfrac43\tau$ | Lean: `LapEnergy.signlessEnergy_ge` |
-| Laplacian energy $\ge \tfrac{36}{25}\tau$ | Written proof with exact computer checks, reviewed by a separate AI agent. **Not in Lean** |
-| Better constants for average degree at most 13.98 | Written proof with exact computer checks, reviewed by a separate AI agent. **Not in Lean** |
+| Laplacian energy $\ge \tfrac{28}{19}\tau$ | Written proof with exact computer checks. A different AI model reviewed the argument, and a separate agent wrote the second checker. **Not in Lean** |
+| Better constants for average degree at most 6.90 | Written proof with exact computer checks, reviewed by a separate AI agent. **Not in Lean** |
 | Constants for graphs of maximum degree 2, 3 and 4 | Written proofs, with exact computer checks for 3 and 4, reviewed by a separate AI agent. **Not in Lean** |
 | Results for particular classes of graphs | Written proofs, with exact computer checks for triangle-free graphs, reviewed by a separate AI agent that repaired one step. **Not in Lean** |
 | The best constant tends to $\tfrac{12}7$ for large average degree | Written proof, reviewed by a separate AI agent. **Not in Lean** |
@@ -82,12 +82,13 @@ The build prints the axioms used by each theorem.
 
 ## Checking the certificates
 
-These need Python 3 and NumPy, and take about a minute:
+The first needs Python 3 and NumPy, and the second needs Clang 16 or later. Together they take about 15 minutes:
 
 ```bash
 cd all-graphs
-python3 check.py multipliers.txt boxes.tree               # written by the author of the proof
-python3 check_independent.py multipliers.txt boxes.tree   # written by the referee from the text of the proof
+python3 check.py multipliers.txt boxes.tree                   # written by the author of the proof
+clang++ -O2 -std=c++20 -o check_independent check_independent.cpp
+./check_independent multipliers.txt boxes.tree progress.txt   # written by another agent from the text of the proof
 ```
 
 They check the inequalities that the written proof relies on. They do not check the rest of the proof. The folder

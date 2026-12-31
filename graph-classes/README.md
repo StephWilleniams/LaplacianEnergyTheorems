@@ -6,7 +6,7 @@ Here LE is the Laplacian energy and tau the vertex cover number. Disjoint unions
 | --- | --- | --- | --- |
 | Components that are split graphs or trivially perfect graphs | yes | 2 | yes |
 | Cographs | no | 12/7 | yes |
-| Chordal, interval and proper interval graphs | no | 36/25 (from `all-graphs/`) | not known |
+| Chordal, interval and proper interval graphs | no | 28/19 (from `all-graphs/`) | not known |
 | At most one cycle in each component | yes if no component is a 5-cycle | (43 sqrt5 - 15)/41 = 1.9793 | yes |
 | Triangle-free | no | 8/5, or 12/7 if the average degree is at most 4 | not known |
 | Connected, g >= 1 independent cycles, at least 255 g vertices | yes | 2 | - |

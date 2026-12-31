@@ -116,7 +116,7 @@ So LE/tau < 2 - 9.7e-6 here. The effect is tiny and needs c of the order 1000 (i
  c = 3: K_2: N = 4: 28 + 6 + 6 >= 30. P_3: N = 5: 35 + 12 + 12 >= 45. K_3: 21 + 18 + 6 = 45. Now n >= 4.  n_1 = 1, n_2 >= 3: N = 1 + N(H_2,2), and (C2) for H_2, c = 2 reads 7N(H_2,2) + 3z_2 + 6alpha_2 >= 12n_2: total >= 7 + 6n_2 + 12n_2 >= 15n_2 + 15.
    n_1 = n_2 = 2: N = 1 + N(H_1,1) + N(H_2,1), N(K_2,1) = 1, N(2K_1,1) = 2. H_1 = K_2: 21 + 24 + 6 + 12 = 63 >= 60. H_1 = 2K_1: 28 + 24 + 12 = 64 >= 60.   n_1 = 2, n_2 >= 3: N = 2 + N(H_2,1) >= 3: 21 + 12n_2 + 6n_2 >= 15n_2 + 30.
    n_1 = 3: N >= 3: 21 + 18n_2 + 6n_2 >= 15n_2 + 45. n_1 >= 4: 24n_2 + 6n_2 >= 15n.   QED
-**Corollary (perfect graphs).** The best constant for perfect graphs lies in [36/25, 12/7] (lower bound: the refereed theorem for all graphs; upper bound: cographs are perfect).
+**Corollary (perfect graphs).** The best constant for perfect graphs lies in [28/19, 12/7] (lower bound: the theorem for all graphs in `all-graphs/`; upper bound: cographs are perfect).
 
 ## 5. Graphs with few cycles
 ### 5.1 Theorem D (at most one cycle per component): exact constant
