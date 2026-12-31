@@ -42,6 +42,7 @@ been checked in Lean.
 | [`large-degree/`](large-degree) | Proof that the best constant tends to $\tfrac{12}7$ as the average degree grows, and the referee report |
 | [`bounded-max-degree/`](bounded-max-degree) | Results for graphs of maximum degree 2, 3 and 4, with certificates, two checkers and the referee report |
 | [`graph-classes/`](graph-classes) | Results for cographs, split graphs, chordal graphs, triangle-free graphs and graphs with few cycles, with certificates, checkers and the referee report |
+| [`connected-graphs/`](connected-graphs) | The search for the smallest connected counterexample, a connected graph with a small ratio, and the referee report |
 | [`regular-graphs/`](regular-graphs) | Evidence that the best constant is $\tfrac85$: results on unions of regular graphs, and the search for a smaller ratio |
 | [`vertex-bonus/`](vertex-bonus) | A conjecture for all diagonal matrices, and weaker statements that we can prove. Not reviewed |
 | [`superseded/`](superseded) | Earlier and weaker bounds, kept as part of the record |
@@ -69,7 +70,8 @@ been checked in Lean.
 | A connected 18-vertex graph with Laplacian energy below $2\tau$ | Short written proof, and exact arithmetic |
 | A connected 13-vertex graph with signless Laplacian energy below $2\tau$ | Exact arithmetic |
 | A graph with Laplacian energy exactly $\tfrac85\tau$ | Written proof, and exact arithmetic |
-| Connected graphs with up to 10 vertices satisfy the original conjecture | Floating-point computer search |
+| Connected graphs with up to 14 vertices satisfy the original conjecture | Floating-point computer search, largely repeated by a separate AI agent |
+| A connected graph with Laplacian energy below $1.636716\tau$ | Exact arithmetic |
 
 The Lean file uses no `sorry` and only the three standard axioms (`propext`, `Classical.choice`, `Quot.sound`).
 

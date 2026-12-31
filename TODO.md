@@ -2,7 +2,7 @@
 
 ## Before posting
 - [ ] Literature: search MathSciNet and zbMATH (a first search found no earlier version of the theorem)
-- [ ] Recover or repeat the 11-vertex search, and add its script and log
+- [x] Repeat the 11-vertex search, and add its script and log (`connected-graphs/`, now up to 14 vertices)
 - [ ] Review `notes/exact-constant.md`
 - [ ] Steve: draft the opinion and reflections sections from the prompts
 - [ ] Steve: read the proof (Section 3) and the Lean statements

@@ -411,15 +411,16 @@ $20$-vertex example built from the same two pieces but joined at a different ver
 formalises all of them in Lean. Ke does not give a lower bound for the energy. By Ke's result the shortfall $2\tau-\LE$
 can be arbitrarily large, while by Corollary~\ref{cor:energies} it is at most $\tfrac23\tau$.
 
-We also checked by computer that every connected graph with at most $10$ vertices satisfies both $\LE\ge2\tau$ and
-$\QE\ge2\tau$. Ke reports the same check for the Laplacian energy on $10$ vertices. Our check used floating-point
-arithmetic and has not been formalised. It means that the smallest connected counterexample for the Laplacian energy has
-between $11$ and $18$ vertices. If we do not require the graph to be connected, then the smallest counterexample has
-$11$ vertices: the disjoint union of a $5$-cycle and three copies of $K_2$ has $\LE=\tfrac{82}{11}+2\sqrt5\approx11.93$ and
-$2\tau=12$.
-\todo{An earlier run covered all $1{,}006{,}700{,}565$ connected graphs on $11$ vertices and found no failure, but its script
-and log are only in the first chat. If we recover or repeat it, change $10$ to $11$ here and raise the lower ends of the
-ranges to $12$.}
+We also searched for smaller examples by computer. A complete enumeration found no connected graph with at most $14$ vertices and $\LE<2\tau$, so
+the smallest connected counterexample for the Laplacian energy has between $15$ and $18$ vertices. Ke reports the same for $10$ vertices. The search relies on a lemma, proved
+in \texttt{connected-graphs/PROOF.md}, by which every counterexample can be built up from a graph with $11$ vertices one vertex at a time, so that every
+step satisfies an inequality that can be tested. It started from all $1{,}018{,}997{,}864$ graphs with $11$ vertices. This is a computation in floating-point arithmetic and not a proof. The rounding error was measured, at
+most $1.6\times10^{-4}$ against a safety margin of $10^{-2}$, but not bounded. A separate AI agent repeated about a third of the first stage and most of the later ones with a different
+algorithm and found the same graphs.
+
+If we do not require the graph to be connected, then the smallest counterexample has $11$ vertices: the disjoint union of a $5$-cycle and three copies of $K_2$ has
+$\LE=\tfrac{82}{11}+2\sqrt5\approx11.93$ and $2\tau=12$. For the signless Laplacian energy we checked, also in floating-point arithmetic, that $\QE\ge2\tau$ for
+every connected graph with at most $10$ vertices.
 
 The bound $\QE\ge2\tau$ fails for much smaller graphs. The disjoint
 union of $K_3$ and $K_2$ has $\QE=\tfrac{28}5$ and $2\tau=6$, and the disjoint union of $K_4$ and two copies of $K_2$ has
@@ -529,7 +530,7 @@ degree at most $6.90$, and by Theorem~\ref{thm:limit} the best constant tends to
 Is the best constant for the Laplacian energy the same for connected graphs? If components are joined by the smallest
 possible number of edges, the energy increases by at most $4$ for each edge added. By joining three copies of the
 collinearity graph of $GQ(3,9)$ and $26$ copies of $K_{28}$ in this way we get a connected graph on $1064$ vertices with
-$\LE<\tfrac{812}{495}\tau\approx1.6404\,\tau$, which is slightly above $\tfrac85\tau$.
+$\LE<1.636716\,\tau$, which is slightly above $\tfrac85\tau$. Here every vertex of one copy of $K_{28}$ is joined to a different component, and the value was computed exactly.
 \end{question}
 
 \begin{question}
