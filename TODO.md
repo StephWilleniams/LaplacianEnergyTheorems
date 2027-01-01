@@ -8,8 +8,7 @@
 - [ ] Steve: read the proof (Section 3) and the Lean statements
 - [ ] Steve and Claude: revise those sections together
 - [ ] Read Tao's essay and posts in full before citing them
-- [ ] Export the chat logs, remove personal details, add them to `logs/`
-- [ ] Check the timeline and the model versions against the logs
+- [ ] Check the timeline and the model versions in the paper against the private conversations
 - [ ] After the first full draft: ask Gemini 4 Neon to review it, save its comments in `notes/`, describe this in the paper
 - [x] Formalise the bound 28/19 for all graphs in Lean (`lean/Universal.lean`)
 - [x] Formalise the 12/7 limit theorem in Lean (`lean/Limit.lean`, `lean/LimitSharp.lean`)

@@ -52,7 +52,6 @@ and uses no computer calculation.
 | [`companion/`](companion) | An interactive page that explains the results. Download `index.html` and open it in a browser |
 | [`scripts/`](scripts) | Exact checks of the examples in the paper |
 | [`notes/`](notes) | Reports written by the AI agents, kept as they were |
-| [`logs/`](logs) | Chat logs (to be added) |
 | [`handoff/`](handoff) | Unfinished work: a new proof that may improve the bound for small average degree (not reviewed), and the Lean files for two more constants. See [`HANDOFF.md`](HANDOFF.md) |
 | [`TODO.md`](TODO.md) | What is left to do |
 

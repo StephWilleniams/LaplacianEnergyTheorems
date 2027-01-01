@@ -27,7 +27,7 @@ Work was paused at Steve's request. Nothing is running. Start here, then read th
 4. **Second round of audits** (Fable and Opus, independently) of all statements added since the first round. Points to look at: the definitions of chordal, split, cograph, trivially perfect, `OneCycle`, `fracCoverNum`, and the explicit graphs. Extend `lean/StatementCheck.lean`.
 5. **Texts**: review `graph-classes/PROOF-SHORT.md` (written from the Lean files, not reviewed); move the long table of Lean results in the paper to an appendix (suggested to Steve, he has not answered); update the companion page with the results for particular
    classes; note in `graph-classes/PROOF.md` the two small points about triangle-free graphs: for d >= 13 the interpolation in 1/d needs one choice of theta, y, z for the other end (take the better of the two), and the values at both orders of an edge may be chosen independently.
-6. **For Steve**: draft the opinion and reflections sections; export the chat logs (to be checked for personal details, and shown to him before they go into this public repository); MathSciNet and zbMATH search; affiliation, email and ORCID; a human expert, for example Kumar or Pragada
+6. **For Steve**: draft the opinion and reflections sections; (the chat logs will not be published, decided 1 January 2027);  MathSciNet and zbMATH search; affiliation, email and ORCID; a human expert, for example Kumar or Pragada
    (their theorem is now proved in Lean here, `lean/KumarPragada.lean`); contact Cazenave and Ke. After the first full draft: review by Gemini Neon. See `TODO.md`.
 
 ## Practical notes
