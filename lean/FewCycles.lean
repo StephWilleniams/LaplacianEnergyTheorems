@@ -7,7 +7,7 @@ universe u
 
 namespace LapEnergy
 
-/-- `λ₂ = (43√5 - 15)/41 = 1.9793...` -/
+/-- `λ₂ = (43√5 - 15)/41 = 1.97929...` -/
 noncomputable def lam2 : ℝ := (43 * √5 - 15) / 41
 
 lemma sq5 : √5 * √5 = 5 := Real.mul_self_sqrt (by norm_num)

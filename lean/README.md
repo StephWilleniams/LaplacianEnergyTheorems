@@ -20,6 +20,9 @@ Lean 4.36.0 with Mathlib. No `sorry`, no `native_decide`, and only the three sta
 | `ClassesC.lean` | `lapEnergy_ge_of_cograph`, `cograph_best`: the best constant for cographs is 12/7 |
 | `SparseConn.lean` | `lapEnergy_gt_two_tau_of_sparse`: LE > 2 tau for connected graphs with few cycles |
 | `TriangleFree.lean` | `lapEnergy_ge_of_triangleFree`, `signlessEnergy_ge_of_triangleFree`: 8/5 for triangle-free graphs, and 12/7 if the mean degree is at most 4. The `Tf` files and `TriFree/` contain the proof and the certificates (80508 boxes), written by `generators/trianglefree.py` |
+| `SmallDegree.lean` | `lapEnergy_ge_small_meanDegree`: the bound 8/5 when the mean degree is at most 5.9 or in [6.04, 6.82], [7.07, 7.77], [8.09, 8.74], [9.1, 9.71], [10.11, 10.68]. The `El` files contain the proof, and `Elem/` the certificates, written by `generators/elem.py` |
+| `FractionalConst.lean` | the constants 41/25 and 3/2 for other fractional parts. The `Fc` files contain the proof, and `FracC/` the certificates |
+| `BaseEquality.lean`, `Examples3.lean` | cases of equality and further examples in the text |
 | `SparseGraphs.lean` | the bounds 8/5 and 3/2 for graphs with at most 2n and 3n edges, which include all outerplanar and planar graphs (that fact is not proved, because Mathlib does not define them) |
 | `Equality.lean` | `lapEnergy_gt`, `signlessEnergy_gt`: 4/3 is strict if there is an edge. `traceNorm_eq_iff`: the equality case |
 | `KumarPragada.lean` | `energy_ge_two_tau`: the theorem of Kumar and Pragada on the ordinary graph energy. `lap_add_signless_ge_four_tau`: LE + QE >= 4 tau |
@@ -37,10 +40,11 @@ Everywhere `card V - indepNum` is the vertex cover number tau. `VertexCover.lean
 
 `COVERAGE.md` lists every claim of the paper and says whether it is in Lean.
 
-Two AI agents, Claude Fable 5.2 and Claude Opus 5.6, independently compared the statements and definitions with the paper on 31 December 2026. Their reports are in `audit/`. `StatementCheck.lean` was written by the first of them:
+Claude Fable 5.2 and Claude Opus 5.6 independently compared the statements and definitions with the paper in two rounds. On 31 December 2026 they looked at `FourThirds`, `Sharp`, `Graph18`, `Graph54`, `Universal`, `Fractional`, `Limit`, `LimitSharp`, `BaseLemma2`, `Bounded` and `BoundedThree`, and on 1 January 2027 at the other files
+that existed then. Their reports are in `audit/`. `StatementCheck.lean` and `StatementCheck2.lean` were written by the Fable agents. The first file is described here, and the second is similar:
 it defines the quantities again, shows that they agree with those used here, and restates the theorems in those terms.
 
-`lake exe cache get` fetches Mathlib. Then `lake build` checks everything and takes about two and a half hours on one core, most of it for `Strips/` and `Roots/`. Several files are built at
+`lake exe cache get` fetches Mathlib. Then `lake build` checks everything and takes about four hours on one core, most of it for `Strips/` and `Roots/`. Several files are built at
 the same time on a machine with more cores; with 16 GB of memory or less, use `LEAN_NUM_THREADS=1 lake build`.
 
 ## Small mean degree

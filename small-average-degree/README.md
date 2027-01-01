@@ -1,21 +1,15 @@
-# Small average degree
+# The constant 8/5 for small average degree
 
-The Laplacian energy is at least 8/5 times the vertex cover number if the average degree of the graph is at most 5.65, or lies in
-[6.05, 6.5], [7.13, 7.5], [8.15, 8.5], [9.165, 9.5], [10.185, 10.5] or [11.195, 11.21625].
+The Laplacian energy is at least 8/5 times the vertex cover number if the average degree of the graph is at most 5.9, or lies in
+[6.04, 6.82], [7.07, 7.77], [8.09, 8.74], [9.1, 9.71] or [10.11, 10.68].
 
-This combines three results. Up to 4.77 it is in `../bounded-degree/`, and for fractional parts between 9/32 and 1/2 it is in `../fractional-part/`. The rest is proved here.
-The proof assigns a random height to every vertex, takes the vertices that are higher than all their neighbours as an independent set, and bounds its expected size from below.
+Proved in Lean: `LapEnergy.lapEnergy_ge_small_meanDegree` in [`../lean/SmallDegree.lean`](../lean/SmallDegree.lean).
 
-- `PROOF.md`: the proof, up to an inequality in four variables that is checked by computer. Its section 7 lists the ranges.
+- `PROOF.md`: the proof. It reduces the theorem to an inequality for an edge.
+- `certificates/`: 90 pairs of files, one for each small range of the average degree, with 66322 boxes in all.
+- `check.py`: the checker, in exact arithmetic (needs NumPy). `python3 check.py certificates/y_*.txt` takes about an hour.
+- `search/`: the programs that found the certificates, in floating-point arithmetic. They are kept as they were and expect the folder names of the working session.
 - `REVIEW.md`: the referee report.
-- `certificates/`: 67 files, one for each slice of the average degree.
-- `check.cpp`: proves the inequality for one slice with interval arithmetic. `check_side.py`: checks the other conditions in exact rational arithmetic. Both were written by the referee from the text of the proof.
-- `myrefs.txt`, `myF.txt`, `L0.txt`: tables of Gaussian integrals. `make_tables.py` writes them from `parameters.txt` and `L0.txt` (needs mpmath).
 
-```bash
-g++ -O2 -frounding-math -ffp-contract=off -o check check.cpp
-for f in certificates/*.txt; do b=$(basename $f); ./check ${b%%_*} $f 5000000; done
-python3 check_side.py
-```
-
-The loop takes about a minute. Written by Claude Opus 5.6, 31 December 2026.
+The proof and the certificates were found by Claude Opus 5.6 on 31 December 2026 and 1 January 2027. No human expert has read them. An earlier proof with random Gaussian vectors, for shorter intervals, is in
+[`../superseded/small-average-degree-gaussian/`](../superseded/small-average-degree-gaussian).

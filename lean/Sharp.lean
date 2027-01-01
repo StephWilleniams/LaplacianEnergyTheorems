@@ -5,7 +5,7 @@ open Matrix Finset
 
 namespace LapEnergy
 
-lemma indepNum_top (n : ℕ) : (⊤ : SimpleGraph (Fin (n + 1))).indepNum = 1 := by
+lemma indepNum_top_fin (n : ℕ) : (⊤ : SimpleGraph (Fin (n + 1))).indepNum = 1 := by
   apply le_antisymm
   · exact indepNum_le_of_cliqueCover _ (fun _ => (0 : Fin 1)) fun u v h _ => by simpa using h
   · have h : (⊤ : SimpleGraph (Fin (n + 1))).IsIndepSet (({0} : Finset (Fin (n + 1))) : Set _) := by simp
@@ -29,13 +29,13 @@ theorem sharp_iff (lam kap : ℝ) :
       have h1 := h 1 ⊤ (fun _ => 1) (herm _ _)
       have h2 := sum_abs_le (herm (⊤ : SimpleGraph (Fin 1)) (fun _ => 1)) (R := 0) (R' := 1)
         PosSemidef.zero PosSemidef.one (by ext i j; fin_cases i; fin_cases j; simp)
-      rw [indepNum_top 0] at h1
+      rw [indepNum_top_fin 0] at h1
       simp at h1 h2; linarith
     have k2 : -1 ≤ kap := by
       have h1 := h 1 ⊤ (fun _ => -1) (herm _ _)
       have h2 := sum_abs_le (herm (⊤ : SimpleGraph (Fin 1)) (fun _ => -1)) (R := 1) (R' := 0)
         PosSemidef.one PosSemidef.zero (by ext i j; fin_cases i; fin_cases j; simp)
-      rw [indepNum_top 0] at h1
+      rw [indepNum_top_fin 0] at h1
       simp at h1 h2; linarith
     refine ⟨abs_le.2 ⟨k2, k1⟩, ?_, ?_⟩
     · by_contra hc
@@ -47,7 +47,7 @@ theorem sharp_iff (lam kap : ℝ) :
         PosSemidef.zero (by
           ext i j
           by_cases hij : i = j <;> simp [hij, SimpleGraph.adjMatrix_apply])
-      rw [indepNum_top a] at h1
+      rw [indepNum_top_fin a] at h1
       have h3 := h1.trans h2
       simp [Matrix.trace] at h3
       rw [div_lt_iff₀ (by linarith)] at ha
@@ -56,7 +56,7 @@ theorem sharp_iff (lam kap : ℝ) :
       have h1 := h 2 ⊤ (fun _ => 1) (herm _ _)
       have h2 := sum_abs_le (herm (⊤ : SimpleGraph (Fin 2)) (fun _ => 1)) (R := 0) PosSemidef.zero hR' (by
           ext i j; fin_cases i <;> fin_cases j <;> simp [SimpleGraph.adjMatrix_apply])
-      rw [indepNum_top 1] at h1
+      rw [indepNum_top_fin 1] at h1
       have h3 := h1.trans h2
       simp [Matrix.trace, Fin.sum_univ_two] at h3
       linarith

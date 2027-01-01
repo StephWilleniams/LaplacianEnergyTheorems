@@ -2,7 +2,7 @@
 
 STATUS 2026-12-30. Part A: complete proof by hand (sharp constant). Part B: proof by hand up to one polynomial inequality (EI), which is certified by finite lists of rational inequalities (`cert/*`),
 all verified in exact rational arithmetic by `chk_s1.py`. Part C: the examples are verified exactly (`upper_check.py`); the statements marked NUMERICAL or CONJECTURE are not proved.
-Written by one AI agent and refereed by another (REVIEW.md), which found no gap; its corrections are included. Not checked in Lean, and not read by a human expert. In this repository `chk_s1.py` is `check.py`, `upper_check.py` is `check_examples.py`, and `cert/` is `certificates/`; the generators, test scripts and search programs are not included. Self-contained, except that Theorem B2(ii) quotes the 12/7 theorem of `bounded-degree/PROOF.md`.
+Written by one AI agent and refereed by another (REVIEW.md), which found no gap; its corrections are included. Later proved in Lean (`../lean/MaxDegree.lean`, `../lean/FewCycles.lean`), and not read by a human expert. In this repository `chk_s1.py` is `check.py`, `upper_check.py` is `check_examples.py`, and `cert/` is `certificates/`; the generators, test scripts and search programs are not included. Self-contained, except that Theorem B2(ii) quotes the 12/7 theorem of `bounded-degree/PROOF.md`.
 
 ## 0. Results
 

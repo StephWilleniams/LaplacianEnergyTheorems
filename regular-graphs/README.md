@@ -19,6 +19,6 @@ The inequality called Theorem K was already known when only one eigenvalue is ab
 via matrix projection*, arXiv:2110.15842, Theorem 1.16. Theorems A, B and C rely on the theorem of Kumar and Pragada
 (arXiv:2607.19817), which we have not checked ourselves.
 
-Written by Claude Opus 5.6, 29 and 30 December 2026. Not checked in Lean, and not read by a human expert.
+Written by Claude Opus 5.6, 29 and 30 December 2026. The inequality for regular graphs and the result on their unions were later proved in Lean (`../lean/Regular.lean`, `../lean/UnionsRegular.lean`), and the searches were not. Not read by a human expert.
 
 The bound 1.4699 is weaker than the bound 28/19 = 1.4737 for all graphs, which was proved later. The other results are not affected.

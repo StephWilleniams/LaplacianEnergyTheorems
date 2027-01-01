@@ -5,6 +5,7 @@
 \usepackage{lmodern}
 \usepackage[margin=1.1in]{geometry}
 \usepackage{microtype}
+\usepackage{array}
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage{graphicx}
 \usepackage{booktabs}
@@ -73,9 +74,9 @@ $\tfrac43$ cannot be improved. It follows that the Laplacian and signless Laplac
 at least $\tfrac43\,\tau(G)$. A recent, automatically generated conjecture proposed the larger bound $2\tau(G)$ for
 the Laplacian energy, which was disproved independently by Ke and by us. We show that the best constant for the Laplacian energy
 tends to exactly $\tfrac{12}7$ as the average degree tends to infinity. For graphs in general it is at most $\tfrac85$, which we conjecture
-to be the true value, and at least $\tfrac{28}{19}\approx1.474$. We prove the conjectured bound $\tfrac85$ for every graph whose average degree is at most $5.65$ or has fractional part
+to be the true value, and at least $\tfrac{28}{19}\approx1.474$. We prove the conjectured bound $\tfrac85$ for every graph whose average degree is at most $5.9$ or has fractional part
 between $\tfrac9{32}$ and $\tfrac12$. These last bounds rely on computer calculations. All of these results are
-formalised in Lean~4, except that the bound $\tfrac85$ for average degree at most $5.65$ is formalised only up to $4.77$ and where the result for fractional parts applies.
+formalised in Lean~4.
 Most of the mathematics was produced by AI models under the direction of the author, and we describe that process.
 \end{abstract}
 
@@ -96,7 +97,7 @@ which needs $12$ guards but has an energy of about $23.61$, slightly less than $
 at least $\tfrac43$ times the number of guards, whatever the network. A longer proof, which needs a computer, raises this to
 about $1.47$. We do not know the best possible multiplier, but we do know that it is somewhere between $1.47$ and $1.6$. The
 difficult networks seem to be those whose average number of roads per junction is close to a whole number. If the average ends in something between $.29$ and $.5$, such as
-$7.4$ or $100.3$, we can prove that the multiplier is at least $1.6$. The same is true if the average is at most $5.65$.
+$7.4$ or $100.3$, we can prove that the multiplier is at least $1.6$. The same is true if the average is at most $5.9$.
 
 To prove the first of these bounds we take the network apart in steps. At each step we choose a junction, post guards on all of its
 neighbours, and then remove the junction and those neighbours. Every road that disappears has a guard at one end, so
@@ -240,26 +241,24 @@ The proof is in the file \texttt{fractional-part/PROOF.md} in the repository. Le
 Theorem~\ref{thm:main} are complete graphs with $W=\pm I$, and the diagonal entries $d_u-c$ of $L-cI$ cannot be $\pm1$ when $c$ is not an integer. This property only concerns the
 diagonal entries and not the degrees, so it survives when vertices are deleted, and no penalty for lost edges is needed. The rest of the proof is like that of
 Theorem~\ref{thm:universal}. A separate AI agent refereed it and found no error, and it proved the inequality for an edge with its own program in exact arithmetic. The theorem was then proved in Lean, including the
-computer check. The same proof with other numbers gives $\LE(G)\ge\tfrac{41}{25}\,\tau(G)$ for $\tfrac{11}{32}\le f\le\tfrac{13}{32}$ and $\LE(G)\ge\tfrac32\,\tau(G)$ for $\tfrac9{32}\le f\le\tfrac{43}{64}$. These two statements were checked in exact arithmetic but not in Lean. We are not aware of another bound for the
+computer check. The same proof with other numbers gives $\LE(G)\ge\tfrac{41}{25}\,\tau(G)$ for $\tfrac{11}{32}\le f\le\tfrac{13}{32}$ and $\LE(G)\ge\tfrac32\,\tau(G)$ for $\tfrac9{32}\le f\le\tfrac{43}{64}$. These two statements are also proved in Lean. We are not aware of another bound for the
 Laplacian energy that depends on the fractional part of the average degree. Among the graphs that we tried, the ratio $\LE/\tau$ is smallest when the average degree is an integer.
 
 For small average degree we can prove the conjectured bound on longer ranges.
 
 \begin{theorem}\label{thm:small}
-If the average degree of $G$ is at most $5.65$, or lies in one of the intervals
+If the average degree of $G$ is at most $5.9$, or lies in one of the intervals
 \[
- [6.05,6.5],\quad[7.13,7.5],\quad[8.15,8.5],\quad[9.165,9.5],\quad[10.185,10.5],
+ [6.04,6.82],\quad[7.07,7.77],\quad[8.09,8.74],\quad[9.1,9.71],\quad[10.11,10.68],
 \]
 then $\LE(G)\ge\tfrac85\,\tau(G)$.
 \end{theorem}
-For average degree at most $4.77$ this is part of Theorem~\ref{thm:bounded}, and for fractional parts from $\tfrac9{32}$ to $\tfrac12$ it is Theorem~\ref{thm:fractional}. The proof for
-the remaining values uses a different idea. It is in the repository, in the folder \texttt{small-average-degree}. Harangi and Vir\'ag~\cite{HarangiVirag} obtained large independent
-sets in transitive graphs from random eigenvectors, as the vertices at which a Gaussian vector is larger than at all neighbours. We do the same for any graph, with a covariance matrix built from the positive part
-of $L-cI$. This set is independent, so its expected size is a lower bound for $\alpha(G)$, and no induction is needed. To bound the probability that a vertex is in the set, we extend an argument of Mulgund~\cite{Mulgund} to
-neighbours with unequal data. In some ranges we combine this bound with the deletion of a vertex and its neighbours. In all cases there remains an inequality for an edge in four real variables, which we check by computer with
-interval arithmetic. A separate AI agent refereed the proof, found no error in the mathematics, and confirmed all of the ranges with its own program. The theorem has not been checked in Lean.
+For average degree at most $4.77$ this is part of Theorem~\ref{thm:bounded}. The proof for larger values is in the repository, in the folder \texttt{small-average-degree}. It is again an induction in which we delete a vertex and its neighbours.
+For an average degree close to an integer, the inequality that we used for Theorem~\ref{thm:fractional} is false, because complete graphs and single edges need different values of one of its constants. This no longer happens if we subtract
+a small penalty for each edge that has been lost, as in the proof of Theorem~\ref{thm:universal}. Here the penalty depends on the original degree of the vertex. In all cases there remains an inequality for an edge, which we
+check by computer in exact arithmetic on $66322$ boxes. At average degree $5$ the complete graph $K_5$ gives equality in this inequality, and a neighbourhood of this case is treated by hand. The theorem was then proved in Lean, including the computer check.
 
-This method cannot prove the conjecture by itself. For the graph $H$ in Proposition~\ref{prop:eightfifths} the expected size of the random set is about $5.25$, while $\alpha(H)=6$.
+The method fails when the average degree is slightly below an integer that is at least $6$. At average degree $9$ there is no room at all, because the graph in Proposition~\ref{prop:eightfifths} gives equality.
 
 Although $\LE$ and $\QE$ can each be smaller than $2\tau$, this cannot happen for both on the same graph.
 \begin{proposition}\label{prop:sum}
@@ -446,8 +445,8 @@ $2\tau=18$. It is made of a $K_5$ on the vertices $3,4,7,8,12$, the edge joining
 \[
  \{0,6\},\{0,9\},\{0,10\},\{1,5\},\{1,6\},\{2,10\},\{2,11\},\{5,9\},\{5,10\},\{9,11\}.
 \]
-These examples have been checked in Lean. The smallest connected counterexample for the signless Laplacian energy
-therefore has between $11$ and $13$ vertices.
+These examples have been checked in Lean. (For the energies of the two connected graphs, Lean proves the bounds $31.7$ and $17.9$.) Together with the floating-point search above, this shows that the smallest connected
+counterexample for the signless Laplacian energy has between $11$ and $13$ vertices.
 
 \section{Other matrices}
 The method also gives information about matrices other than $A$. The results in this section are also proved in Lean.
@@ -478,84 +477,30 @@ condition is only used in bound (iii). It holds for the matrix $H=iS$ of an orie
 matrix $S$, where these products are $\pm i$. The condition cannot simply be dropped. For signed graphs, the matrix
 $H=-A(K_4)$ with $W=I$ has $\nuc{H-W}=4$, whereas \eqref{eq:main} would require $\tfrac{16}3$.
 
-\section{What Lean checks}
-The folder \texttt{lean} proves the following statements. In the first group, $G$ is any finite simple graph.
-\begin{center}
-\small
-\footnotesize\setlength{\tabcolsep}{2.8pt}
-\begin{tabular}{@{}lll@{}}
-\toprule
-File & Lean name & Statement\\
-\midrule
-\texttt{FourThirds} & \texttt{traceNorm\_ge} & Theorem~\ref{thm:main}, for every real diagonal $W$\\
- & \texttt{lapEnergy\_ge} & $\LE(G)\ge\frac43(n-\alpha(G))$\\
- & \texttt{signlessEnergy\_ge} & $\QE(G)\ge\frac43(n-\alpha(G))$\\
-\texttt{Equality} & \texttt{lapEnergy\_gt}, \texttt{signlessEnergy\_gt} & Corollary~\ref{cor:energies}, strict inequalities\\
- & \texttt{traceNorm\_eq\_iff} & Proposition~\ref{prop:equality}\\
-\midrule
-\texttt{Sharp} & \texttt{sharp\_iff} & Proposition~\ref{prop:sharp}, the pairs $(\lambda,\kappa)$\\
- & \texttt{sharp\_trace\_zero} & Proposition~\ref{prop:sharp}, trace zero\\
-\texttt{Graph18} & \texttt{graph18\_counterexample} & Proposition~\ref{prop:counterexample}\\
-\texttt{Examples1} & \texttt{graph18\_indepNum\_eq} & $\alpha=6$ for the graph in Proposition~\ref{prop:counterexample}\\
- & \texttt{graph54\_values} & Proposition~\ref{prop:eightfifths}\\
- & \texttt{condition\_nine} & the condition in Question~2\\
-\texttt{Examples2} & \texttt{graph20\_counterexample} & the connected graph with $20$ vertices, $\LE<2\tau$\\
- & \texttt{graph13\_counterexample} & the connected graph with $13$ vertices, $\QE<2\tau$\\
-\midrule
-\texttt{Universal} & \texttt{lapEnergy\_ge\_universal} & Theorem~\ref{thm:universal}\\
-\texttt{Fractional} & \texttt{lapEnergy\_ge\_of\_fract} & Theorem~\ref{thm:fractional}, for $\LE$\\
- & \texttt{signlessEnergy\_ge\_of\_fract} & Theorem~\ref{thm:fractional}, for $\QE$\\
-\midrule
-\texttt{Limit} & \texttt{limit\_lap}, \texttt{limit\_signless} & Theorem~\ref{thm:limit}, the two inequalities\\
-\texttt{LimitSharp} & \texttt{limit\_sharp\_lap}, \texttt{limit\_sharp\_signless} & Theorem~\ref{thm:limit}, $\frac{12}7$ is best possible\\
-\texttt{BaseLemma2} & \texttt{lemmaB} & Lemma~\ref{lem:base}\\
-\midrule
-\texttt{BoundedThree} & \texttt{lapEnergy\_ge\_meanDegree\_3} & Theorem~\ref{thm:bounded}, $c=3.59$\\
-\texttt{Bounded} & \texttt{lapEnergy\_ge\_meanDegree\_4}, \texttt{\_5}, \texttt{\_6} & Theorem~\ref{thm:bounded}, other columns\\
-\texttt{SparseGraphs} & \texttt{lapEnergy\_ge\_of\_card\_edges\_\dots} & Corollary~\ref{cor:classes}, without Euler's formula\\
-\texttt{MaxDegree} & \texttt{lapEnergy\_ge\_maxDegree\_three}, \texttt{\_four} & Theorem~\ref{thm:maxdeg}, (b) and (c)\\
-\texttt{FewCycles} & \texttt{lapEnergy\_gt\_maxDegree\_two} & Theorem~\ref{thm:maxdeg}, (a)\\
- & \texttt{lapEnergy\_gt\_lam2\_of\_oneCycle} & Theorem~\ref{thm:classes}, (b)\\
-\texttt{FewCyclesSharp} & \texttt{lam2\_best} & the constant $\lambda_2$ is best possible\\
-\texttt{Multipartite} & \texttt{lapEnergy\_ge\_two\_tau\_of\_components} & Theorem~\ref{thm:classes}, (a)\\
-\texttt{ClassesC} & \texttt{lapEnergy\_ge\_of\_cograph}, \texttt{cograph\_best} & Theorem~\ref{thm:classes}, (c)\\
-\texttt{SparseConn} & \texttt{lapEnergy\_gt\_two\_tau\_of\_sparse} & Theorem~\ref{thm:classes}, (e)\\
-\texttt{TriangleFree} & \texttt{lapEnergy\_ge\_of\_triangleFree} & Theorem~\ref{thm:classes}, (d), without Euler's formula\\
-\midrule
-\texttt{KumarPragada} & \texttt{energy\_ge\_two\_tau} & $\nuc A\ge2\tau$, theorem of Kumar and Pragada\\
- & \texttt{lap\_add\_signless\_ge} & Proposition~\ref{prop:sum}\\
-\texttt{FracCover} & \texttt{traceNorm\_ge\_two\_fracCover} & Proposition~\ref{prop:fractional}\\
-\texttt{Hermitian} & \texttt{traceNorm\_ge\_hermitian} & Hermitian matrices, after Proposition~\ref{prop:fractional}\\
-\texttt{Regular} & \texttt{regular\_cubic} & Proposition~\ref{prop:cubic}\\
-\texttt{UnionsRegular} & \texttt{unions\_of\_regular} & unions of regular graphs, Appendix~\ref{app:regular}\\
-\bottomrule
-\end{tabular}
-\end{center}
-The files use Lean~4.36.0 and Mathlib, contain no \texttt{sorry}, and depend only on Lean's three standard axioms. The
-graphs, the Laplacian, the independence number and the eigenvalues are Mathlib's own definitions. The signless Laplacian and the two energies are
-defined in the first file, and the two particular graphs in their own files. The larger one is defined in terms of the $27$ lines on a cubic surface, and Lean does not check that it comes from the generalised quadrangle.
+\section{What Lean checks}\label{sec:lean}
+Every theorem, proposition and corollary in this paper has been proved in Lean, with one exception: Mathlib does not define planar graphs, so for planar and outerplanar graphs Lean proves the statement for all graphs with at most as many edges as
+Euler's formula allows. The numerical searches and experiments that we mention are not proofs, and they are not in Lean. Where the text gives the energy of an example as a decimal, Lean proves a bound for it.
+Appendix~\ref{app:lean} lists the theorems.
 
-For Theorems~\ref{thm:universal} and~\ref{thm:fractional} the inequality for an edge is verified by Lean's kernel, without trusting any other program. For Theorem~\ref{thm:universal} it uses the certificate in the
-repository, with $7658$ boxes and $29858$ tests. For Theorem~\ref{thm:fractional} it uses $47949$ boxes with multipliers that are rounded versions of those in the repository, so this is a second proof
-of the inequality and not a check of the first. Theorem~\ref{thm:bounded} is proved in the same way from the certificates in the repository. For Theorem~\ref{thm:classes}~(d) it uses the certificates in the repository, with $80508$ boxes. The whole folder takes about two and a half hours to check on one processor core.
+The files use Lean~4.36.0 and Mathlib, contain no \texttt{sorry}, and depend only on Lean's three standard axioms. The Laplacian, the independence number, the eigenvalues, and the notions of bipartite, triangle-free, complete multipartite and connected
+graphs are Mathlib's own definitions. The files define the signless Laplacian, the two energies, the fractional vertex cover number, split, chordal and trivially perfect graphs, cographs, graphs with at most one cycle in each component, and every
+explicit graph. The graphs with $27$ and $112$ vertices are defined by the lines on a cubic surface and by the points of a quadric over the field with three elements. Lean proves the properties of these graphs that we use, but not that they come from generalised quadrangles.
+The energies are defined as sums of $|\mu_i-c|$ over the eigenvalues, and $\tau$ as $n-\alpha$. A separate file proves that $n-\alpha$ is the vertex cover number.
 
-The Lean proof of Theorem~\ref{thm:limit} uses no computer calculation. It is the proof in Appendix~\ref{app:limit}. The Lean statement says that $c_0$ exists and does not give a value.
+Several of the theorems need an inequality for an edge that is checked on many boxes. Lean's kernel does these calculations, without trusting any other program. For Theorem~\ref{thm:universal} there are $7658$ boxes, for Theorem~\ref{thm:fractional} $47949$, for Theorem~\ref{thm:small}
+$66322$, and for Theorem~\ref{thm:classes}~(d) $80508$. Most of these are the certificates in the repository. Those for Theorem~\ref{thm:fractional} are rounded versions, so that Lean gives a second proof of the inequality there. The Lean proof of Theorem~\ref{thm:limit} uses no computer calculation. It is the
+proof in Appendix~\ref{app:limit}. The Lean statement says that $c_0$ exists and does not give a value. The whole folder takes about four hours to check on one processor core.
 
-Lean defines the energies as sums of $|\mu_i-c|$ over the eigenvalues, and $\tau$ as $n-\alpha$. A separate file proves that $n-\alpha$ is the vertex cover number.
-
-Two AI agents, which used different models and did not see each other's work, compared the Lean statements and definitions with this paper. Both restated the theorems with their own definitions and let Lean derive these versions from ours. They
-found no statement that says something different from what we claim. Their reports are in the repository.
-
-\todo{Update this list as further results are proved in Lean. The audits cover only the files \texttt{FourThirds}, \texttt{Sharp}, \texttt{Graph18}, \texttt{Graph54}, \texttt{Universal}, \texttt{Fractional}, \texttt{Limit}, \texttt{LimitSharp}, \texttt{BaseLemma2}, \texttt{Bounded} and \texttt{BoundedThree}; repeat them for the others at the end.}
-The following are not in Lean: Theorem~\ref{thm:small} where Theorems~\ref{thm:fractional} and~\ref{thm:bounded} do not apply, the
-constants $\tfrac{41}{25}$ and $\tfrac32$ after Theorem~\ref{thm:fractional}, and the search over small graphs. The files \texttt{Examples1}, \texttt{Examples2}, \texttt{Chordal} and \texttt{Connected1064} contain the other examples in the text. The file \texttt{lean/COVERAGE.md} lists every claim. Lean cannot tell us whether the results are new. It guarantees that the proofs are correct, but a reader still has to
-check that the statements, and the definitions they use, say what we claim. These are short, and each has a comment that explains it.
+Lean guarantees that the proofs are correct, but a reader still has to check that the statements, and the definitions they use, say what we claim. AI agents have compared them with this paper in two rounds, on 31~December and 1~January. In each round two agents, which used different models and did not
+see each other's work, wrote independent reports. They found one statement that was slightly weaker than our claim, because it did not contain the value $\tau=12$ in Proposition~\ref{prop:counterexample}, and we added it. They also found several sentences in this paper that claimed more than the Lean files proved at the time, and we corrected them.
+Both agents of the first round and one of the second restated the theorems with their own definitions and let Lean derive these versions from ours. The reports are in the repository. \todo{The files \texttt{SmallDegree}, \texttt{FractionalConst}, \texttt{BaseEquality} and \texttt{Examples3} were written during the second round and have to be audited.}
+Lean cannot tell us whether the results are new.
 
 \section{Open questions}\label{sec:questions}
 \begin{question}
 What is the largest constant $\lambda^*$ with $\LE(G)\ge\lambda^*\tau(G)$ for every graph? We know
 $\tfrac{28}{19}\le\lambda^*\le\tfrac85$, and by Theorem~\ref{thm:fractional} a graph with $\LE(G)<\tfrac85\tau(G)$ cannot have an average degree whose fractional part is between $\tfrac9{32}$ and $\tfrac12$. By
-Theorem~\ref{thm:small} its average degree is larger than $5.65$.
+Theorem~\ref{thm:small} its average degree is larger than $5.9$ and not in the intervals listed there.
 \end{question}
 
 \begin{question}
@@ -585,8 +530,7 @@ Is it true that, for every graph with $n$ vertices and every real diagonal matri
 Equality holds for $K_2$ and for the collinearity graph of $GQ(2,4)$, both with $P=I$. We tested the inequality numerically on all connected graphs with
 at most $9$ vertices, and on strongly regular graphs and their subgraphs, and found no counterexample. It would not
 imply that $\lambda^*=\tfrac85$, but it would restrict the possible counterexamples further. For $P=I$ we can prove the weaker inequality
-$\tr(I-A)^+\ge\tfrac32n-\alpha(G)$, which says that $\sum_i\max(\lambda_i-1,0)\ge\tfrac n2-\alpha(G)$ for the eigenvalues $\lambda_i$ of $A$. The
-proof is short and is in the folder \texttt{vertex-bonus} of the repository.
+$\tr(I-A)^+\ge\tfrac32n-\alpha(G)$, which says that $\sum_i\max(\lambda_i-1,0)\ge\tfrac n2-\alpha(G)$ for the eigenvalues $\lambda_i$ of $A$. The proof is short and is in the folder \texttt{vertex-bonus} of the repository, and it has been checked in Lean.
 \end{question}
 
 \begin{question}
@@ -621,13 +565,12 @@ whose vertex cover number equals their matching number. Theorem~\ref{thm:classes
 \texttt{notes/exact-constant.md}.}
 
 \section{How the result was developed}\label{sec:dev}
-This is an outline of the working conversations. The conversations themselves are not published. The repository contains the proofs, the review reports and the notes of the agents. All dates are in
-December 2026.
+This is an outline of the working conversations, which are not published. The repository contains the proofs, the review reports and the notes of the agents. The events before 29~December, and the requests of the author, cannot be checked from the repository. Dates without a year are in December 2026.
 \begin{itemize}[leftmargin=1.4em]
 \item The author asked Claude to solve a major open problem in mathematics. Claude replied that it could not, and offered to look for a smaller one. After two false starts it chose
 entry~40 of Cazenave's list.
-\item By 17~December an agent had found the $20$-vertex counterexample, which we checked in Lean on the same day. The next day agents proved $\LE\ge\frac{12}{11}\tau$ and proposed the statement
-that is now Theorem~\ref{thm:main}. We then stopped for eleven days.
+\item By 17~December an agent had found the $20$-vertex counterexample, which we checked in Lean on the same day. Another agent and Google's Gemini compared the Lean statement with the conjecture. That night an agent proved $\LE\ge\frac{12}{11}\tau$ and proposed the statement
+that is now Theorem~\ref{thm:main}. On 18~December we worked on that statement without a complete proof, and then stopped for eleven days.
 \item On 24~December Ke published independent counterexamples. We found them on 29~December, when we searched the literature again before posting our own.
 \item On 29~December an agent proved Theorem~\ref{thm:main}, using a computer calculation for some small cases. A second agent refereed the proof and replaced it with the shorter
 proof in Section~\ref{sec:proof}, which Claude formalised in Lean.
@@ -637,23 +580,25 @@ in the cost of lost edges.
 particular classes of graphs, which are in Appendix~\ref{app:classes}.
 \item That evening the author asked for a literature search for methods from other fields that might reach the constant $\tfrac85$. One agent tested a stronger conjecture that came out of it, which
 was false. While working out why, it found Theorem~\ref{thm:fractional}. Another
-followed an idea from work on random eigenvectors, which led to Theorem~\ref{thm:small}.
+followed an idea from work on random eigenvectors. Harangi and Vir\'ag~\cite{HarangiVirag} obtained large independent sets in transitive graphs as the vertices at which a Gaussian vector is larger than at all neighbours. Together with an argument of Mulgund~\cite{Mulgund}, this gave a first version of
+Theorem~\ref{thm:small}, for average degree at most $5.65$.
 \item On the same day an agent compared every result with the literature. It found that an earlier draft of this paper did not give Kumar and Pragada enough credit for the
 method, and it advised us to move most of the smaller results out of the main text. We have done both.
 \item In the night to 31~December an agent proved Theorems~\ref{thm:universal} and~\ref{thm:fractional} in Lean, together with the examples with $18$ and $54$ vertices and the sharpness of Theorem~\ref{thm:main}. It found no error in the
 written proofs. In the morning of 31~December the same agent proved Theorem~\ref{thm:limit} in Lean and simplified the argument while doing so. It also proved Theorem~\ref{thm:bounded} in Lean.
+\item The author then asked for every result in the paper to be proved in Lean. The first proof of Theorem~\ref{thm:small} was not suitable for this. While the agent looked for a simpler one, it noticed that an elementary argument might cover
+more. A second agent developed this into the present proof, which covers longer intervals. During the same work the proofs of Proposition~\ref{prop:fractional}, Theorem~\ref{thm:limit} and several parts of Theorem~\ref{thm:classes} became shorter. The Lean proofs were finished on 1~January 2027.
 \end{itemize}
 At each stage the author chose what to work on next. Most runs had a time limit until the evening of 29~December, when the author removed the limits because he suspected that they were making the agents stop early.
 
 Each agent was given a written brief, which set out the goal, what was already known, which approaches had failed, and the report it had to produce. We asked for every report to separate proofs from
-numerical evidence. When a report contained a new proof, we gave it to a different agent to review, without the reasoning that had led to it. In the results that we kept, the reviews found two mistakes that had to be repaired, both in the
-proofs of the results in Appendix~\ref{app:classes}. The second was found only when a different model reviewed the same proofs again.
+numerical evidence. When a report contained a new proof, we gave it to a different agent to review, without the reasoning that had led to it. In the results that we kept, the reviews found one false step and one step without a proof, both in the proofs of the results in Appendix~\ref{app:classes}. The second was found only when a different model reviewed the same proofs again. They also found two places in Appendix~\ref{app:limit} where the text needed a further argument.
 
-We did not use a repository until the end, and this caused problems. Files made in one chat could not be opened in another, so on 29~December we had to recover the earlier proofs from the text of the first
+We did not use a repository until 29~December, and this caused problems. Files made in one chat could not be opened in another, so on 29~December we had to recover the earlier proofs from the text of the first
 conversation. The repository now contains the Lean project, this paper, the proofs and certificates, reports from the agents, and an interactive page that explains the results. It is available at\\
 \url{https://github.com/StephWilleniams/LaplacianEnergyTheorems}.
 
-\todo{Check every line of this against the private conversations.}
+
 
 \begin{prompts}[Optional additions from Steve]
 \item What would you set up differently next time: a repo from day one, a planning file, fixed review stages?
@@ -699,17 +644,17 @@ weekly limit partway through. Who can and cannot do this kind of work?
 \section{Use of AI}
 Claude produced the theorem, its proof, the counterexample, the Lean code, the figures and the first draft of all the
 text in black. We used Claude Fable~5.2 to find the counterexample, the first proof of Theorem~\ref{thm:main} and the first
-improvement on $\tfrac43$, and Claude Opus to review the proofs, find the short proof, prove Theorems~\ref{thm:universal}, \ref{thm:fractional}, \ref{thm:small}, \ref{thm:bounded}, \ref{thm:maxdeg}, \ref{thm:classes} and~\ref{thm:limit}, and write
-the Lean file. The reviews were carried out by separate
-AI agents, and no human expert has reviewed the proofs. The author directed the work and takes responsibility for the
+improvement on $\tfrac43$, and Claude Opus to review most of the proofs, find the short proof, prove Theorems~\ref{thm:universal}, \ref{thm:fractional}, \ref{thm:small}, \ref{thm:bounded}, \ref{thm:maxdeg}, \ref{thm:classes} and~\ref{thm:limit}, and write
+the Lean files. Claude Fable~5.2 also refereed Theorem~\ref{thm:universal}, the results of Appendix~\ref{app:classes} and the present proof of Theorem~\ref{thm:small}, and did one of the two audits of the Lean statements in each round. From 29~December on, the Opus model was Claude Opus~5.6. Google's Gemini reviewed the statement of our first
+counterexample in Lean. All reviews were carried out by separate AI agents, and no human expert has reviewed the proofs. The author directed the work and takes responsibility for the
 paper.
 
 We did not record usage throughout the project. Some of the runs on 29~December reported their totals. These were about
 $263{,}000$ tokens for the first proof of Theorem~\ref{thm:main}, $166{,}000$ for the review that found the short proof,
 and $674{,}000$ for the proof of $\LE\ge\tfrac75\tau$. On 30~December the proof of Theorem~\ref{thm:universal} took about $437{,}000$ tokens and its
-review $214{,}000$.
+review $214{,}000$. These numbers come from the conversations and are not recorded in the repository.
 
-\todo{Confirm from the private conversations which Opus version was used before 21 December, when Opus 5.6 was released.}
+
 \todo[After first draft]{Ask Gemini 4 Neon to review the full text, record its comments in \texttt{notes/}, and
 describe the outcome here.}
 
@@ -750,7 +695,7 @@ apply induction to $G[S]$. \qed
 \input{limit-proof}
 
 \section{Graphs of small degree and particular classes}\label{app:classes}
-Of the results in this appendix, Theorem~\ref{thm:bounded}, Corollary~\ref{cor:classes}, Theorem~\ref{thm:maxdeg} and Theorem~\ref{thm:classes} have been checked in Lean.
+The results in this appendix have been checked in Lean, except for the steps that use Euler's formula.
 
 The bound for all graphs can be improved when the average degree is small.
 
@@ -850,6 +795,70 @@ $s=\frac1N\sum_i\max(\lambda_i-\delta,0)$. If $s\le\tfrac12$, then
 \end{proposition}
 When $\delta$ is the second largest eigenvalue this is a theorem of Balla~\cite[Theorem~1.16]{Balla}. We have not found the
 general case in the literature. Equality holds for the collinearity graph of $GQ(2,4)$ with $\delta=1$.
+
+\section{The theorems in Lean}\label{app:lean}
+The table lists the main Lean theorems. The file \texttt{lean/COVERAGE.md} in the repository lists every claim of the paper.
+\begin{center}
+\small
+\footnotesize\setlength{\tabcolsep}{2.8pt}
+\begin{tabular}{@{}ll>{\raggedright\arraybackslash}p{5.2cm}@{}}
+\toprule
+File & Lean name & Statement\\
+\midrule
+\texttt{FourThirds} & \texttt{traceNorm\_ge} & Theorem~\ref{thm:main}, for every real diagonal $W$\\
+ & \texttt{lapEnergy\_ge} & $\LE(G)\ge\frac43(n-\alpha(G))$\\
+ & \texttt{signlessEnergy\_ge} & $\QE(G)\ge\frac43(n-\alpha(G))$\\
+\texttt{Equality} & \texttt{lapEnergy\_gt}, \texttt{signlessEnergy\_gt} & Corollary~\ref{cor:energies}, strict inequalities\\
+ & \texttt{traceNorm\_eq\_iff} & Proposition~\ref{prop:equality}\\
+\midrule
+\texttt{Sharp} & \texttt{sharp\_iff} & Proposition~\ref{prop:sharp}, the pairs $(\lambda,\kappa)$\\
+ & \texttt{sharp\_trace\_zero} & Proposition~\ref{prop:sharp}, trace zero\\
+\texttt{Graph18} & \texttt{graph18\_counterexample} & Proposition~\ref{prop:counterexample}\\
+\texttt{Examples1} & \texttt{graph18\_indepNum\_eq} & $\alpha=6$ for the graph in Proposition~\ref{prop:counterexample}\\
+ & \texttt{graph54\_values} & Proposition~\ref{prop:eightfifths}\\
+ & \texttt{condition\_nine} & the condition in Question~2\\
+\texttt{Examples2} & \texttt{graph20\_counterexample} & the connected graph with $20$ vertices, $\LE<2\tau$\\
+ & \texttt{graph13\_counterexample} & the connected graph with $13$ vertices, $\QE<2\tau$\\
+\midrule
+\texttt{Universal} & \texttt{lapEnergy\_ge\_universal} & Theorem~\ref{thm:universal}\\
+\texttt{Fractional} & \texttt{lapEnergy\_ge\_of\_fract} & Theorem~\ref{thm:fractional}, for $\LE$\\
+ & \texttt{signlessEnergy\_ge\_of\_fract} & Theorem~\ref{thm:fractional}, for $\QE$\\
+\texttt{FractionalConst} & \texttt{lapEnergy\_ge\_41\_25\_of\_fract} & the constant $\frac{41}{25}$ after Theorem~\ref{thm:fractional}\\
+ & \texttt{lapEnergy\_ge\_3\_2\_of\_fract} & the constant $\frac32$ after Theorem~\ref{thm:fractional}\\
+\midrule
+\texttt{Limit} & \texttt{limit\_lap}, \texttt{limit\_signless} & Theorem~\ref{thm:limit}, the two inequalities\\
+\texttt{LimitSharp} & \texttt{limit\_sharp\_lap}, \texttt{limit\_sharp\_signless} & Theorem~\ref{thm:limit}, $\frac{12}7$ is best possible\\
+\texttt{BaseLemma2} & \texttt{lemmaB} & Lemma~\ref{lem:base}\\
+\texttt{BaseEquality} & \texttt{lemmaB\_eq} & equality in Lemma~\ref{lem:base}\\
+\midrule
+\texttt{BoundedThree} & \texttt{lapEnergy\_ge\_meanDegree\_3} & Theorem~\ref{thm:bounded}, $c=3.59$\\
+\texttt{SmallDegree} & \texttt{lapEnergy\_ge\_small\_meanDegree} & Theorem~\ref{thm:small}\\
+\texttt{Bounded} & \texttt{lapEnergy\_ge\_meanDegree\_4}, \texttt{\_5}, \texttt{\_6} & Theorem~\ref{thm:bounded}, other columns\\
+\texttt{SparseGraphs} & \texttt{lapEnergy\_ge\_of\_card\_edges\_\dots} & Corollary~\ref{cor:classes}, without Euler's formula\\
+\texttt{MaxDegree} & \texttt{lapEnergy\_ge\_maxDegree\_three}, \texttt{\_four} & Theorem~\ref{thm:maxdeg}, (b) and (c)\\
+\texttt{FewCycles} & \texttt{lapEnergy\_gt\_maxDegree\_two} & Theorem~\ref{thm:maxdeg}, (a)\\
+ & \texttt{lapEnergy\_gt\_lam2\_of\_oneCycle} & Theorem~\ref{thm:classes}, (b)\\
+ & \texttt{lapEnergy\_ge\_two\_tau\_of\_oneCycle} & Theorem~\ref{thm:classes}, (b), no component $C_5$\\
+\texttt{FewCyclesSharp} & \texttt{lam2\_best} & the constant $\lambda_2$ is best possible\\
+\texttt{Multipartite} & \texttt{lapEnergy\_ge\_two\_tau\_of\_components} & Theorem~\ref{thm:classes}, (a)\\
+\texttt{ClassesC} & \texttt{lapEnergy\_ge\_of\_cograph}, \texttt{cograph\_best} & Theorem~\ref{thm:classes}, (c)\\
+\texttt{SparseConn} & \texttt{lapEnergy\_gt\_two\_tau\_of\_sparse} & Theorem~\ref{thm:classes}, (e)\\
+\texttt{TriangleFree} & \texttt{lapEnergy\_ge\_of\_triangleFree}, \texttt{signlessEnergy\_\dots} & Theorem~\ref{thm:classes}, (d), without Euler's formula\\
+\midrule
+\texttt{KumarPragada} & \texttt{energy\_ge\_two\_tau} & $\nuc A\ge2\tau$, theorem of Kumar and Pragada\\
+ & \texttt{lap\_add\_signless\_ge} & Proposition~\ref{prop:sum}\\
+\texttt{FracCover} & \texttt{traceNorm\_ge\_two\_fracCover}, \texttt{two\_fracCover\_ge} & Proposition~\ref{prop:fractional}\\
+\texttt{Hermitian} & \texttt{traceNorm\_ge\_hermitian} & Hermitian matrices, after Proposition~\ref{prop:fractional}\\
+\texttt{Regular} & \texttt{regular\_cubic} & Proposition~\ref{prop:cubic}\\
+\texttt{UnionsRegular} & \texttt{unions\_of\_regular} & unions of regular graphs, Appendix~\ref{app:regular}\\
+\midrule
+\texttt{Chordal} & \texttt{chordal\_example} & the chordal graph in Appendix~\ref{app:classes}\\
+\texttt{Connected1064} & \texttt{connected\_example} & the connected graph with $1064$ vertices\\
+\texttt{VertexBonus} & \texttt{sum\_one\_sub\_ge} & the inequality for $P=I$ after Question~\ref{q:bonus}\\
+\texttt{Examples1}, \texttt{3} & several & the other examples and cases of equality in the text\\
+\bottomrule
+\end{tabular}
+\end{center}
 
 \begin{thebibliography}{99}
 \bibitem{Abiad} A.~Abiad, G.~Coutinho, E.~Juliano and L.~Reijnders, \emph{A graph energy conjecture through the lenses of

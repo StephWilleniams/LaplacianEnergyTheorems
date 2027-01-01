@@ -1,7 +1,7 @@
 # LE(G) >= [4n/(3n-2)] tau(G) for real mean degree up to almost c*(n), n = 3,...,13
 
 STATUS 2026-12-30. Sections 1-6 are proofs by hand. Section 7 reduces the one remaining inequality (EI) to finitely many rational inequalities, listed in the files `cert/*`, all
-verified in exact rational arithmetic by `chk.py`. Written by one AI agent and refereed by another (REVIEW.md), which found no gap. Not checked in Lean, and not read by a human expert.
+verified in exact rational arithmetic by `chk.py`. Written by one AI agent and refereed by another (REVIEW.md), which found no gap. Later proved in Lean (`../lean/Bounded.lean`, `../lean/BoundedThree.lean`), and not read by a human expert.
 In this repository the certificates are in `certificates/`, `chk.py` is `check.py`, and the generators and test scripts are not included. Self-contained: nothing from MC.md is used, although sections 1-3 repeat its scheme.
 
 ## 0. Result
