@@ -62,23 +62,23 @@ This is the equation $(MN)_{uu}=0$, as in \eqref{eq:s}.
  \sum_{v\sim u}\Bigl[m_u\Bigl(\nu_v+\frac{p_v}{d_u}\Bigr)-\frac{m_ut_{uv}^2}{\delta_u}-\frac{|p_u|}{\delta_u}\bigl(2st_{uv}-s^2\bigr)\Bigr]\ge0 .
 \]
 We prove \ref{fact:R} and \ref{fact:Rp} together. Let $B=\Gamma(u)$ and $d=d_u=|B|$. Let $t$ be the vector with entries $t_{uv}$ for $v\in B$, let $\rho$ be the mean of its entries, and let
-$V=\sum_{v\in B}(t_{uv}-\rho)^2$. Let $J$ be the all-ones matrix on $B$, so that $\frac1dJ$ is an orthogonal projector, and let $\mathbf 1$ be the all-ones vector. Let $q\ge\mu_u$ and $q'\ge\nu_u$ be positive. By Lemma~\ref{lem:cs} the matrices
+$\sigma^2=\sum_{v\in B}(t_{uv}-\rho)^2$. Let $J$ be the all-ones matrix on $B$, so that $\frac1dJ$ is an orthogonal projector, and let $\mathbf 1$ be the all-ones vector. Let $q\ge\mu_u$ and $q'\ge\nu_u$ be positive. By Lemma~\ref{lem:cs} the matrices
 $M[B]-tt^{\mathsf T}/q$ and $N[B]-(\mathbf 1-t)(\mathbf 1-t)^{\mathsf T}/q'$ are PSD. Let $e(B)$ be the number of edges inside $B$. Since $X[B]=M[B]-N[B]$ has the diagonal entries $p_v$ and the entry $-1$ for every ordered pair of adjacent
 vertices of $B$,
 \begin{equation}\label{eq:common:J}
  \tr\bigl(\tfrac1dJM[B]\bigr)-\tr\bigl(\tfrac1dJN[B]\bigr)=\frac1d\Bigl(\sum_{v\in B}p_v-2e(B)\Bigr).
 \end{equation}
-We write $\tr N[B]$ as the sum of $\tr((I-\frac1dJ)N[B])$ and $\tr(\frac1dJN[B])$. The first term is at least $V/q'$, because $(I-\frac1dJ)(\mathbf 1-t)$ has squared length $V$. By \eqref{eq:common:J} the second term is at least
+We write $\tr N[B]$ as the sum of $\tr((I-\frac1dJ)N[B])$ and $\tr(\frac1dJN[B])$. The first term is at least $\sigma^2/q'$, because $(I-\frac1dJ)(\mathbf 1-t)$ has squared length $\sigma^2$. By \eqref{eq:common:J} the second term is at least
 $d\rho^2/q-\frac1d\sum_Bp_v$. Therefore
 \begin{equation}\label{eq:common:RR}
- \sum_{v\sim u}\Bigl(\nu_v+\frac{p_v}d\Bigr)\ge\frac V{q'}+\frac{d\rho^2}q .
+ \sum_{v\sim u}\Bigl(\nu_v+\frac{p_v}d\Bigr)\ge\frac{\sigma^2}{q'}+\frac{d\rho^2}q .
 \end{equation}
-For $q=q'=\delta_u$ this is \ref{fact:R}, because $V+d\rho^2=\sum_{v\sim u}t_{uv}^2$.
+For $q=q'=\delta_u$ this is \ref{fact:R}, because $\sigma^2+d\rho^2=\sum_{v\sim u}t_{uv}^2$.
 
 Now let $p_u\le0$, so that $\mu_u=m_u$ and $\nu_u=\delta_u$. If $m_u=0$, then all $t_{uv}$ vanish by \ref{fact:minors}, and the sum in \ref{fact:Rp} is $d|p_u|s^2/\delta_u\ge0$. If $m_u>0$, we take $q'=\delta_u$ and
 $q=m_u$ in \eqref{eq:common:RR} and multiply by $m_u$. This gives
 \[
- m_u\sum_{v\sim u}\Bigl(\nu_v+\frac{p_v}d\Bigr)\ge\frac{m_uV}{\delta_u}+d\rho^2=\frac{m_u}{\delta_u}\sum_{v\sim u}t_{uv}^2+\Bigl(1-\frac{m_u}{\delta_u}\Bigr)d\rho^2 .
+ m_u\sum_{v\sim u}\Bigl(\nu_v+\frac{p_v}d\Bigr)\ge\frac{m_u\sigma^2}{\delta_u}+d\rho^2=\frac{m_u}{\delta_u}\sum_{v\sim u}t_{uv}^2+\Bigl(1-\frac{m_u}{\delta_u}\Bigr)d\rho^2 .
 \]
 Here $1-m_u/\delta_u=|p_u|/\delta_u$, and $d\rho^2\ge d(2s\rho-s^2)=\sum_{v\sim u}(2st_{uv}-s^2)$. This proves \ref{fact:Rp}.
 
@@ -113,7 +113,7 @@ Here and in the next line the last two sums are over ordered pairs, and in the l
 Now we add the two lines. A pair $u\not\sim w$ contributes $M_{uw}^2\bigl[K_{uw}M_{uw}-\frac12(K_{uu}\nu_u+K_{ww}\nu_w)\bigr]$. This is at most $0$, because $|K_{uw}|\le\sqrt{K_{uu}K_{ww}}$ and $|M_{uw}|=|N_{uw}|\le\sqrt{\nu_u\nu_w}$. The
 diagonal terms are $K_{uu}(\mu_u^3-\mu_u\nu_u^2)=V_u$, and we divide each of them equally among the $d_u$ edges at $u$.
 
-\item\label{fact:bern} \emph{Let $f$ be a real polynomial in $x_1,\dots,x_k$ of degree at most $n_i$ in $x_i$, and consider the box of all $x$ with $l_i\le x_i\le h_i$ for every $i$. Write $x_i=l_i+(h_i-l_i)z_i$. There are unique real
+\item\label{fact:bern} \emph{Let $f$ be a real polynomial in $x_1,\dots,x_k$ of degree at most $n_i$ in $x_i$, and consider the box of all $x$ with $l_i\le x_i\le h_i$ for every $i$, where $l_i<h_i$. Write $x_i=l_i+(h_i-l_i)z_i$. There are unique real
 numbers $c_j$, for $j=(j_1,\dots,j_k)$ with $0\le j_i\le n_i$, such that}
 \[
  f(x)=\sum_jc_j\prod_{i=1}^k\binom{n_i}{j_i}z_i^{j_i}(1-z_i)^{n_i-j_i} .
@@ -179,7 +179,7 @@ $\tau(H)\le\tau(H-\bar\Gamma(v))+d_v$. The last inequality holds because $\Gamma
 where the first sum is over the edges. The last sum is not negative. So it would be enough to prove that $e_0(u;v)+e_0(v;u)\ge0$ for every edge.
 
 \paragraph{Multipliers.} That inequality is false for some values of the variables that satisfy \ref{fact:minors}, and we need further information about $M$ and $N$. The inequalities \ref{fact:R}, \ref{fact:Rp} and \ref{fact:Y} have the form $\sum_{v\sim u}f_u(v)\ge0$. We may
-choose a number $\lambda_u\ge0$ for each vertex and subtract $\lambda_uf_u(v)$ from $e_0(u;v)$ for every $v\sim u$. All the edges at $u$ must use the same $\lambda_u$. The sum over all edges decreases by $\sum_u\lambda_u\sum_{v\sim u}f_u(v)\ge0$, and therefore an inequality for the new
+choose a number $\lambda_u\ge0$ for each vertex and subtract $\lambda_uf_u(v)$ from $e_0(u;v)$ for every $v\sim u$. All the edges at $u$ must use the same $\lambda_u$. The numbers $z_v$ in \ref{fact:Y} may be different for every edge, because \ref{fact:Y} holds for every choice of them. The sum over all edges decreases by $\sum_u\lambda_u\sum_{v\sim u}f_u(v)\ge0$, and therefore an inequality for the new
 sum implies the inequality for the old one. In the same way we may subtract the terms of \ref{fact:S3} for a PSD matrix $K$. The numbers $\kappa_u$, $\lambda_u$ and the entries of $K$ are called multipliers. We let them depend only on the \emph{state} of a vertex, which consists of $p_u$,
 $m_u$ and some information about $d_u$.
 
@@ -204,4 +204,4 @@ A \emph{certificate} is therefore a finite list of data: the cells with their mu
 \emph{leaves} of the tree. To check a certificate we compute the Bernstein coefficients for every leaf in exact rational arithmetic and verify that they are not negative. We also have to verify that the cells contain all states that can occur, that all pairs of cells are present, and that the
 multipliers have the required signs. It does not matter how the certificate was found. The programs that found ours use floating-point arithmetic, and nothing in the proofs depends on them.
 
-The Lean proofs check the certificates in the same way. There, $x_i=(l_i+h_iz_i)/(1+z_i)$ with $z_i\ge0$, and after multiplication by $\prod_i(1+z_i)^{n_i}$ the polynomial $f$ has the coefficients $c_j\prod_i\binom{n_i}{j_i}$, which have the same signs as the $c_j$.
+The Lean proofs check the certificates in the same way. There, $x_i=(l_i+h_iz_i)/(1+z_i)$ with $z_i\ge0$, which gives all $x_i$ with $l_i\le x_i<h_i$, and the end point $h_i$ follows by continuity. After multiplication by $\prod_i(1+z_i)^{n_i}$ the polynomial $f$ has the coefficients $c_j\prod_i\binom{n_i}{j_i}$, which have the same signs as the $c_j$.

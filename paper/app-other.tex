@@ -11,7 +11,7 @@ $s=\frac1n\sum_i\max(\lambda_i-\delta,0)$. If $s\le\tfrac12$, then
   k(1-s)(1-2s)\;\le\;\delta(\delta+s)(\delta+2s).
 \]
 \end{proposition}
-When $\delta$ is the second largest eigenvalue this is a theorem of Balla~\cite[Theorem~1.16]{Balla}. We have not found the
+When $\delta$ is the second largest eigenvalue, so that $s=(k-\delta)/n$, this is equivalent to the first inequality in a theorem of Balla~\cite[Theorem~1.16]{Balla}. We have not found the
 general case in the literature. Equality holds for the collinearity graph of $GQ(2,4)$ with $\delta=1$. This graph has $n=27$, $k=10$ and adjacency eigenvalues $10$, $1$ (twenty times) and
 $-5$ (six times), so $s=\tfrac9{27}=\tfrac13$, and both sides are equal to $\tfrac{20}9$.
 
@@ -91,7 +91,7 @@ The left side increases with $r$, because $3-4s-\tfrac14>0$. At $r=\tfrac{69}{10
 The following bound uses only that the number of triangles is not negative.
 
 \begin{lemma}[\lean{bound\_T}]\label{lem:other:T}
-Let $H$, $\delta$ and $s$ be as in Proposition~\ref{prop:cubic}, with $k\ge1$ and $\delta>0$. If $s\le1$, then
+Let $H$, $k$, $\delta$ and $s$ be as in the first sentence of Proposition~\ref{prop:cubic}, with $k\ge1$ and $\delta>0$, but without the assumption $s\le\frac12$. If $s\le1$, then
 \[
  k\bigl(1-(\delta+2)s\bigr)\le\delta(\delta+s).
 \]
@@ -155,7 +155,7 @@ $\sigma\le0$; $0\le\sigma\le\tfrac12$ and $K_{\delta,k}(\sigma)\le0$; $0\le\sigm
 \emph{Step 6: $\delta=1$.} Suppose that $a\ge0.2226$. Since $c=k-1$, \eqref{eq:other:U} gives $s<\sigma_k$ with $\sigma_k=\tfrac45\bigl(0.5274-\tfrac1{k-1}\bigr)$. We show that $s\ge\sigma_k$, which is a contradiction. We have $\sigma_2<0$, and for $3\le k\le29$ one evaluates
 $K_{1,k}(\sigma_k)$ in exact arithmetic and finds that it is negative. For $k\ge30$ we have $\sigma_k<0.42192$, and $K_{1,k}(0.42192)\le K_{1,30}(0.42192)<-0.08$. Hence $a<0.2226$.
 
-\emph{Step 7: $\delta=2$.} Now $c=k-2$ and $k\ge3$. Suppose first that $a\ge0.15$. Then \eqref{eq:other:U} gives $s<\sigma_k$ with $\sigma_k=\tfrac45\bigl(0.35-\tfrac2{k-2}\bigr)$. This is negative for $k\le7$, and in exact arithmetic one finds that $T_{2,k}(\sigma_k)<0$ for $8\le k\le22$ and
+\emph{Step 7: $\delta=2$.} Now $c=k-2$ and $k\ge3$. Suppose first that $a\ge0.15$. Then \eqref{eq:other:U} gives $s<\sigma_k$ with $\sigma_k=\tfrac45\bigl(0.35-\tfrac2{k-2}\bigr)$. This is negative for $k\le7$, and in exact arithmetic one finds that $T_{2,k}(\sigma_k)\le0$ for $8\le k\le22$, with equality only for $k=22$, and
 $K_{2,k}(\sigma_k)<0$ for $23\le k\le36$. For $k\ge37$ we have $\sigma_k<0.28$ and $K_{2,k}(0.28)\le K_{2,37}(0.28)=-0.048$. In all cases $s\ge\sigma_k$, a contradiction. Hence $a<0.15$.
 
 It remains to show that $11\le k\le78$. As $a\ge\frac1{k+1}$, \eqref{eq:other:U} gives $s<\sigma_k'$ with $\sigma_k'=\tfrac45\bigl(\tfrac12-\tfrac2{k-2}-\tfrac1{k+1}\bigr)$. This is negative for $k\le7$, and in exact arithmetic one finds that $T_{2,k}(\sigma_k')<0$ for $8\le k\le10$ and
@@ -325,6 +325,6 @@ $\tfrac12x(3-x^2)$ several times. This polynomial maps $[-1,1]$ into itself. The
 \item For $n=14$ the last step was repeated in full, starting from the list of graphs on $13$ vertices of the first run. The two steps before it were repeated for random samples of $20{,}000$ of the $662{,}877$ graphs on $11$ vertices and $5{,}000$ of the $260{,}393$ graphs on $12$ vertices.
 \end{itemize}
 In these parts the repeat found the same graphs with $\LE<2\tau$ and the same connected graphs with $\LE=2\tau$. Its tests kept some graphs that the first run had discarded, and for each of them a better matrix $U$ showed that it had been discarded correctly. The same was shown for a random sample of $2000$ graphs that the first stage had discarded, with
-matrices $U$ in exact rational arithmetic, and for all $14{,}953{,}900$ graphs that it had discarded in $26$ of the $2000$ parts. About two thirds of the first stage, and $97\%$ to $98\%$ of the two earlier steps for $n=14$, have not been repeated.
+matrices $U$ in exact rational arithmetic, and for all $14{,}953{,}900$ graphs that the first test had discarded in $26$ of the $2000$ parts, in double precision for all but $263$ of them and in exact arithmetic for those. About two thirds of the first stage, and $97\%$ to $98\%$ of the two earlier steps for $n=14$, have not been repeated.
 
 The programs, the logs and most of the lists are in the folder \texttt{connected-graphs} of the repository. The result also relies on the compiler, the processor and the nauty programs. The lemmas of this appendix have not been formalised in Lean.

@@ -11,6 +11,6 @@ Equality holds for the collinearity graph of GQ(2,4) with P = I, and for K_2 and
   graphs with at most 9 vertices were tested numerically.
 - `chk10.py`, `mult10.json`, `cert10.json`: the check for Theorem 2 (`python3 chk10.py mult10.json cert10.json`).
 
-**These proofs have not been reviewed independently**, except that Claude also checked the proof of Theorem 1 by hand.
+Theorem 1 is in the paper, in Lean, and was refereed by an agent (`../paper/reviews/appendices-classes.md`). **Theorem 2 has not been reviewed independently.**
 
 Written by Claude Opus 5.6, 30 December 2026.

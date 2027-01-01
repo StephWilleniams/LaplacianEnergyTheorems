@@ -75,7 +75,7 @@ The cells are chosen so that no integer $k$ with $2\le k\le\Delta$ lies strictly
 
 \paragraph{Multipliers.} For each cell $[c_0,c_1]$ there is a list with the values of $b$ at $c_0$ and $c_1$ and, for each type, a number $\bar m$ and the numbers $\kappa$, $\ell^0$, $\ell^1$, $\omega_1,\dots,\omega_r$. All of them are rational. The program verifies the following statements.
 \begin{itemize}[leftmargin=1.6em]
-\item The cells are adjacent and cover the range of $c$, and $0<b<1$ at the ends of each cell.
+\item The cells are adjacent and cover the range of $c$, and $0\le b\le1$ at the ends of each cell. (In the three certificates below $0<b<1$.)
 \item Inequality \eqref{eq:classes:K2} holds on the cell. The cell is subdivided, and on each part one of the three functions of which $\Phi(K_2;k,k')$ is the maximum is shown to be at least the right side. The difference is a quadratic polynomial in $c$, and its
 Bernstein coefficients are nonnegative. The square roots are replaced by rational lower bounds, and the program checks the squares of these bounds.
 \item If $m=\bar m$, then $\gamma\ge a$ for all $c$ in the cell. As $\gamma$ increases with $m$, the condition $\gamma<a$ implies $m<\bar m$. In particular, a type with $\bar m=0$ does not occur in the main case.
@@ -487,7 +487,7 @@ We know that $N\ge c$ and $N\ge\tr(cI-L_H)=cn-z$. If $z\ge(n-1)c$, the left side
 \begin{equation}\label{eq:classes:C3}
  7N(H,c)+g(H,c)+3\alpha(H)\ge\tfrac52n(H)+\tfrac72c\qquad\text{for }c=0,1,2.
 \end{equation}
-For $c=0$ this is \eqref{eq:classes:T}. If it holds for the components of $H$, we can add up, so we may assume that $H$ is connected. For $K_1$ we have $N=c$ and $g=-c$, and $6c+3\ge\frac52+\frac72c$. Otherwise $H$ is the join of $H_1$ and $H_2$ as above.
+For $c=0$ this is \eqref{eq:classes:T}. If it holds for the components of $H$, we can add up, because the term $\frac72c\ge0$ then occurs once for every component. So we may assume that $H$ is connected. For $K_1$ we have $N=c$ and $g=-c$, and $6c+3\ge\frac52+\frac72c$. Otherwise $H$ is the join of $H_1$ and $H_2$ as above.
 
 Let $c=1$. Then $N=1$, because the nonzero eigenvalues are at least $1$. By \eqref{eq:classes:T} with $(x,y)=(\frac32,\frac32)$ and $3\alpha\ge\frac32(\alpha_1+\alpha_2)$, the left side is at least $7-n+2n_1n_2+\frac32n=7+\frac12n+2n_1n_2$. This minus the right side is at least $2(n_1-1)(n_2-1)+\frac32>0$.
 
@@ -614,18 +614,18 @@ The names in Lean are \lean{lapEnergy\_ge\_of\_triangleFree}, \lean{signlessEner
 
 The rest of this subsection proves Proposition~\ref{prop:classes:tf}. We treat both parts together and write
 \[
- (a,b)=(\tfrac45,\tfrac25)\ \text{in (i)},\qquad(a,b)=(\tfrac67,\tfrac37)\ \text{in (ii)},\qquad\pi=\frac a{1-b},
+ (a,b)=(\tfrac45,\tfrac25)\ \text{in (i)},\qquad(a,b)=(\tfrac67,\tfrac37)\ \text{in (ii)},\qquad\varpi=\frac a{1-b},
 \]
-so that $a=2b$, $b<\frac12$, and $\pi=\frac43$ in (i) and $\pi=\frac32$ in (ii). We use the notation of Appendix~\ref{app:tools} for $X=P-A=M-N$, with $\gamma_u=\mu_u-bp_u=(1-b)\mu_u+b\nu_u$.
+so that $a=2b$, $b<\frac12$, and $\varpi=\frac43$ in (i) and $\varpi=\frac32$ in (ii). We use the notation of Appendix~\ref{app:tools} for $X=P-A=M-N$, with $\gamma_u=\mu_u-bp_u=(1-b)\mu_u+b\nu_u$.
 
 \paragraph{Induction.} We use induction on the number of vertices. The hypotheses pass to induced subgraphs, because degrees only become smaller. By Lemma~\ref{lem:common:reduce}~(i) and~(ii) the induction step is finished if there is an isolated vertex or a vertex with $\gamma_x\ge a$. If $v$ has degree $1$ and
 its neighbour is $u$, we delete both. Then $\tau$ decreases by at most $1$. By \ref{fact:min} and the induction hypothesis the step is finished if $\gamma_u+\gamma_v\ge a$, and by \ref{fact:minors} and $b\le1-b$
 \[
  \gamma_u+\gamma_v\ge2(1-b)\sqrt{\mu_u\mu_v}+2b\sqrt{\nu_u\nu_v}\ge2(1-b)|t_{uv}|+2b|1-t_{uv}|\ge2b=a .
 \]
-So we may assume that $d_u\ge2$ and $\gamma_u<a$ for every $u$. Then $\mu_u<\pi$ and $\nu_u<\frac ab=2$, and hence
+So we may assume that $d_u\ge2$ and $\gamma_u<a$ for every $u$. Then $\mu_u<\varpi$ and $\nu_u<\frac ab=2$, and hence
 \begin{equation}\label{eq:classes:range}
- -2<p_u<\pi,\qquad|t_{uv}|<\pi,\qquad|1-t_{uv}|<2 .
+ -2<p_u<\varpi,\qquad|t_{uv}|<\varpi,\qquad|1-t_{uv}|<2 .
 \end{equation}
 Also $m_u<a-(1-b)p_u$ if $p_u\ge0$, and $m_u<a-b|p_u|$ if $p_u\le0$. By Lemma~\ref{lem:common:reduce}~(iii) it is enough to show that $T_v\ge0$ for
 one vertex $v$, where
@@ -647,7 +647,7 @@ and for this it is enough to find numbers $w_v>0$ with $\sum_vw_vT_v\ge0$.
 \end{align}
 \item We have
 \begin{equation}\label{eq:classes:X}
- \sum_{v\in B}\Bigl(\frac{t_v^2}{\delta_u}-\nu_v\Bigr)^+\le\pi,\qquad\sum_{v\in B}\Bigl(\frac{(1-t_v)^2}{\delta_u}-\mu_v\Bigr)^+\le2 .
+ \sum_{v\in B}\Bigl(\frac{t_v^2}{\delta_u}-\nu_v\Bigr)^+\le\varpi,\qquad\sum_{v\in B}\Bigl(\frac{(1-t_v)^2}{\delta_u}-\mu_v\Bigr)^+\le2 .
 \end{equation}
 \item For all real numbers $y_v$ ($v\in B$),
 \begin{equation}\label{eq:classes:Y}
@@ -699,7 +699,7 @@ We put
  e(u;v)={}&w_u\bigl[\gamma_ux_u+\gamma_v-a\bigr]+\kappa_u\Bigl[\frac{t(1-t)}{\delta_u}-m_ux_u\Bigr]
  -\ell_u\Bigl[\nu_v+p_vx_u-\frac{t^2}{\delta_u}\Bigr]\\
  &-q_u\Bigl[\mu_v-p_vx_u-\frac{(1-t)^2}{\delta_u}\Bigr]-r_u\,\Omega_u(v)\\
- &+\zeta^1_u\Bigl[\Bigl(\frac{t^2}{\delta_u}-\nu_v\Bigr)^+-\pi x_u\Bigr]+\zeta^2_u\Bigl[\Bigl(\frac{(1-t)^2}{\delta_u}-\mu_v\Bigr)^+-2x_u\Bigr]\\
+ &+\zeta^1_u\Bigl[\Bigl(\frac{t^2}{\delta_u}-\nu_v\Bigr)^+-\varpi x_u\Bigr]+\zeta^2_u\Bigl[\Bigl(\frac{(1-t)^2}{\delta_u}-\mu_v\Bigr)^+-2x_u\Bigr]\\
  &+\zeta^3_u\bigl[\theta^3-\nu_ux_u\bigr]+\zeta^4_u\bigl[\theta^4-\mu_ux_u\bigr].
 \end{align*}
 Here $\Omega_u(v)$ is the term for $v$ in \eqref{eq:classes:Rp} if $p_u\le0$, or in \eqref{eq:classes:Qp} if $p_u\ge0$, with $s=s_u$. If $p_u=0$, both inequalities hold and either may be used.
@@ -725,10 +725,10 @@ and $w$, $s$ and the $\zeta^i$ are constant. All coefficients are rational. The 
 \item In (i) there are $30$ cells. Their sets of degrees are $\{2\}$, $\{3\}$, $\{4,5,6\}$, $\{7,\dots,12\}$ and $[13,\infty)$. In the cells for $[13,\infty)$ we take $\zeta^3=\zeta^4=0$. Then $e(u;v)+e(v;u)$ is an affine function of $x_u$ when everything else is fixed, and similarly for $x_v$. So it is enough to check \eqref{eq:classes:tfEI} at the two ends
 $x=\frac1{13}$ and $x=0$ of the range $0<x\le\frac1{13}$. The other degrees are checked one by one.
 \end{itemize}
-The program verifies that the cells cover all states that occur. For each degree the intervals for $p$ are adjacent and cover $[-2,\pi]$ in (i) and $[\max(-2,d-4),\pi]$ in (ii). For each of these intervals the intervals for $m$ are adjacent, start at $0$, and reach the bound for $m$ that follows from $\gamma<a$. The program also verifies the sign conditions
+The program verifies that the cells cover all states that occur. For each degree the intervals for $p$ are adjacent and cover $[-2,\varpi]$ in (i) and $[\max(-2,d-4),\varpi]$ in (ii). For each of these intervals the intervals for $m$ are adjacent, start at $0$, and reach the bound for $m$ that follows from $\gamma<a$. The program also verifies the sign conditions
 on the multipliers at the corners of the cells. They then hold on the cells, because the multipliers are affine.
 
-For each unordered pair of states given by a cell and a degree (or $x=0$), we start from the box of all $(p_u,m_u,p_v,m_v,t)$ with $(p_u,m_u)$ and $(p_v,m_v)$ in the cells and $t\in[-1,\pi]$, and divide it by repeated bisection. For every box of the final subdivision the certificate contains the following rational numbers.
+For each unordered pair of states given by a cell and a degree (or $x=0$), we start from the box of all $(p_u,m_u,p_v,m_v,t)$ with $(p_u,m_u)$ and $(p_v,m_v)$ in the cells and $t\in[-1,\varpi]$, and divide it by repeated bisection. For every box of the final subdivision the certificate contains the following rational numbers.
 \begin{itemize}[leftmargin=1.6em]
 \item Six numbers $y_1,\dots,y_6\ge0$.
 \item Eight numbers in $[0,1]$, four for $e(u;v)$ and four for $e(v;u)$. In $e(u;v)$ the numbers $\bigl(\frac{t^2}{\delta_u}-\nu_v\bigr)^+$, $\bigl(\frac{(1-t)^2}{\delta_u}-\mu_v\bigr)^+$, $\theta^3$ and $\theta^4$ are replaced by the lower bounds that we get if we multiply $\frac{t^2}{\delta_u}-\nu_v$, $\frac{(1-t)^2}{\delta_u}-\mu_v$, and the expressions in braces for a fixed $y$, by these four numbers.
@@ -839,4 +839,4 @@ We have $f(7.244)=0.543536>0$ and $f(7.2443)=-0.0680\ldots<0$. So the smaller ro
  \tfrac12\LE(G)-\tau(G)&=500\,(4000-\lambda-4090)+48139\,(2000-1999)\\
  &=3139-500\lambda ,
 \end{align*}
-and this lies between $-483.15$ and $-483$. [\lean{chordal\_example}]
+and this lies between $-483.15$ and $-483$. Lean proves the upper bound. [\lean{chordal\_example}]

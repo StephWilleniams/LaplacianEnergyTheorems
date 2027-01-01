@@ -47,12 +47,12 @@ For every vertex $u$ with $d_u\ge1$,
 \]
 \end{lemma}
 \begin{proof}
-Let $B$, $d$, $J$, $\rho$, $V$ and $e(B)$ be as in the proof of \ref{fact:R}, and exchange the roles of $M$ and $N$. We write $\tr M[B]$ as the sum of $\tr((I-\frac1dJ)M[B])$ and $\tr(\frac1dJM[B])$. By Lemma~\ref{lem:cs} the first term is at least $V/\delta_u$. By
+Let $B$, $d$, $J$, $\rho$, $\sigma^2$ and $e(B)$ be as in the proof of \ref{fact:R}, and exchange the roles of $M$ and $N$. We write $\tr M[B]$ as the sum of $\tr((I-\frac1dJ)M[B])$ and $\tr(\frac1dJM[B])$. By Lemma~\ref{lem:cs} the first term is at least $\sigma^2/\delta_u$. By
 \eqref{eq:common:J} and Lemma~\ref{lem:cs} the second term is at least $d(1-\rho)^2/\delta_u+\frac1d\bigl(\sum_Bp_v-2e(B)\bigr)$. Every $v\in B$ has the neighbour $u$ outside $B$, so $2e(B)\le\sum_B(d_v-1)$. Hence
 \[
- \sum_{v\sim u}\mu_v\ge\frac{V+d(1-\rho)^2}{\delta_u}+\frac1d\sum_{v\sim u}(p_v-d_v+1),
+ \sum_{v\sim u}\mu_v\ge\frac{\sigma^2+d(1-\rho)^2}{\delta_u}+\frac1d\sum_{v\sim u}(p_v-d_v+1),
 \]
-and $V+d(1-\rho)^2=\sum_{v\sim u}(1-t_{uv})^2$.
+and $\sigma^2+d(1-\rho)^2=\sum_{v\sim u}(1-t_{uv})^2$.
 \end{proof}
 
 \subsection{The edge inequality}\label{sec:general:bEI}
@@ -522,13 +522,12 @@ $z_v^2\zeta_vp_u\delta_uE_u$ have degrees at most $(3,1)$. As to $y$, an end $u$
 \paragraph{Conclusion.} A leaf is accepted if for every combination all Bernstein coefficients of $F$ are at least $0$. Then $F\ge0$ on the box. At a point that satisfies our assumptions, all the numbers that are multiplied by the $Y_i$ are nonnegative and $\delta_u,\delta_v>0$. Also $E_u>0$, because $1+p_uy\ge1-\frac65\cdot\frac17>0$. So $E(u,v)\ge0$ at all combinations of
 the ends, with the same pair $(z_u,z_v)$, and Lemma~\ref{lem:general:uEI} follows.
 
-There are $7658$ leaves and $29858$ polynomials $F$. The program \texttt{all-graphs/check.py} checks all conditions in exact integer arithmetic and accepts the certificate, and so does the separate program \texttt{all-graphs/check\_independent.cpp}. This proves Proposition~\ref{prop:general:univ} and Theorem~\ref{thm:universal}. In Lean the proposition is
-\lean{univS} and the theorem is \lean{lapEnergy\_ge\_universal}.\hfill\qedsymbol
+There are $7658$ leaves and $29858$ polynomials $F$. The program \texttt{all-graphs/check.py} checks all conditions in exact integer arithmetic and accepts the certificate, and so does the separate program \texttt{all-graphs/check\_independent.cpp}. This proves Proposition~\ref{prop:general:univ} and Theorem~\ref{thm:universal}. In Lean the proposition is \lean{univS}. It has the hypothesis that the certificate is accepted, which is proved as \lean{allOk}. The theorem is \lean{lapEnergy\_ge\_universal}.\hfill\qedsymbol
 
 % ---------------------------------------------------------------------------------------------------------------------------
 \section{Small average degree}\label{app:small}
-We prove Theorem~\ref{thm:small}. Throughout this appendix $a=\frac45$. For average degree at most $4.77$ the theorem is a case of Theorem~\ref{thm:bounded}. We divide the remaining part $[4.76,5.9]$ of the first range and the five intervals of the theorem into $90$ smaller intervals, and for each of them we prove an inequality with a penalty for lost edges. We use the
-general form of Section~\ref{sec:general:lost}. Here the penalty depends on the degree that the vertex had at the beginning.
+We prove Theorem~\ref{thm:small}. Throughout this appendix $a=\frac45$. For average degree at most $4.77$ the theorem is a case of Theorem~\ref{thm:bounded}. We cover the remaining part of the first range by the interval $[4.76,5.9]$. We divide this interval and the five intervals of the theorem into $90$ smaller intervals, and for each of them we prove an inequality with a penalty for lost edges. We use the
+general form of Section~\ref{sec:general:lost}. Here the size of the penalty is chosen separately for each degree that a vertex can have at the beginning.
 
 \subsection{The inequality with a penalty}\label{sec:general:sS}
 We call an interval $[c_0,c_1]$ with $c_0<c_1$ a \emph{slice} if no integer lies strictly between $c_0$ and $c_1$. Then $[c_0,c_1]\subseteq[n,n+1]$ for the integer $n=\lfloor c_0\rfloor$. For each slice we choose the following rational constants: a number $b\in(0,1)$, a number $\beta(j)\ge0$ for every integer $j$, and a number
@@ -558,7 +557,7 @@ The right side does not decrease if we replace $d_u$ by a larger number that is 
  \gamma_u<a+j_u\bar\beta .
 \end{equation}
 
-\paragraph{Only the integers in $J$ occur.} For each slice we check that $J$ contains $n+1$ or ends at $n$, and that $J$ does not begin after $n+1$. So $j\ge n+1\ge c$ for every integer $j$ above $J$, and $j\le n\le c$ for every integer $j$ below $J$. Let $j^+$ be the first integer above $J$ and $j^-$ the last integer below $J$. We also check that
+\paragraph{Only the integers in $J$ occur.} For each slice we check that $J$ contains $n$ and $n+1$. So $j\ge n+1\ge c$ for every integer $j$ above $J$, and $j\le n\le c$ for every integer $j$ below $J$. Let $j^+$ be the first integer above $J$ and $j^-$ the last integer below $J$. We also check that
 \[
  (1-b)(j^+-c)\ge a+j^+\bar\beta,\qquad 1-b\ge\bar\beta,\qquad b(c-j^-)\ge a+j^-\bar\beta
 \]
@@ -586,7 +585,7 @@ $z_{uv},z_{vu}\ge0$ with $E(u,v)\ge0$.
 
 \paragraph{Ranges of degrees.} Let the multipliers, as functions of $j$ and $m$, be the same for all $d$ with $d_1\le d\le d_2$. By the remark after \eqref{eq:general:e1} it is enough to find one pair $(z_{uv},z_{vu})$ for which $E(u,v)\ge0$ at all combinations of the ends of the two ranges. At both ends we use the condition
 \begin{equation}\label{eq:general:sB}
- \gamma_u\le\Gamma_u:=a+d_2\bar\beta-(j_u-d_2)\beta(j_u),
+ \gamma_u\le\Lambda_u:=a+d_2\bar\beta-(j_u-d_2)\beta(j_u),
 \end{equation}
 which follows from \eqref{eq:general:speel} for every $d_u$ in the range.
 
@@ -626,9 +625,9 @@ $m_1\le m\le m_2$, and in a cell $\kappa,\lambda,r$ and $\zeta$ are affine funct
 numbers $y_1,\dots,y_6\ge0$, which are multiples of $\frac1{4096}$. For each combination the polynomial is
 \begin{multline*}
  F=\delta_u\delta_vE(u,v)-(y_1+y_5\delta_u\delta_v)(\mu_u\mu_v-t^2)-(y_2+y_6\delta_u\delta_v)\bigl(\nu_u\nu_v-(1-t)^2\bigr)\\
- -y_3(\Gamma_u-\gamma_u)-y_4(\Gamma_v-\gamma_v),
+ -y_3(\Lambda_u-\gamma_u)-y_4(\Lambda_v-\gamma_v),
 \end{multline*}
-with $\Gamma_u$ from \eqref{eq:general:sB}. The sign of $p=j-c$ is constant on a slice, so $F$ is a polynomial. Its degree is at most $5$ in $c$ and at most $3$ in each of $m_u$, $m_v$ and $t$. The degree $5$ in $c$ comes from $\delta_u\delta_v\mu_up_u(\mu_u+\nu_u)$, in which every factor is affine in $c$, and the same term has degree $3$ in $m_u$. So
+with $\Lambda_u$ from \eqref{eq:general:sB}. The sign of $p=j-c$ is constant on a slice, so $F$ is a polynomial. Its degree is at most $5$ in $c$ and at most $3$ in each of $m_u$, $m_v$ and $t$. The degree $5$ in $c$ comes from $\delta_u\delta_v\mu_up_u(\mu_u+\nu_u)$, in which every factor is affine in $c$, and the same term has degree $3$ in $m_u$. So
 there are $6\cdot4^3=384$ Bernstein coefficients.
 
 A leaf is accepted if for every combination all these coefficients are at least $0$. Then $E(u,v)\ge0$ at all points of the box that satisfy the conditions of Lemma~\ref{lem:general:sEI}, at all combinations of the ends and with the same pair $(z_{uv},z_{vu})$.
