@@ -33,7 +33,7 @@ their labels, and X of the smaller graph is a principal submatrix of X(H).
     the norm is at least 9 - δ (finite check, one reflection for each z). The rest gives at least (m - 9) + (1 + δ). The sum is m + 1.
  5. m ≥ 9 and z = 0. For m = 9 one reflection gives 10. For m ≥ 11 cut off a path with 10 vertices, whose norm is at least 12 - δ; the rest gives (m - 11) + δ. ∎
 
-The finite checks use 417 reflections (`CycCertData.lean`).
+The finite checks use 422 reflections for 417 labelled matrices (`CycCertData.lean`).
 
 **Theorem 2** (`oneCycle_ind`). Let 0 ≤ c ≤ 2, 0 ≤ D ≤ 2 and -1 ≤ s ≤ 0 with s(2 - 2c) ≤ D. Let H be a labelled graph in which every component has at most one cycle. If H contains an induced 5-cycle whose labels are all 2, assume that
    ‖X(C_5)‖ ≥ 3(2 - D) + 5s(2 - c) for this cycle with labels 2.   (*)

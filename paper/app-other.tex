@@ -1,0 +1,330 @@
+% Appendices: unions of regular graphs, the inequality for P=I, the search for small counterexamples.
+% Sources: regular-graphs/PROOFS.md and lean/Regular.lean, lean/RegularUnion.lean; vertex-bonus/PROOFS.md; connected-graphs/PROOF.md and REVIEW.md.
+\section{Unions of regular graphs}\label{app:regular}
+In this appendix we prove an inequality for the eigenvalues of a regular graph, and we use it to restrict the graphs with $\LE(G)<\tfrac85\tau(G)$ all of whose
+components are regular. Names in brackets are those of the Lean theorems, and the proofs below follow the Lean versions.
+
+\begin{proposition}[\lean{regular\_cubic}]\label{prop:cubic}
+Let $H$ be a $k$-regular graph on $n$ vertices with adjacency eigenvalues $\lambda_i$, let $\delta\ge0$, and let
+$s=\frac1n\sum_i\max(\lambda_i-\delta,0)$. If $s\le\tfrac12$, then
+\[
+  k(1-s)(1-2s)\;\le\;\delta(\delta+s)(\delta+2s).
+\]
+\end{proposition}
+When $\delta$ is the second largest eigenvalue this is a theorem of Balla~\cite[Theorem~1.16]{Balla}. We have not found the
+general case in the literature. Equality holds for the collinearity graph of $GQ(2,4)$ with $\delta=1$. This graph has $n=27$, $k=10$ and adjacency eigenvalues $10$, $1$ (twenty times) and
+$-5$ (six times), so $s=\tfrac9{27}=\tfrac13$, and both sides are equal to $\tfrac{20}9$.
+
+\subsection{Proof of the inequality}
+\paragraph{Reductions.} If $k=0$ the left side is $0$, so let $k\ge1$. It is enough to prove the inequality for $\delta>0$. Indeed, $s$ is a continuous and non-increasing function of $\delta$. If $s\le\tfrac12$ at $\delta=0$, then
+$s\le\tfrac12$ for every $\delta>0$, and we can let $\delta$ tend to $0$.
+
+\paragraph{Set-up.} Let $A$ be the adjacency matrix of $H$, and let $X=\delta I-A=M-N$ with $M=X^+$ and $N=X^-$. Then $\mu_u=\delta+\nu_u$ for every vertex $u$, and $\tr N=\sum_i\max(\lambda_i-\delta,0)=sn$. We write $f_{uv}=N_{uv}$ for adjacent
+$u$ and $v$, so that $t_{uv}=1-f_{uv}$ and $f_{uv}^2\le\nu_u\nu_v$. Let
+\[
+  D=\delta+s,\qquad h=(1-s)(1-2s),\qquad B=3-4s+\frac hD,\qquad w_u=\sqrt{D/\mu_u}.
+\]
+Since $0\le s\le\tfrac12$, we have $h\ge0$ and $B\ge3-4s\ge1$.
+
+\paragraph{The sum over the edges.} We use the Schur cube inequality \ref{fact:S3} with the PSD matrix $K=(w_uw_v)$. It comes from the sum of $w_uw_vM_{uv}^3$ over all pairs, which is nonnegative by the Schur product theorem. The pairs with $u=v$ and the
+non-adjacent pairs together contribute at most
+\[
+ \sum_uw_u^2\bigl(\mu_u^3-\mu_u\nu_u^2\bigr)+\sum_u\sum_{v\sim u}w_u^2\nu_u\,t_{uv}(1-t_{uv}),
+\]
+because $|w_uw_vM_{uv}|\le w_uw_v\sqrt{\nu_u\nu_v}\le\tfrac12(w_u^2\nu_u+w_v^2\nu_v)$ if $u\ne v$ are not adjacent, and $\sum_{v\sim u}t_{uv}(1-t_{uv})=\mu_u\nu_u+|\xi_u|^2$ by \ref{fact:K}. Here $\mu_u^3-\mu_u\nu_u^2=\delta\mu_u(\mu_u+\nu_u)$, so the first sum
+is $\sum_uD\delta(\delta+2\nu_u)=nD\delta(\delta+2s)$. We exchange $u$ and $v$ in half of the second sum and obtain
+\begin{equation}\label{eq:other:sum}
+ \sum_u\sum_{v\sim u}E_{uv}\le n\,\delta(\delta+s)(\delta+2s),\qquad
+ E_{uv}=w_uw_v(1-f_{uv})^3-\tfrac12\bigl(w_u^2\nu_u+w_v^2\nu_v\bigr)f_{uv}(1-f_{uv}).
+\end{equation}
+
+\begin{lemma}[\lean{cubic\_edge}]\label{lem:other:edge}
+For adjacent $u$ and $v$ we have $E_{uv}\ge h-B\bigl(\tfrac12(\nu_u+\nu_v)-s\bigr)$.
+\end{lemma}
+The proposition follows from the lemma. Every vertex has $k$ neighbours, so the sum of $\tfrac12(\nu_u+\nu_v)-s$ over all ordered adjacent pairs is $k\tr N-nks=0$. The left side of \eqref{eq:other:sum} is therefore at least $nkh$.
+
+\begin{proof}[Proof of Lemma~\ref{lem:other:edge}]
+Write $p=\nu_u$, $q=\nu_v$ and $f=f_{uv}$, so that $f^2\le pq$. Let
+\[
+ P=\sqrt{(\delta+p)(\delta+q)},\qquad r=P-\delta,\qquad \gamma=\frac p{\delta+p}+\frac q{\delta+q}.
+\]
+Then $E_{uv}=\frac DP(1-f)^3-\frac D2\gamma f(1-f)$.
+
+\emph{Step 1: reduction to one variable.} We need three inequalities.
+\begin{itemize}[leftmargin=1.6em]
+\item $r\le\tfrac12(p+q)$, by the inequality of the arithmetic and geometric means for $\delta+p$ and $\delta+q$.
+\item $|f|\le r$. Since $2|f|\le2\sqrt{pq}\le p+q$, we have $(\delta+|f|)^2\le\delta^2+\delta(p+q)+pq=P^2$.
+\item $\gamma\le2r/P$. Indeed $\gamma=2-\delta(2\delta+p+q)/P^2$, and $2\delta+p+q\ge2P$.
+\end{itemize}
+As $B\ge0$, the first one shows that it is enough to prove $E_{uv}\ge h-B(r-s)$. We claim that
+\begin{equation}\label{eq:other:one}
+ \frac D{\delta+r}\bigl((1-f)^3-rf(1-f)\bigr)\ge h-B(r-s)\qquad\text{if }r\ge0\text{ and }0\le f\le\min(r,1).
+\end{equation}
+
+If $0\le f\le1$, then \eqref{eq:other:one} applies because $f\le r$, and $E_{uv}$ is at least its left side because $\gamma\le2r/P$ and $P=\delta+r$.
+
+If $f<0$, then $(1-f)^3\ge1$ and $-\gamma f(1-f)\ge0$, so $E_{uv}\ge D/P$. This is the left side of \eqref{eq:other:one} for $f=0$.
+
+If $f>1$, then $r>1$, and since $B\ge3-4s$ the right side is at most $(1-s)(1-2s)-(3-4s)(1-s)=-2(1-s)^2<0$. On the other hand $\gamma\ge2\sqrt{pq}/P\ge2f/P$, so
+\[
+ E_{uv}\ge\frac DP\bigl(f^2(f-1)-(f-1)^3\bigr)=\frac DP(f-1)(2f-1)\ge0 .
+\]
+
+\emph{Step 2: proof of \eqref{eq:other:one} for $r\le\tfrac{69}{100}$.} We have
+\[
+ (1-f)^3-rf(1-f)-(1-r)(1-2r)=(r-f)\bigl[(1-f)^2+(1-f)(1-r)+(1-r)^2+r(1-f-r)\bigr].
+\]
+The bracket does not increase if we replace $1-f$ by the smaller number $1-r$. So it is at least $3(1-r)^2+r(1-2r)=r^2-5r+3$, which is positive for $0\le r\le\tfrac{69}{100}$. Hence the left side of \eqref{eq:other:one} is at least
+$D(1-r)(1-2r)/(\delta+r)$. Since $BD=(3-4s)D+h$,
+\[
+ D(1-r)(1-2r)-\bigl(h-B(r-s)\bigr)(\delta+r)=(2D+B)(r-s)^2\ge0 .
+\]
+
+\emph{Step 3: proof of \eqref{eq:other:one} for $r\ge\tfrac{69}{100}$.} Here $r>s$, so $0\le D/(\delta+r)\le1$. Since $f(1-f)\le\tfrac14$, the left side of \eqref{eq:other:one} is at least $-\tfrac r4$. Also $B(r-s)\ge(3-4s)(r-s)$. It remains to show that
+\[
+ (3-4s)(r-s)-(1-s)(1-2s)-\tfrac r4\ge0 .
+\]
+The left side increases with $r$, because $3-4s-\tfrac14>0$. At $r=\tfrac{69}{100}$ it equals $\tfrac{359}{400}-\tfrac{69}{25}s+2s^2$. This decreases on $[0,\tfrac12]$, and its value at $s=\tfrac12$ is $\tfrac7{400}>0$.
+\end{proof}
+
+\subsection{A second inequality for regular graphs}
+The following bound uses only that the number of triangles is not negative.
+
+\begin{lemma}[\lean{bound\_T}]\label{lem:other:T}
+Let $H$, $\delta$ and $s$ be as in Proposition~\ref{prop:cubic}, with $k\ge1$ and $\delta>0$. If $s\le1$, then
+\[
+ k\bigl(1-(\delta+2)s\bigr)\le\delta(\delta+s).
+\]
+\end{lemma}
+\begin{proof}
+Let $b\ge0$. For every eigenvalue $\lambda_i$ we have
+\[
+ (\lambda_i+b)^2(\delta-\lambda_i)+(k+b)^2\max(\lambda_i-\delta,0)\ge0 .
+\]
+This is clear if $\lambda_i\le\delta$, and otherwise $0<\lambda_i\le k$ and $(\lambda_i+b)^2\le(k+b)^2$. We add this up over $i$. Since $\sum\lambda_i=0$, $\sum\lambda_i^2=nk$, and $\sum\lambda_i^3$ is six times the number of triangles and so is not negative, we get
+\[
+ k\delta+k^2s-2bk(1-s)+b^2(\delta+s)\ge0 .
+\]
+We take $b=k(1-s)/(\delta+s)$ and multiply by $(\delta+s)/k$. The result is $(\delta+s)(\delta+ks)\ge k(1-s)^2$, and $(1-s)^2-s(\delta+s)=1-(\delta+2)s$.
+\end{proof}
+
+\subsection{Unions of regular graphs}
+\begin{proposition}[\lean{unions\_of\_regular}]\label{prop:other:unions}
+Suppose that every component of $G$ is regular, that the average degree $c$ of $G$ is an integer, and that $\LE(G)<\tfrac85\tau(G)$. Then some component $H$ of $G$ either has degree $c+1$ and $\alpha(H)<0.2226\,|H|$, or has degree $c+2$ and
+$\alpha(H)<0.15\,|H|$, with $9\le c\le76$ in the second case.
+\end{proposition}
+For comparison, the component of degree $c+1$ in Proposition~\ref{prop:eightfifths} has $\alpha(H)=\tfrac29|H|$. The proof uses the theorem of Kumar and Pragada~\cite{KumarPragada}.
+
+\begin{proof}
+If $c=0$ then $G$ has no edges and $\tau(G)=0$, so let $c\ge1$.
+
+\emph{Step 1: the contribution of a component.} For a component $H$ let $k$ be its degree, $n_H$ its number of vertices and $\ell_H$ the sum of $|\mu-c|$ over its Laplacian eigenvalues $\mu$. We write $a=\alpha(H)/n_H$. The sum of $(k-c)n_H$ over all components is $0$.
+With $\kappa=1-\frac{8(c-1)}{5c}$ we therefore have
+\[
+ \LE(G)-\tfrac85\tau(G)=\sum_HV_H,\qquad V_H=\ell_H+\kappa(k-c)n_H-\tfrac85\bigl(n_H-\alpha(H)\bigr),
+\]
+and $V_H<0$ for some component $H$. We fix this component.
+
+\emph{Step 2: the degree of $H$ is larger than $c$.} A largest independent set of $H$ together with its neighbours contains all vertices, so $a\ge\frac1{k+1}$. If $k<c$, then $\ell_H\ge(c-k)n_H$, because the Laplacian eigenvalues have average $k$. Therefore
+\[
+ V_H\ge(c-k)n_H(1-\kappa)-\tfrac85n_H\frac k{k+1}=\tfrac85n_H\Bigl[\frac{(c-k)(c-1)}c-\frac k{k+1}\Bigr]\ge0,
+\]
+since $c-k\ge1$ and $\frac{c-1}c\ge\frac k{k+1}$. If $k=c$, then $\ell_H$ is the sum of the absolute values of the adjacency eigenvalues of $H$, and the theorem of Kumar and Pragada gives $\ell_H\ge2(n_H-\alpha(H))$, so $V_H\ge0$. Hence $k=c+\delta$ with an integer
+$\delta\ge1$.
+
+\emph{Step 3: a condition on $H$.} Let $\lambda_i$ and $s$ be as in Proposition~\ref{prop:cubic} for $H$ and this $\delta$. The Laplacian eigenvalues of $H$ are $c+\delta-\lambda_i$, and so
+\[
+ \ell_H=\sum_i|\lambda_i-\delta|=2\sum_i\max(\lambda_i-\delta,0)-\sum_i(\lambda_i-\delta)=(2s+\delta)n_H .
+\]
+Inserting this, we find that $V_H=\tfrac85n_H\bigl(\tfrac\delta4+\tfrac\delta c+\tfrac54s+a-1\bigr)$. Hence
+\begin{equation}\label{eq:other:U}
+ \frac\delta4+\frac\delta c+\frac54s+a<1 .
+\end{equation}
+In particular $\delta\le3$ and $s<1$.
+
+\emph{Step 4: $\delta=3$ is impossible.} Here \eqref{eq:other:U} gives $\frac3c<\frac14(1-5s)$, so $s<\tfrac15$ and $k(1-5s)>c(1-5s)>12$. By Lemma~\ref{lem:other:T}, $k(1-5s)\le3(3+s)<10$.
+
+\emph{Step 5: lower bounds for $s$.} Let
+\[
+ K_{\delta,k}(\sigma)=\delta(\delta+\sigma)(\delta+2\sigma)-k(1-\sigma)(1-2\sigma),\qquad
+ T_{\delta,k}(\sigma)=\delta(\delta+\sigma)-k\bigl(1-(\delta+2)\sigma\bigr).
+\]
+Both increase strictly with $\sigma$, the first on $[0,\tfrac12]$ and the second on $[0,1]$. By Proposition~\ref{prop:cubic} $K_{\delta,k}(s)\ge0$ if $s\le\tfrac12$, and by Lemma~\ref{lem:other:T} $T_{\delta,k}(s)\ge0$. So $s\ge\sigma$ in each of the following cases:
+$\sigma\le0$; $0\le\sigma\le\tfrac12$ and $K_{\delta,k}(\sigma)\le0$; $0\le\sigma\le1$ and $T_{\delta,k}(\sigma)\le0$.
+
+\emph{Step 6: $\delta=1$.} Suppose that $a\ge0.2226$. Since $c=k-1$, \eqref{eq:other:U} gives $s<\sigma_k$ with $\sigma_k=\tfrac45\bigl(0.5274-\tfrac1{k-1}\bigr)$. We show that $s\ge\sigma_k$, which is a contradiction. We have $\sigma_2<0$, and for $3\le k\le29$ one evaluates
+$K_{1,k}(\sigma_k)$ in exact arithmetic and finds that it is negative. For $k\ge30$ we have $\sigma_k<0.42192$, and $K_{1,k}(0.42192)\le K_{1,30}(0.42192)<-0.08$. Hence $a<0.2226$.
+
+\emph{Step 7: $\delta=2$.} Now $c=k-2$ and $k\ge3$. Suppose first that $a\ge0.15$. Then \eqref{eq:other:U} gives $s<\sigma_k$ with $\sigma_k=\tfrac45\bigl(0.35-\tfrac2{k-2}\bigr)$. This is negative for $k\le7$, and in exact arithmetic one finds that $T_{2,k}(\sigma_k)<0$ for $8\le k\le22$ and
+$K_{2,k}(\sigma_k)<0$ for $23\le k\le36$. For $k\ge37$ we have $\sigma_k<0.28$ and $K_{2,k}(0.28)\le K_{2,37}(0.28)=-0.048$. In all cases $s\ge\sigma_k$, a contradiction. Hence $a<0.15$.
+
+It remains to show that $11\le k\le78$. As $a\ge\frac1{k+1}$, \eqref{eq:other:U} gives $s<\sigma_k'$ with $\sigma_k'=\tfrac45\bigl(\tfrac12-\tfrac2{k-2}-\tfrac1{k+1}\bigr)$. This is negative for $k\le7$, and in exact arithmetic one finds that $T_{2,k}(\sigma_k')<0$ for $8\le k\le10$ and
+$K_{2,k}(\sigma_k')<0$ for $79\le k\le112$. For $k\ge113$ we have $\sigma_k'<\tfrac25$ and $K_{2,k}(\tfrac25)=\tfrac{12}{25}(28-\tfrac k4)<0$. So $s\ge\sigma_k'$ for all $k\le10$ and all $k\ge79$, which is a contradiction. Hence $11\le k\le78$, and therefore $9\le c\le76$.
+\end{proof}
+
+\section{The inequality for $P=I$}\label{app:bonus}
+We prove the inequality that we stated after Question~\ref{q:bonus}.
+
+\begin{proposition}[\lean{sum\_one\_sub\_ge}]\label{prop:other:bonus}
+For every graph $G$ with $n$ vertices and adjacency matrix $A$,
+\[
+ \tr(I-A)^+\ge\tfrac32n-\alpha(G).
+\]
+\end{proposition}
+Let $\lambda_i$ be the eigenvalues of $A$. As $\tr(I-A)=n$, the left side is $n+\sum_i\max(\lambda_i-1,0)$, so the proposition also says that $\sum_i\max(\lambda_i-1,0)\ge\tfrac n2-\alpha(G)$. Equality holds for $K_2$.
+
+\begin{proof}
+We use induction on $n$. For the empty graph both sides are $0$.
+
+Suppose first that $G$ has an isolated vertex. If we delete it, then $\tr(I-A)^+$ falls by $1$, and $n$ and $\alpha$ fall by $1$. By induction
+$\tr(I-A)^+\ge1+\tfrac32(n-1)-(\alpha(G)-1)>\tfrac32n-\alpha(G)$.
+
+Now suppose that no vertex is isolated. Let $X=I-A=M-N$ with $M=X^+$ and $N=X^-$. Since $P=I$, we have $\mu_u=1+\nu_u$ for every $u$, so $\delta_u=1+\nu_u$ and $m_u=\nu_u$. Choose a vertex $v$ for which $\nu_v$ is smallest. Let $d$ be its degree, let
+$S=V\setminus\bar\Gamma(v)$, and write $t_u=t_{uv}$ for $u\sim v$.
+
+An independent set of $G[S]$ remains independent if we add $v$, and so $\alpha(G)\ge\alpha(G[S])+1$. By \ref{fact:delete} and the induction hypothesis for $G[S]$, which has $n-d-1$ vertices,
+\[
+ \tr X^+\ge\tfrac32(n-d-1)-\alpha(G)+1+\sum_{u\in\bar\Gamma(v)}(1+\nu_u)+\frac{|\xi_v|^2}{\delta_v}=\tfrac32n-\alpha(G)+T,
+\]
+where
+\[
+ T=1-\tfrac12(d+1)+\sum_{u\in\bar\Gamma(v)}\nu_u+\frac{|\xi_v|^2}{\delta_v} .
+\]
+We have to show that $T\ge0$. By \ref{fact:K}, $|\xi_v|^2/\delta_v=\sum_{u\sim v}t_u(1-t_u)/(1+\nu_v)-\nu_v$, and therefore
+\[
+ T=\tfrac12+\sum_{u\sim v}\Bigl[\nu_u-\tfrac12+\frac{t_u(1-t_u)}{1+\nu_v}\Bigr].
+\]
+The inequality \ref{fact:R} at the vertex $v$, where $p_u=1$ for all $u$, says that
+\[
+ R:=1+\sum_{u\sim v}\Bigl[\nu_u-\frac{t_u^2}{1+\nu_v}\Bigr]\ge0 .
+\]
+We subtract $\tfrac12R$ from $T$. Since $t_u(1-t_u)+\tfrac12t_u^2=\tfrac12\bigl(1-(1-t_u)^2\bigr)$,
+\[
+ T-\tfrac12R=\tfrac12\sum_{u\sim v}\Bigl[\nu_u-1+\frac{1-(1-t_u)^2}{1+\nu_v}\Bigr]
+ =\tfrac12\sum_{u\sim v}\Bigl[\nu_u-\frac{\nu_v+(1-t_u)^2}{1+\nu_v}\Bigr].
+\]
+By \ref{fact:minors} $(1-t_u)^2\le\nu_u\nu_v$, so each bracket is at least $(\nu_u-\nu_v)/(1+\nu_v)$. This is nonnegative by the choice of $v$. Hence $T\ge\tfrac12R\ge0$.
+\end{proof}
+
+\section{The search for small counterexamples}\label{app:search}
+In this appendix we describe the computation behind the statement that no connected graph with at most $14$ vertices has $\LE<2\tau$. We first prove the lemma on which it rests. The lemma and the two tests derived from it are proved by hand.
+The enumeration uses floating-point arithmetic, and its result is not a theorem.
+
+\subsection{Building up a counterexample one vertex at a time}
+\begin{lemma}\label{lem:other:chain}
+Let $G$ be a graph with $n\ge1$ vertices, average degree $d$ and Laplacian matrix $L$, and let $X=L-dI$. There are sets $S_1\subset S_2\subset\dots\subset S_n=V$ with $|S_i|=i$ such that $\nuc{X[S_i]}\le\frac in\LE(G)$ for every $i$. If $\LE(G)<2\tau(G)$, then
+\begin{equation}\label{eq:other:chain}
+ \nuc{X[S_i]}<2i\Bigl(1-\frac{\alpha(G[S_i])}n\Bigr)\qquad(1\le i\le n).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Let $Y$ be any symmetric matrix of order $i\ge2$, let $M=Y^+$ and $N=Y^-$, and note that $\tr(M+N)=\nuc Y$. Some diagonal entry satisfies $M_{vv}+N_{vv}\ge\frac1i\nuc Y$. We delete the row and the column $v$, and let $S$ be the set of the other indices. Then
+$Y[S]=M[S]-N[S]$, and both terms are PSD, so by the triangle inequality
+\[
+ \nuc{Y[S]}\le\tr M[S]+\tr N[S]=\nuc Y-M_{vv}-N_{vv}\le\frac{i-1}i\nuc Y .
+\]
+We start with $Y=X$ and repeat this, each time with the new matrix. The factors multiply to $\frac{n-1}n\cdot\frac{n-2}{n-1}\cdots\frac i{i+1}=\frac in$, which proves the first claim because $\nuc X=\LE(G)$. For the second, an independent set of $G[S_i]$ is also independent in $G$.
+Hence $\frac in\LE(G)<\frac{2i}n(n-\alpha(G))\le\frac{2i}n(n-\alpha(G[S_i]))$.
+\end{proof}
+
+So every graph with $n>11$ vertices and $\LE<2\tau$, connected or not, can be built up from a graph with $11$ vertices by adding one vertex at a time, and all graphs on the way satisfy \eqref{eq:other:chain}. The matrix $X[S_i]$ still depends on $G$, and we now derive conditions on $G[S_i]$ alone.
+
+\subsection{Two tests}
+Let $H=G[S]$ with $|S|=k$, and let $A_H$, $L_H$ and $m_H$ be its adjacency matrix, its Laplacian matrix and its number of edges. Let $j=n-k$. For $u\in S$ let $e_u$ be the number of neighbours of $u$ outside $S$, and let $y$ be the number of edges of $G$ with both ends outside $S$. Then
+\[
+ X[S]=L_H+\operatorname{diag}(e)-dI,\qquad d=\tfrac2n\Bigl(m_H+\sum_{u\in S}e_u+y\Bigr),\qquad0\le e_u\le j,\quad0\le y\le\tfrac12j(j-1).
+\]
+Let $\theta_n(H)=2k(1-\alpha(H)/n)$. If $S$ is one of the sets in Lemma~\ref{lem:other:chain} for a graph with $\LE(G)<2\tau(G)$, then the following two conditions hold.
+\begin{itemize}[leftmargin=1.6em]
+\item \emph{First test.} The minimum of $\nuc{A_H-W}$ over all real diagonal matrices $W$ is less than $\theta_n(H)$. This is because $-X[S]$ has the form $A_H-W$.
+\item \emph{Second test.} The minimum of $\nuc{L_H+\operatorname{diag}(e)-dI}$ is less than $\theta_n(H)$, where $d$ is given by the formula above and the minimum is over all real $e_u\in[0,j]$ and $y\in[0,\tfrac12j(j-1)]$.
+\end{itemize}
+Both conditions depend only on the isomorphism class of $H$. Since $\theta_n(H)$ increases with $n$, a graph that fails the first test for some $n$ fails it for all smaller $n$.
+
+To show that a graph fails a test we need a lower bound for a minimum. We get one from any symmetric matrix $U$ of operator norm at most $1$, since $\nuc Z\ge\tr(UZ)$ for every symmetric $Z$.
+
+\begin{lemma}\label{lem:other:dual}
+Let $U$ be a symmetric matrix of operator norm at most $1$, let $\vartheta=\frac2n\tr U$, and let $g_u=U_{uu}-\vartheta$. Then the minimum in the first test is at least
+\[
+ \frac{\tr(UA_H)}{1+\max_u|U_{uu}|},
+\]
+and the minimum in the second test is at least
+\[
+ \tr(UL_H)-\vartheta m_H+\sum_{u\in S}\min(0,j\,g_u)+\min\bigl(0,-\tfrac12\vartheta j(j-1)\bigr).
+\]
+\end{lemma}
+\begin{proof}
+Let $U'$ be the matrix $U$ with its diagonal replaced by zeros, divided by $1+\max_u|U_{uu}|$. Its norm is at most $1$ and its diagonal is zero, so $\nuc{A_H-W}\ge\tr(U'(A_H-W))=\tr(U'A_H)$. Since $A_H$ has zero diagonal, this is the first bound. For the second,
+\[
+ \tr\bigl(U(L_H+\operatorname{diag}(e)-dI)\bigr)=\tr(UL_H)-\vartheta m_H+\sum_{u\in S}e_ug_u-\vartheta y,
+\]
+and we take the smallest value of the last two terms for $e_u$ and $y$ in the given intervals.
+\end{proof}
+The program searches for a good matrix $U$ and discards $H$ only if one of these lower bounds is at least $\theta_n(H)+0.01$. The bounds are valid for every $U$ of norm at most $1$. If the search for $U$ is not very good, then more graphs are kept, but no graph is discarded wrongly.
+
+\subsection{The enumeration}
+Fix $n\in\{12,13,14\}$. The program generates all graphs with $11$ vertices up to isomorphism, including the disconnected ones, and keeps those that are not discarded by the two tests. To every graph that it has kept it adds a new vertex in all possible ways, applies the second test to the results, and removes isomorphic
+copies. It repeats this until the graphs have $n-1$ vertices. For every graph that arises from these by adding one more vertex it computes $\LE-2\tau$ directly.
+
+If no graph is discarded wrongly, then this finds every graph $G$ with $n$ vertices and $\LE(G)<2\tau(G)$. To see this, take the sets $S_i$ of Lemma~\ref{lem:other:chain}. The graph $G[S_{11}]$ is generated, and it satisfies both conditions, so it is kept. If $G[S_i]$ is kept, then $G[S_{i+1}]$ arises from it by adding a
+vertex, and it is kept too. In the last step $G$ itself is tested.
+
+One saving is used when a vertex is added. Call two vertices twins if they have the same neighbours apart from each other. This is an equivalence relation, and exchanging two twins is an automorphism. So the program only needs to try those neighbourhoods of the new vertex that meet each class of twins in an initial segment for
+a fixed order of the vertices.
+
+For $n=11$ the value of $\LE-2\tau$ is computed directly for all graphs that the first test with $n=15$ does not discard. This is enough, because a graph $H$ on $11$ vertices with $\LE(H)<2\tau(H)$ has
+\[
+ \min_W\nuc{A_H-W}\le\LE(H)<22\bigl(1-\tfrac1{11}\alpha(H)\bigr)\le22\bigl(1-\tfrac1{15}\alpha(H)\bigr).
+\]
+For $n\le10$ all graphs were tested directly.
+
+The graphs on $11$ vertices were generated with the program \texttt{geng} of the package nauty. There are $1{,}018{,}997{,}864$ of them, of which $1{,}006{,}700{,}565$ are connected, and these are the known numbers. The first test with $n=15$ keeps $35{,}154{,}053$. The next table shows how many graphs were kept after both
+tests and how many were tested in the last step. The numbers of graphs that are kept depend on how well the program finds the matrix $U$, and so they are not invariants.
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+$n$ & 11 vertices & 12 vertices & 13 vertices & tested in the last step\\
+\midrule
+12 & $1{,}232$ & & & $930{,}876$\\
+13 & $45{,}540$ & $5{,}004$ & & $7{,}329{,}977$\\
+14 & $662{,}877$ & $260{,}393$ & $21{,}201$ & $53{,}981{,}710$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Result.} The search found no connected graph with at most $14$ vertices and $\LE<2\tau$. Among all graphs with at most $14$ vertices it found four with $\LE<2\tau$, and all of them are disconnected:
+\begin{itemize}[leftmargin=1.6em]
+\item the disjoint union of $C_5$ and three copies of $K_2$, with $11$ vertices and $\LE-2\tau=2\sqrt5-\tfrac{50}{11}$;
+\item the disjoint union of $C_5$ and four copies of $K_2$, with $13$ vertices and $\LE-2\tau=2\sqrt5-\tfrac{60}{13}$;
+\item a graph with $13$ vertices and components of $8$ and $5$ vertices, for which $\LE-2\tau=4\sqrt2-\tfrac{76}{13}$;
+\item a graph with $14$ vertices for which $\LE-2\tau=-\tfrac27$.
+\end{itemize}
+These four values are exact. The last two graphs are listed in graph6 format in the files \texttt{v13.txt} and \texttt{v14.txt} in the folder \texttt{connected-graphs/logs}. For some connected graphs with $11$ to $14$ vertices the computed value of $|\LE-2\tau|$ was less than $10^{-6}$. We recomputed these graphs in exact
+arithmetic, and all of them satisfy $\LE=2\tau$. They are $K_{11}$, seven graphs with $12$ vertices, $K_{13}$, and four graphs with $14$ vertices.
+
+Since there is a connected graph with $18$ vertices and $\LE<2\tau$ by Proposition~\ref{prop:counterexample}, the smallest one has between $15$ and $18$ vertices. The lower end of this range depends on the computation. We did not run the search for $n=15$.
+
+\subsection{Rounding errors}
+The two tests were carried out in single precision. The matrix $U$ has the form $Q\operatorname{diag}(\sigma)Q^{\mathsf T}$, where $Q$ is a product of computed rotations and $|\sigma_i|\le1$. If $Q$ were exactly orthogonal, then $U$ would have norm at most $1$, whether or not the iteration that produced $Q$ had converged. So only
+the rounding errors matter.
+
+We measured these errors and did not bound them. For $25{,}088{,}000$ lower bounds, for graphs with $11$, $12$ and $13$ vertices, a second program rebuilt $U$ in double precision from the same $Q$ and $\sigma$, divided it by $1+\lVert Q^{\mathsf T}Q-I\rVert$ so that its norm is at most $1$, and evaluated Lemma~\ref{lem:other:dual} in double
+precision. The bound in single precision was larger than the bound in double precision by at most $1.6\times10^{-4}$. The safety margin of $0.01$ is about $60$ times as large.
+
+In the last step, the energy is computed from the diagonal entries after the rotations. The sum of their absolute values is at most the trace norm, so incomplete convergence makes the computed value too small, and the graph is then not lost. Every graph for which the value of $\LE-2\tau$ in single precision was below $0.3$ (for $n=12$), $0.4$ (for
+$n=13,14$) or $0.05$ (for $n=11$) was recomputed in double precision. The independence numbers are computed in integer arithmetic.
+
+\subsection{The repeat run}
+A separate AI agent checked the argument and wrote its own programs. They share only the nauty programs with the first ones. They work in double precision, they do not compute eigenvalues, and they try all neighbourhoods of a new vertex without using twins. The matrix $U$ is obtained from $Z/\rho$ with $\rho\ge\lVert Z\rVert$ by applying the polynomial
+$\tfrac12x(3-x^2)$ several times. This polynomial maps $[-1,1]$ into itself. The agent repeated the following parts.
+\begin{itemize}[leftmargin=1.6em]
+\item All graphs with at most $10$ vertices were tested directly, and none has $\LE<2\tau$.
+\item The first stage, which generates and tests the graphs on $11$ vertices, was repeated for $460$ of the $2000$ parts into which it had been divided. These contain $335{,}325{,}810$ graphs, which is $32.9\%$ of all.
+\item For $n=12$ and $n=13$ all later steps were repeated, starting from the lists of graphs on $11$ vertices of the first run.
+\item For $n=14$ the last step was repeated in full, starting from the list of graphs on $13$ vertices of the first run. The two steps before it were repeated for random samples of $20{,}000$ of the $662{,}877$ graphs on $11$ vertices and $5{,}000$ of the $260{,}393$ graphs on $12$ vertices.
+\end{itemize}
+In these parts the repeat found the same graphs with $\LE<2\tau$ and the same connected graphs with $\LE=2\tau$. Its tests kept some graphs that the first run had discarded, and for each of them a better matrix $U$ showed that it had been discarded correctly. The same was shown for a random sample of $2000$ graphs that the first stage had discarded, with
+matrices $U$ in exact rational arithmetic, and for all $14{,}953{,}900$ graphs that it had discarded in $26$ of the $2000$ parts. About two thirds of the first stage, and $97\%$ to $98\%$ of the two earlier steps for $n=14$, have not been repeated.
+
+The programs, the logs and most of the lists are in the folder \texttt{connected-graphs} of the repository. The result also relies on the compiler, the processor and the nauty programs. The lemmas of this appendix have not been formalised in Lean.
