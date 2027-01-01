@@ -73,7 +73,7 @@ and uses no computer calculation.
 | A connected 18-vertex graph with Laplacian energy below $2\tau$ | Lean: `LapEnergy.graph18_counterexample` |
 | A connected 13-vertex graph with signless Laplacian energy below $2\tau$ | Lean: `LapEnergy.graph13_counterexample` |
 | A graph with Laplacian energy exactly $\tfrac85\tau$ | Lean: `LapEnergy.graph54_eight_fifths` |
-| Connected graphs with up to 14 vertices satisfy the original conjecture | Floating-point computer search, largely repeated by a separate AI agent |
+| Connected graphs with up to 14 vertices satisfy the original conjecture | Floating-point computer search, partly repeated by a separate AI agent |
 | A connected graph with Laplacian energy below $1.641\tau$ | Lean: `LapEnergy.connected_example`. An exact computation outside Lean gives the ratio 1.63672 |
 
 The Lean files use no `sorry` and only the three standard axioms (`propext`, `Classical.choice`, `Quot.sound`).
@@ -88,7 +88,7 @@ lake exe cache get
 lake build
 ```
 
-The build takes about four hours on one core, and prints the axioms used by the main theorems. See [`lean/README.md`](lean/README.md) for the list of theorems.
+The build takes between three and four hours on one core, and prints the axioms used by the main theorems. See [`lean/README.md`](lean/README.md) for the list of theorems.
 
 ## Checking the certificates
 

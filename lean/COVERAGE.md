@@ -27,7 +27,7 @@ Every result that the paper presents as proved should be in Lean, or the paper m
 | 21 | Proposition `prop:cubic` | `regular_cubic`, `regular_cubic_eq` |
 | 22 | Unions of regular graphs: the statement in the text of Appendix `app:regular` | `unions_of_regular` |
 | 23 | Enumeration of connected graphs (n <= 14 for LE, n <= 10 for QE) and the lemma behind it | a computation, cannot be done in Lean at this size; the lemma could be |
-| 24 | After `thm:fractional`: 41/25 for f in [11/32, 13/32], 3/2 for f in [9/32, 43/64] | `lapEnergy_ge_41_25_of_fract`, `lapEnergy_ge_3_2_of_fract` |
+| 24 | After `thm:fractional`: 41/25 for f in [11/32, 13/32], 3/2 for f in [9/32, 43/64] | `lapEnergy_ge_41_25_of_fract`, `lapEnergy_ge_3_2_of_fract` (and, for the signless energy, `signlessEnergy_ge_41_25_of_fract`, `signlessEnergy_ge_3_2_of_fract`) |
 | 25 | The example with QE = (312/199) tau | `graphQ_signlessEnergy` |
 | 26 | The connected graph with 1064 vertices, LE < 1.641 tau | `connected_example` |
 | 27 | tr (I - A)^+ >= (3/2) n - alpha (open questions) | `sum_one_sub_ge`, `sum_sub_one_ge` |
@@ -39,7 +39,7 @@ Every result that the paper presents as proved should be in Lean, or the paper m
 | 33 | The ratio 40/23 for the Clebsch graph with four copies of K4 | `clebsch_example` |
 | 34 | 11 is the smallest order of a counterexample if the graph need not be connected | a computation |
 | 35 | tau = n - alpha is the vertex cover number | `vertexCoverNum_eq` |
-| 36 | After `thm:maxdeg`: unions of K3 and the Wagner graph approach 16 sqrt15 - 60, and 4 K3 with C12(2,3) has the ratio 15/8 | `maxDegree_three_limit`, `K3C12_example` |
+| 36 | After `thm:maxdeg`: unions of K3 and the Wagner graph have ratios below 16 sqrt15 - 60 + eps, and 4 K3 with C12(2,3) has the ratio 15/8 | `maxDegree_three_limit`, `K3C12_example` |
 | 37 | After `thm:limit`: LE = 6s and tau = (7/2)s - 2 for H and two copies of K_s | `H2Ks_example` |
 | 38 | Question 3: equality for K2 and GQ(2,4) with P = I | `question3_eq_K2`, `question3_eq_gq` |
 | 39 | 2 is best possible for split graphs | `split_best` |
@@ -47,6 +47,6 @@ Every result that the paper presents as proved should be in Lean, or the paper m
 | 41 | After `thm:classes`: split and trivially perfect graphs are chordal | `Sanity2.split_chordal`, `Sanity2.trivPerfect_chordal` (in `StatementCheck2.lean`) |
 | 42 | tau_f = tau if tau is the matching number | `fracCoverNum_eq_tau_of_matching` |
 | 43 | Lemmas `lem:min`, `lem:cs`, `lem:delete` | used inside the proofs of 1 and 28 |
-| 44 | Experiments in the open questions (2703 graphs, strongly regular graphs, annealing) | computations |
+| 44 | Experiments: those in the open questions (2703 graphs, strongly regular graphs, annealing), the calculation behind 1.52, the tests of the conjectured constants for maximum degree 3 and 4, the search for the smallest ratio at average degree at most 4 | computations |
 
 Where the text gives a decimal value for the energy of an example, Lean proves a bound: LE < 24, LE < 31.7, QE < 17.9, LE < 2 tau - 966 and LE < 1.641 tau. Lean does not prove that the explicit graphs on 27 and 112 vertices are the collinearity graphs of GQ(2,4) and GQ(3,9).

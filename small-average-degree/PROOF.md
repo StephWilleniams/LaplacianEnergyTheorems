@@ -91,5 +91,5 @@ At c = 5 the graph K_5 with j = 4 (P = -I, m = 0, t = 0) has Phi = 0 and RHS = 4
  *Range of t.* Suppose t is outside [-1,2]. By C1, C2 >= 0, (mu_u nu_u)(mu_v nu_v) >= t^2(1-t)^2 > 4, so mu nu > 2 at one end. But with B := a + j Dbar >= G (true for every vertex after 3(ii), as G < a + d Dbar - (j-d)Delta_j <= a + j Dbar): for p >= 0, m <= B-(1-b)p, so
   mu nu = m(m+p) <= (B-(1-b)p)(B+bp) <= B^2/(4b(1-b)) [maximum over p of a product of two affine functions]; for p <= 0 the same with b and 1-b exchanged. So the **side condition (a + j Dbar)^2 <= 8 b (1-b) for the largest j in J** excludes it.
 
-## 9. What remains to be done
-Not done: a referee's reading of 2-6 and 8; exact check of all slices but one; Lean. Tests on true matrices: HANDOFF.md, section 5.
+## 9. Checks
+Referee report: `REVIEW.md`. All certificates are accepted by `check.py` and `check_independent.py`, and the theorem is proved in Lean.

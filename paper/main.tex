@@ -229,8 +229,6 @@ nonnegative, in exact arithmetic.
 A different AI model refereed the argument, for the slightly smaller constant $\tfrac{16}{11}$, and found no error. Only the numbers change for $\tfrac{28}{19}$. Another agent wrote its own program to check
 the boxes, working only from the written proof, and this program accepts all of them. The theorem was then proved in Lean, including the computer check. Our calculations suggest that no argument which deletes one vertex and its neighbours at a time in this way can prove a constant larger than about $1.52$ for all graphs.
 
-\todo{Decide whether the written proof of Theorem~\ref{thm:universal} should be an appendix.}
-
 We can prove the conjectured bound for many of the graphs whose average degree is not close to an integer.
 
 \begin{theorem}\label{thm:fractional}
@@ -258,7 +256,7 @@ For an average degree close to an integer, the inequality that we used for Theor
 a small penalty for each edge that has been lost, as in the proof of Theorem~\ref{thm:universal}. Here the penalty depends on the original degree of the vertex. In all cases there remains an inequality for an edge, which we
 check by computer in exact arithmetic on $66322$ boxes. At average degree $5$ the complete graph $K_5$ gives equality in this inequality, and a neighbourhood of this case is treated by hand. The theorem was then proved in Lean, including the computer check.
 
-The method fails when the average degree is slightly below an integer that is at least $6$. At average degree $9$ there is no room at all, because the graph in Proposition~\ref{prop:eightfifths} gives equality.
+The theorem leaves out the averages close to an integer that is at least $6$, on both sides: from $5.9$ to $6.04$, from $6.82$ to $7.07$, and so on. Our calculations suggest that this method cannot close the gaps below the integers. At average degree $9$ there is no room at all, because the graph in Proposition~\ref{prop:eightfifths} gives equality.
 
 Although $\LE$ and $\QE$ can each be smaller than $2\tau$, this cannot happen for both on the same graph.
 \begin{proposition}\label{prop:sum}
@@ -478,22 +476,22 @@ matrix $S$, where these products are $\pm i$. The condition cannot simply be dro
 $H=-A(K_4)$ with $W=I$ has $\nuc{H-W}=4$, whereas \eqref{eq:main} would require $\tfrac{16}3$.
 
 \section{What Lean checks}\label{sec:lean}
-Every theorem, proposition and corollary in this paper has been proved in Lean, with one exception: Mathlib does not define planar graphs, so for planar and outerplanar graphs Lean proves the statement for all graphs with at most as many edges as
-Euler's formula allows. The numerical searches and experiments that we mention are not proofs, and they are not in Lean. Where the text gives the energy of an example as a decimal, Lean proves a bound for it.
+Every theorem, proposition and corollary in this paper has been proved in Lean, with one exception: Mathlib does not define planar graphs, so Lean proves the statements about them for all graphs with at most
+$2n$ edges (outerplanar graphs, and planar graphs without triangles) or $3n$ edges (planar graphs). By Euler's formula these include the classes in question. The numerical searches and experiments that we mention are not proofs, and they are not in Lean. Where the text gives the energy of an example as a decimal, Lean proves an upper bound for it. That the ratios of the chordal example and of the connected example are close to $2$ and to $\tfrac85$ is a numerical statement.
 Appendix~\ref{app:lean} lists the theorems.
 
 The files use Lean~4.36.0 and Mathlib, contain no \texttt{sorry}, and depend only on Lean's three standard axioms. The Laplacian, the independence number, the eigenvalues, and the notions of bipartite, triangle-free, complete multipartite and connected
-graphs are Mathlib's own definitions. The files define the signless Laplacian, the two energies, the fractional vertex cover number, split, chordal and trivially perfect graphs, cographs, graphs with at most one cycle in each component, and every
+graphs are Mathlib's own definitions. The files define the signless Laplacian, the two energies, the fractional vertex cover number, the constant $\lambda_2$, split, chordal and trivially perfect graphs, cographs, graphs with at most one cycle in each component, and every
 explicit graph. The graphs with $27$ and $112$ vertices are defined by the lines on a cubic surface and by the points of a quadric over the field with three elements. Lean proves the properties of these graphs that we use, but not that they come from generalised quadrangles.
 The energies are defined as sums of $|\mu_i-c|$ over the eigenvalues, and $\tau$ as $n-\alpha$. A separate file proves that $n-\alpha$ is the vertex cover number.
 
-Several of the theorems need an inequality for an edge that is checked on many boxes. Lean's kernel does these calculations, without trusting any other program. For Theorem~\ref{thm:universal} there are $7658$ boxes, for Theorem~\ref{thm:fractional} $47949$, for Theorem~\ref{thm:small}
+Several of the theorems need an inequality for an edge that is checked on many boxes. Lean's kernel does these calculations, without trusting any other program. For Theorem~\ref{thm:universal} there are $7658$ boxes, for Theorem~\ref{thm:fractional} $47949$ and $54290$ more for the constants $\tfrac{41}{25}$ and $\tfrac32$ after it, for Theorem~\ref{thm:small}
 $66322$, and for Theorem~\ref{thm:classes}~(d) $80508$. Most of these are the certificates in the repository. Those for Theorem~\ref{thm:fractional} are rounded versions, so that Lean gives a second proof of the inequality there. The Lean proof of Theorem~\ref{thm:limit} uses no computer calculation. It is the
-proof in Appendix~\ref{app:limit}. The Lean statement says that $c_0$ exists and does not give a value. The whole folder takes about four hours to check on one processor core.
+proof in Appendix~\ref{app:limit}. The Lean statement says that $c_0$ exists and does not give a value. The whole folder takes between three and four hours to check on one processor core.
 
-Lean guarantees that the proofs are correct, but a reader still has to check that the statements, and the definitions they use, say what we claim. AI agents have compared them with this paper in two rounds, on 31~December and 1~January. In each round two agents, which used different models and did not
+Lean guarantees that the proofs are correct, but a reader still has to check that the statements, and the definitions they use, say what we claim. AI agents have compared them with this paper in three rounds, on 31~December 2026 and 1~January 2027. The third round was a short check of the files that were added last. In each round two agents, which used different models and did not
 see each other's work, wrote independent reports. They found one statement that was slightly weaker than our claim, because it did not contain the value $\tau=12$ in Proposition~\ref{prop:counterexample}, and we added it. They also found several sentences in this paper that claimed more than the Lean files proved at the time, and we corrected them.
-Both agents of the first round and one of the second restated the theorems with their own definitions and let Lean derive these versions from ours. The reports are in the repository. \todo{The files \texttt{SmallDegree}, \texttt{FractionalConst}, \texttt{BaseEquality} and \texttt{Examples3} were written during the second round and have to be audited.}
+Both agents of the first round and one agent of the later rounds restated the theorems with their own definitions and let Lean derive these versions from ours. The reports are in the repository.
 Lean cannot tell us whether the results are new.
 
 \section{Open questions}\label{sec:questions}
@@ -565,7 +563,7 @@ whose vertex cover number equals their matching number. Theorem~\ref{thm:classes
 \texttt{notes/exact-constant.md}.}
 
 \section{How the result was developed}\label{sec:dev}
-This is an outline of the working conversations, which are not published. The repository contains the proofs, the review reports and the notes of the agents. The events before 29~December, and the requests of the author, cannot be checked from the repository. Dates without a year are in December 2026.
+This is an outline of the working conversations, which are not published. The repository contains the proofs, the review reports and the notes of the agents. The events before 29~December, the requests of the author and some details of the later work cannot be checked from the repository. Dates without a year are in December 2026.
 \begin{itemize}[leftmargin=1.4em]
 \item The author asked Claude to solve a major open problem in mathematics. Claude replied that it could not, and offered to look for a smaller one. After two false starts it chose
 entry~40 of Cazenave's list.
@@ -745,8 +743,8 @@ approached by disjoint unions of copies of $C_5$ and $K_2$. Parts (b) and (c) us
 agent refereed the proofs and checked the boxes with its own program. The theorem was then proved in Lean. For part (a) the Lean proof is different and shorter. Part (c) includes the graphs of carbon skeletons of
 molecules, for which graph energy was first studied.
 
-We conjecture that the best constants for $\Delta=3$ and $\Delta=4$ are $16\sqrt{15}-60\approx1.9677$ and $\tfrac{15}8$. The first is a limit
-of ratios for disjoint unions of copies of $K_3$ and of the Wagner graph, which is the M\"obius ladder on $8$ vertices. The second is the ratio
+We conjecture that the best constants for $\Delta=3$ and $\Delta=4$ are $16\sqrt{15}-60\approx1.9677$ and $\tfrac{15}8$. Disjoint unions of copies of $K_3$ and of the Wagner graph, which is the M\"obius ladder on $8$ vertices,
+have ratios below $16\sqrt{15}-60+\varepsilon$ for every $\varepsilon>0$. The second is the ratio
 for four copies of $K_3$ and one copy of the circulant graph $C_{12}(2,3)$. We tested both numerically for all graphs whose components have
 at most $16$ vertices (for $\Delta=3$) or $12$ vertices (for $\Delta=4$).
 
@@ -801,7 +799,7 @@ The table lists the main Lean theorems. The file \texttt{lean/COVERAGE.md} in th
 \begin{center}
 \small
 \footnotesize\setlength{\tabcolsep}{2.8pt}
-\begin{tabular}{@{}ll>{\raggedright\arraybackslash}p{5.2cm}@{}}
+\begin{tabular}{@{}ll>{\raggedright\arraybackslash}p{4.6cm}@{}}
 \toprule
 File & Lean name & Statement\\
 \midrule
