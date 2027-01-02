@@ -10,9 +10,7 @@ forbidden configurations on named vertices, fractional covers without the bound 
 project's theorems, so a project definition that said something else than mine would make this file fail.
 The namespace `Sanity2` contains test cases for the project's definitions.
 
-It can be added to `roots` and `globs` in the lakefile as it is. It can also be appended to `lean/StatementCheck.lean` (the two files share
-no names; move the imports to the top), but only once `Sharp.lean` and `Union.lean` no longer both declare `LapEnergy.indepNum_top`: at commit
-73a406e a file cannot import both.
+The file is built with the rest of the project (see `lakefile.toml`).
 -/
 import Mathlib
 import Equality

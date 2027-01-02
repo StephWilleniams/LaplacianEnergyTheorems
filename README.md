@@ -30,7 +30,7 @@ As the average degree tends to infinity, the best constant tends to exactly $\tf
 and uses no computer calculation.
 
 > **Status: working draft.** Every result that the paper states as a theorem is checked in Lean, except that Euler's formula for planar graphs is taken for granted. The paper is unfinished, and no human expert has reviewed
-> it. A literature search found no earlier version of the theorem, but MathSciNet and zbMATH have not been searched.
+> it. A literature search found no earlier version of the theorem, and a search of MathSciNet found none either. zbMATH has not been searched.
 
 ## What is here
 
@@ -50,7 +50,7 @@ and uses no computer calculation.
 | [`superseded/`](superseded) | Earlier and weaker bounds, kept as part of the record |
 | [`paper/`](paper) | The paper: LaTeX source, figure and PDF, and the referee reports on its appendices in `reviews/` |
 | [`companion/`](companion) | An interactive page that explains the results. Download `index.html` and open it in a browser |
-| [`scripts/`](scripts) | Exact checks of the examples in the paper |
+| [`scripts/`](scripts) | Exact checks of the examples in the paper. The Python packages that the scripts and checkers use are in [`requirements.txt`](requirements.txt) |
 | [`notes/`](notes) | Reports written by the AI agents, kept as they were |
 | [`TODO.md`](TODO.md) | What is left to do |
 

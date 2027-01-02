@@ -103,8 +103,7 @@ To prove the first of these bounds we take the network apart in steps. At each s
 neighbours, and then remove the junction and those neighbours. Every road that disappears has a guard at one end, so
 the guards posted along the way are enough for the original network. We then need to show that a quantity
 closely related to the energy falls by enough at each step to account for the guards we have posted. This is not true for
-every junction, but it is true if we choose the junction by a particular rule, because the amount left over is then at
-least a sum of squares and so cannot be negative.
+every junction, but it is true if we choose the junction by a particular rule, because we can then write a lower bound for the amount left over as a sum of squares. Squares are never negative, so the energy has always fallen by enough.
 
 \todo{Steve: does this read well to a friend outside maths? Mark anything that loses you.}
 
@@ -260,6 +259,18 @@ For every graph, $\LE(G)+\QE(G)\ge2\nuc A\ge4\tau(G)$.
 \end{proposition}
 \begin{proof}
 With $c=2m/n$ we have $(Q-cI)-(L-cI)=2A$, so the first inequality is the triangle inequality. It is due to Abreu et al.~\cite{AbreuEtAl}, and it is stated as inequality~(6) in~\cite{DasMojallal}. The second is the theorem of Kumar and Pragada~\cite{KumarPragada}. We have also proved their theorem in Lean, following the method that is described in Section~\ref{sec:proof}.
+\end{proof}
+
+For very small average degree the original conjecture is true, and we can find the best constant.
+\begin{proposition}\label{prop:low}
+Let $G$ have average degree $c\le2$. Then $\LE(G)\ge(4-2c)\,\tau(G)$. In particular $\LE(G)\ge2\tau(G)$ if $c\le1$. For every rational number $c$ with $0<c\le1$ there is a graph of average degree $c$ for which the first inequality is an equality.
+\end{proposition}
+\begin{proof}
+Let $G$ have $k$ components, and let $\Pi$ be the orthogonal projector onto the vectors whose entries sum to zero on every component. Since $L$ vanishes on the orthogonal complement,
+$\tr(\Pi L)=\tr L=2m$, and $\tr\Pi=n-k$. The trace of $L-cI$ is zero, so $\LE(G)=2\tr(L-cI)^+\ge2\tr\bigl(\Pi(L-cI)\bigr)=2\bigl(2m-c(n-k)\bigr)$. Each component with $n_i$ vertices has at least $n_i-1$ edges, so $m\ge n-k$.
+Hence $\LE(G)\ge2(2-c)(n-k)$. One vertex from each component gives an independent set, so $\tau(G)\le n-k$, and the inequality follows.
+
+For equality let $G$ be the disjoint union of $t\ge1$ copies of $K_2$ and $s$ isolated vertices. Then $c=\frac{2t}{2t+s}\le1$ and $\tau=t$. The Laplacian eigenvalues are $2$ ($t$ times) and $0$ ($t+s$ times), so $\LE=2t(2-c)=(4-2c)\tau$.
 \end{proof}
 
 \subsection{Particular classes of graphs}
@@ -443,6 +454,9 @@ counterexample for the signless Laplacian energy has between $11$ and $13$ verti
 \section{Other matrices}
 The method also gives information about matrices other than $A$. The results in this section are also proved in Lean.
 
+Theorem~\ref{thm:main} applies directly to graphs with loops. If $\sigma$ of the $n$ vertices have a loop, and $J$ is the diagonal matrix with entry $1$ at these vertices and $0$ elsewhere, then
+Gutman et al.~\cite{GutmanLoops} define the energy of the graph as $\nuc{A+J-\frac\sigma nI}$. For $W=\frac\sigma nI-J$ we have $\tr W=0$, so this energy is at least $\tfrac43\tau(G)$ for every set of loops. We do not know whether $\tfrac43$ is the best constant here.
+
 A \emph{fractional vertex cover} gives each vertex a weight between $0$ and $1$ so that the two ends of every edge have
 total weight at least $1$, and $\tau_f(G)$ is the smallest possible sum of the weights.
 
@@ -503,8 +517,7 @@ must satisfy
   \sum_i|\mu_i-9|\;\ge\;\tfrac85\,\tau(H)+\tfrac{19}{45}\,(2m-9n).
 \]
 A single graph for which this fails would show that $\lambda^*<\tfrac85$. We tested the inequality on $2703$ graphs and it
-held for all of them. We also tested pairs made from a complete graph and a strongly regular graph, for all feasible
-parameters up to $1300$ vertices, and found no ratio below $\tfrac85$. The closest was $\tfrac{21}{13}\approx1.615$.
+held for all of them. We also tested pairs made from a complete graph and a strongly regular graph, for all feasible parameters up to $1300$ vertices, and found no ratio below $\tfrac85$. This was a computation in floating-point arithmetic, for a finite set of average degrees for each pair. It used a lower bound for $\alpha$ that depends only on the parameters, except in ten cases in which this bound is not sufficient. We treated these separately. For the parameters $(112,30,2,10)$ and $(162,56,10,24)$ we used the value of $\alpha$ for the known graph, which is the only one with these parameters~\cite{CGS,DixmierZara}. Apart from the graph of Proposition~\ref{prop:eightfifths}, the closest ratio was $\tfrac{21}{13}\approx1.615$.
 \end{question}
 
 We also searched for a graph with
@@ -526,7 +539,7 @@ $\tr(I-A)^+\ge\tfrac32n-\alpha(G)$, which says that $\sum_i\max(\lambda_i-1,0)\g
 \end{question}
 
 \begin{question}
-What is the best constant for graphs of a given average degree? Theorem~\ref{thm:bounded} gives a lower bound for average
+What is the best constant for graphs of a given average degree? Proposition~\ref{prop:low} answers this for average degree at most $1$. Theorem~\ref{thm:bounded} gives a lower bound for average
 degree at most $6.90$, and by Theorem~\ref{thm:limit} the best constant for graphs of average degree at least $c$ tends to $\tfrac{12}7$ when $c$ tends to infinity.
 \end{question}
 
@@ -650,8 +663,9 @@ and $674{,}000$ for the proof of $\LE\ge\tfrac75\tau$. On 30~December the proof 
 review $214{,}000$. These numbers come from the conversations and are not recorded in the repository.
 
 
-\todo[After first draft]{Ask Gemini 4 Neon to review the full text, record its comments in \texttt{notes/}, and
-describe the outcome here.}
+After the first full draft, Google's Gemini reviewed the paper and the repository. It checked the proof of Theorem~\ref{thm:main}, read the main Lean files without compiling them, and ran one of the certificate checkers and the calculations of the companion page. It found no error in the proofs.
+It asked for a more careful account of the test with strongly regular graphs in Section~\ref{sec:questions}, and it suggested that we include Proposition~\ref{prop:low}, which was in our notes. One of its remarks was wrong: it said that the uniqueness of the strongly regular graph with parameters $(112,30,2,10)$ is an open problem.
+Its report and our answers are in the repository. \todo{Steve: which version of Gemini was it?}
 
 
 \appendix
@@ -853,17 +867,20 @@ semidefinite programming}, arXiv:2509.05814 (2025).
 energy of graphs in terms of the vertex cover number}, Discrete Math. \textbf{348} (2025), 114582.
 \bibitem{AouchicheHansen} M.~Aouchiche and P.~Hansen, \emph{A survey of automated conjectures in spectral graph theory}, Linear Algebra Appl.
 \textbf{432} (2010), 2293--2322.
-\bibitem{Balla} I.~Balla, \emph{Equiangular lines via matrix projection}, Adv. Math. \textbf{482} (2025), 110620. Theorem numbers are those of the current version of arXiv:2110.15842 (January 2027).
+\bibitem{Balla} I.~Balla, \emph{Equiangular lines via matrix projection}, Adv. Math. \textbf{482} (2025), 110620. Theorem numbers are those of arXiv:2110.15842v5.
 \bibitem{Cazenave} T.~Cazenave, \emph{Lemmas and conjectures in spectral graph theory}, arXiv:2611.03879v2 (2026).
+\bibitem{CGS} P.~J.~Cameron, J.-M.~Goethals and J.~J.~Seidel, \emph{Strongly regular graphs having strongly regular subconstituents}, J. Algebra \textbf{55} (1978), 257--280.
 \bibitem{DasMojallal} K.~C.~Das and S.~A.~Mojallal, \emph{Relation between energy and (signless) Laplacian energy of graphs}, MATCH Commun. Math. Comput. Chem.
 \textbf{74} (2015), 359--366.
 \bibitem{Diestel} R.~Diestel, \emph{Graph Theory}, 5th ed., Graduate Texts in Mathematics \textbf{173}, Springer, Berlin, 2017.
+\bibitem{DixmierZara} S.~Dixmier and F.~Zara, \emph{Etude d'un quadrangle g\'en\'eralis\'e autour de deux de ses points non li\'es}, unpublished (1976).
 \bibitem{Fajtlowicz} S.~Fajtlowicz, \emph{On conjectures of Graffiti.~II}, Congr. Numer. \textbf{60} (1987), 189--197.
 \bibitem{GutmanEtAl} I.~Gutman, N.~M.~M.~de Abreu, C.~T.~M.~Vinagre, A.~S.~Bonif\'acio and S.~Radenkovi\'c, \emph{Relation between energy and
 Laplacian energy}, MATCH Commun. Math. Comput. Chem. \textbf{59} (2008), 343--354.
+\bibitem{GutmanLoops} I.~Gutman, I.~Red\v{z}epovi\'c, B.~Furtula and A.~M.~Sahal, \emph{Energy of graphs with self-loops}, MATCH Commun. Math. Comput. Chem. \textbf{87} (2022), 645--652.
 \bibitem{GutmanZhou} I.~Gutman and B.~Zhou, \emph{Laplacian energy of a graph}, Linear Algebra Appl. \textbf{414}
 (2006), 29--37.
-\bibitem{HarangiVirag} V.~Harangi and B.~Vir\'ag, \emph{Independence ratio and random eigenvectors in transitive graphs}, Ann. Probab. \textbf{43} (2015), no.~5.
+\bibitem{HarangiVirag} V.~Harangi and B.~Vir\'ag, \emph{Independence ratio and random eigenvectors in transitive graphs}, Ann. Probab. \textbf{43} (2015), 2810--2840.
 \bibitem{Ke} W.~Ke, \emph{Unbounded and small-order disproofs of the Laplacian and signless Laplacian
 energy--independence number conjectures, formally verified in Lean~4}, preprint (2026),
 \href{https://doi.org/10.5281/zenodo.25621230}{doi:10.5281/zenodo.25621230}.

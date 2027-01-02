@@ -1,7 +1,8 @@
 # To do
 
 ## Before posting
-- [ ] Literature: search MathSciNet and zbMATH (a first search found no earlier version of the theorem)
+- [x] Literature: search MathSciNet (`notes/literature-mathscinet.md`)
+- [ ] Literature: search zbMATH
 - [x] Repeat the 11-vertex search, and add its script and log (`connected-graphs/`, now up to 14 vertices)
 - [ ] Review `notes/exact-constant.md`
 - [ ] Steve: draft the opinion and reflections sections from the prompts
@@ -9,7 +10,7 @@
 - [ ] Steve and Claude: revise those sections together
 - [ ] Read Tao's essay and posts in full before citing them
 - [ ] Check the timeline and the model versions in the paper against the private conversations
-- [ ] After the first full draft: ask Gemini 4 Neon to review it, save its comments in `notes/`, describe this in the paper
+- [x] After the first full draft: Gemini's review (`notes/gemini-review.md`), described in the paper
 - [x] Formalise the bound 28/19 for all graphs in Lean (`lean/Universal.lean`)
 - [x] Prove every result of the paper in Lean (`lean/COVERAGE.md`)
 - [x] Replace Appendix B by the simpler argument used in Lean

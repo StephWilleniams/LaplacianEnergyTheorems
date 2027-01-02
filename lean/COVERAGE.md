@@ -48,5 +48,7 @@ Every result that the paper presents as proved should be in Lean, or the paper m
 | 42 | tau_f = tau if tau is the matching number | `fracCoverNum_eq_tau_of_matching` |
 | 43 | Lemmas `lem:min`, `lem:cs`, `lem:delete` | used inside the proofs of 1 and 28 |
 | 44 | Experiments: those in the open questions (2703 graphs, strongly regular graphs, annealing), the calculation behind 1.52, the tests of the conjectured constants for maximum degree 3 and 4, the search for the smallest ratio at average degree at most 4 | computations |
+| 45 | Proposition `prop:low`: LE >= (4 - 2c) tau for average degree c <= 2, LE >= 2 tau for c <= 1, and equality for t K2 and s K1 | `lapEnergy_ge_low`, `lapEnergy_ge_two_tau_of_avg_le_one`, `low_sharp` |
+| 46 | Energy of graphs with loops at least (4/3) tau | `loopEnergy_ge` |
 
 Where the text gives a decimal value for the energy of an example, Lean proves a bound: LE < 24, LE < 31.7, QE < 17.9, LE < 2 tau - 966 and LE < 1.641 tau. Lean does not prove that the explicit graphs on 27 and 112 vertices are the collinearity graphs of GQ(2,4) and GQ(3,9).

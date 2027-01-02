@@ -1,7 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Laplacian energy explorer</title>
-<meta name="claude:search" content="Interactive explainer for a theorem in spectral graph theory: the Laplacian energy of a graph is at least 4/3 of its vertex cover number. Pick or edit a graph and watch its guards, eigenvalues and energy change against the proved bound and the disproved one. Deep teal hero with a drawn network, then white sections. Also a graph energy calculator and companion page to a paper.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;700&family=Source+Sans+3:wght@400;600&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#0d1b1e);--ink:light-dark(#10282d,#e6f0ef);--deep:light-dark(#0b454e,#082c32);--on:#f3f8f5;--guard:#ffb38a;--line:#7fb0b0;--low:light-dark(#b5305a,#ff8fb0);--hi:light-dark(#0f6f7c,#6cc7cf);--soft:light-dark(#e3efed,#16292d)}
@@ -37,14 +36,14 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}button[aria-press
 <section class="band" id="top"><div class="in">
  <div>
   <h1>How little energy can a network have?</h1>
-  <p>Every road needs a guard at one end. The network also has an energy, computed from its vibrations. We proved that the energy is always at least 4/3 of the number of guards.</p>
+  <p>Every road needs a guard at one end. The network also has an energy, computed from its vibrations. We proved that the energy is always at least 4/3 of the number of guards. A longer proof, which uses a computer, raises this to 28/19, about 1.47.</p>
   <svg id="net" viewBox="0 0 560 400" role="group" aria-label="The chosen graph. Select two junctions to add or remove the road between them."></svg>
   <p class="hint">Orange junctions have guards. Choose two junctions to add or remove the road between them.</p>
  </div>
  <div>
   <div class="pick" id="pick"></div>
   <div class="nums"><div><b id="tau"></b>guards needed</div><div><b id="le"></b>energy</div><div><b id="ratio"></b>energy per guard</div></div>
-  <div class="meter" aria-hidden="true"><i class="track"></i><i class="fill" id="fill"></i><i class="tick" id="t1"></i><i class="tick" id="t2"></i><span id="l1" style="top:62px">proved: 4/3</span><span id="l2" style="top:0">old guess: 2</span></div>
+  <div class="meter" aria-hidden="true"><i class="track"></i><i class="fill" id="fill"></i><i class="tick" id="t1"></i><i class="tick" id="t2"></i><span id="l1" style="top:62px">proved: 28/19</span><span id="l2" style="top:0">old guess: 2</span></div>
   <p id="say" aria-live="polite"></p>
   <button id="undo">Undo</button> <button id="reset">Reset graph</button>
  </div>
@@ -143,8 +142,8 @@ function bars(){const s=$('bars'),W=s.clientWidth||500,H=290,l=34,b=30,top=26,{e
 function draw(){R=calc();const p=G[cur].p,big=p.length>30;
  $('net').innerHTML=E.map(([u,v])=>`<line x1="${p[u][0]}" y1="${p[u][1]}" x2="${p[v][0]}" y2="${p[v][1]}"/>`).join('')+p.map((q,i)=>`<g class="n${sel===i?' sel':''}" data-i="${i}" tabindex="0" role="button" aria-label="Junction ${i+1}${R.I.has(i)?'':', guarded'}"><circle cx="${q[0]}" cy="${q[1]}" r="${big?16:22}" style="fill:transparent;stroke:none"/><circle cx="${q[0]}" cy="${q[1]}" r="${big?7:11}" fill="${R.I.has(i)?'#cfe3df':'#ffb38a'}"/></g>`).join('');
  $('tau').textContent=R.tau;$('le').textContent=f(R.le);const r=R.tau?R.le/R.tau:0;$('ratio').textContent=R.tau?f(r,3):'–';
- const mx=Math.max(2.6,r*1.05),pc=x=>100*x/mx+'%';$('fill').style.width=pc(r);$('t1').style.left=$('l1').style.left=pc(4/3);$('t2').style.left=$('l2').style.left=pc(2);
- const q=2*R.tau;$('say').textContent=!R.tau?'With no roads, no guards are needed and the energy is zero.':R.le<q-1e-7?`This graph breaks the old guess. Twice the guards is ${q}, and the energy is only ${f(R.le,3)}. It is still above the proved bound of ${f(4*R.tau/3)}.`:Math.abs(R.le-q)<1e-7?`The energy is exactly twice the number of guards, so the old guess only just holds here.`:`The old guess holds here: the energy is ${f(R.le)}, and twice the guards is ${q}.`;
+ const mx=Math.max(2.6,r*1.05),pc=x=>100*x/mx+'%';$('fill').style.width=pc(r);$('t1').style.left=$('l1').style.left=pc(28/19);$('t2').style.left=$('l2').style.left=pc(2);
+ const q=2*R.tau;$('say').textContent=!R.tau?'With no roads, no guards are needed and the energy is zero.':R.le<q-1e-7?`This graph breaks the old guess. Twice the guards is ${q}, and the energy is only ${f(R.le,3)}. It is still above the proved bound of ${f(28*R.tau/19)}.`:Math.abs(R.le-q)<1e-7?`The energy is exactly twice the number of guards, so the old guess only just holds here.`:`The old guess holds here: the energy is ${f(R.le)}, and twice the guards is ${q}.`;
  $('undo').disabled=!hist.length;document.querySelectorAll('#pick button').forEach((b,i)=>b.setAttribute('aria-pressed',i===cur));bars()}
 function load(i){cur=i;E=G[i].e.map(x=>x.slice());hist=[];sel=null;draw()}
 $('pick').innerHTML=G.map((g,i)=>`<button id="g${i}">${g.n}</button>`).join('');

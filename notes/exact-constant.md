@@ -80,12 +80,12 @@ Only 10 sets get below 8/5 even so, all with N <= 162 and second eigenvalue r <=
 | (81,20,1,6) | 8 | >= 10 | neighbourhood is a perfect matching on 20 vertices (computed for the Cayley example: 15) |
 | (100,22,0,6) | 14 | >= 22 | triangle-free (computed: 22) |
 | (105,32,4,12) | 7 | >= 8 | neighbourhood 4-regular on 32 vertices, no K_5 (clique bound 1 + 32/10), so 4-colourable by Brooks |
-| (112,30,2,10) | 12 | 16 | computed for GQ(3,9); uniqueness of the SRG quoted from memory (NOT checked) |
+| (112,30,2,10) | 12 | 16 | computed for GQ(3,9); unique: Cameron, Goethals and Seidel (1978) with Dixmier and Zara (1976), checked 1 January 2027 on Brouwer's page |
 | (120,42,8,18) | 3 | >= 5 | v plus independent set in 77 non-neighbours (induced degree 24) |
-| (162,56,10,24) | 7 | 21 | computed for the McL subconstituent; uniqueness quoted from memory (NOT checked) |
+| (162,56,10,24) | 7 | 21 | computed for the McL subconstituent; unique: Cameron, Goethals and Seidel (1978), checked 1 January 2027 on Brouwer's page |
 
 So: **no strongly regular graph on at most 1300 vertices paired with a clique beats 8/5**, subject to (i) the floating-point
-grid, (ii) the two uniqueness statements quoted from memory. Equality only for (27,10,1,5).
+grid, (ii) the two uniqueness theorems cited in the table. Equality only for (27,10,1,5).
 Also: a single SRG (g = 0 branch) has E/tau >= 2.157 over all 4273 sets, even with the optimistic alpha.
 
 ### 1.4 All pairs (EVIDENCE, `pairs.py`)

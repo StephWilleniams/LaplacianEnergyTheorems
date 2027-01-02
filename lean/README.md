@@ -71,3 +71,5 @@ No computer calculation is involved. `BaseLemma` and `BaseLemma2` prove `lemmaB`
 
 The data in `Strips/` are not the certificates in `../fractional-part/certificates`. They prove the same inequality with rounded multipliers and were made by the programs
 in `generators/`. Run those programs inside that folder. `make_roots.py` writes `Roots/`, `RootData.lean` and `RootsAll.lean`. The generators do not have to be trusted: a mistake in them can only make Lean reject the data.
+
+`LowDegree.lean` and `LoopEnergy.lean` were added after the third round, on the evening of 1 January 2027. `StatementCheck4.lean` restates them with the definitions of the second audit. The same agent wrote both, so these two statements have not been audited independently.
