@@ -1,0 +1,900 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{microtype}
+\usepackage{array}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage[pdftex,color]{changebar}
+\usepackage{xr-hyper}
+\usepackage[colorlinks=true]{hyperref}
+% Labels of supplement.tex.  The file is written by build.sh, so that each document can also be compiled alone.
+\externaldocument{supplement-labels}[supplement.pdf]
+
+% ---------------------------------------------------------------------------
+% Who drafted what.  Orange with a margin line = first drafted by the author.
+% Black, no margin line = first drafted by Claude.  Later edits do not change
+% the colour.  Use \begin{minetext}...\end{minetext} for passages, \mine{...} inline.
+% ---------------------------------------------------------------------------
+\definecolor{authorink}{HTML}{A8482A}   % dark orange, readable on white
+\definecolor{todoink}{HTML}{1F5FA8}
+\hypersetup{linkcolor=todoink,citecolor=todoink,urlcolor=todoink,filecolor=todoink}
+\setlength{\changebarwidth}{1.6pt}
+\setlength{\changebarsep}{10pt}
+\cbcolor{authorink}
+\newenvironment{minetext}{\par\color{authorink}\cbstart}{\cbend\par}
+\newcommand{\mine}[1]{{\color{authorink}#1}}
+
+% Notes to ourselves.  Change \showtodostrue to \showtodosfalse to hide them.
+\newif\ifshowtodos \showtodostrue
+\newcommand{\todo}[2][To do]{\ifshowtodos{\sffamily\small\color{todoink}[\textbf{#1:} #2]}\fi}
+\newenvironment{prompts}[1][Prompts for Steve]
+  {\par\medskip\sffamily\small\color{todoink}\noindent\textbf{#1}
+   \begin{itemize}[leftmargin=1.4em,itemsep=2pt,topsep=3pt]}
+  {\end{itemize}\medskip}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{question}{Question}
+
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\LE}{\operatorname{LE}}
+\newcommand{\QE}{\operatorname{QE}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\nuc}[1]{\lVert #1\rVert_{*}}
+
+\title{A sharp trace-norm bound for graphs\\ and the Laplacian energy conjecture%
+\thanks{\textbf{Colour key.} Text in \mine{orange, with a line in the margin}, was first drafted by the
+author. Text in black was first drafted by Claude, an AI model made by Anthropic. The colour records who wrote the
+first draft, not who edited it: both kinds of text were revised by both.}}
+\author{Stephen Williams\\
+\small Department of Applied Mathematics, University of California, Merced}
+\date{Working draft, 1 January 2027}
+
+\pdfstringdefDisableCommands{\def\mine#1{#1}}
+\begin{document}
+\maketitle
+
+\begin{center}
+\small \mine{Orange with a margin line: first drafted by the author.}\quad Black: first drafted by Claude (AI).
+\end{center}
+
+\todo{Email, ORCID, and permission to use the UC Merced affiliation for this work.}
+
+\begin{abstract}
+Let $G$ be a finite simple graph with adjacency matrix $A$ and vertex cover number $\tau(G)$. We prove that
+$\nuc{A-W}\ge \tfrac43\,\tau(G)+\tfrac13\tr W$ for every real diagonal matrix $W$, and that the constant
+$\tfrac43$ cannot be improved. It follows that the Laplacian and signless Laplacian energies of every graph are
+at least $\tfrac43\,\tau(G)$. A recent, automatically generated conjecture proposed the larger bound $2\tau(G)$ for
+the Laplacian energy, which was disproved independently by Ke and by us. We show that the best constant for the Laplacian energy
+tends to exactly $\tfrac{12}7$ as the average degree tends to infinity. For graphs in general it is at most $\tfrac85$, which we conjecture
+to be the true value, and at least $\tfrac{28}{19}\approx1.474$. We prove the conjectured bound $\tfrac85$ for every graph whose average degree is at most $5.9$ or has fractional part
+between $\tfrac9{32}$ and $\tfrac12$. These last bounds rely on computer calculations. All of these results are
+formalised in Lean~4.
+Most of the mathematics was produced by AI models under the direction of the author, and we describe that process.
+\end{abstract}
+
+\section{The result in plain language}
+Picture a network of junctions joined by roads, and suppose that every road must have a guard posted at one of its two
+ends. The smallest number of guards that will do is called the \emph{vertex cover number} of the network, written
+$\tau$. It is easy to describe, but for a large network it is very hard to compute.
+
+The same network has a list of characteristic numbers called its \emph{Laplacian eigenvalues}, one for each junction.
+They are similar to the natural frequencies of a drum, in that they describe how a vibration would spread through the
+network, and a computer can find them quickly. Their average is equal to the average number of roads per
+junction. If we measure how far each eigenvalue is from this average and add up the distances, we get the
+\emph{Laplacian energy}.
+
+This paper asks how small the energy can be when we know the number of guards. A computer-generated conjecture proposed
+that the energy is always at least twice the number of guards. This is false: there is a network with $18$ junctions
+which needs $12$ guards but has an energy of about $23.61$, slightly less than $24$. We prove that the energy is always
+at least $\tfrac43$ times the number of guards, whatever the network. A longer proof, which needs a computer, raises this to
+about $1.47$. The best possible multiplier is not known, but it lies between $1.47$ and $1.6$. The
+difficult networks seem to be those whose average number of roads per junction is close to an integer. If the fractional part of the average is between $.29$ and $.5$, as for
+$7.4$ or $100.3$, we can prove that the multiplier is at least $1.6$. The same is true if the average is at most $5.9$.
+
+To prove the first of these bounds we take the network apart in steps. At each step we choose a junction, post guards on all of its
+neighbours, and then remove the junction and those neighbours. Every road that disappears has a guard at one end, so
+the guards posted along the way are enough for the original network. We then need to show that a quantity
+closely related to the energy falls by enough at each step to account for the guards we have posted. This is not true for
+every junction, but it is true if we choose the junction by a particular rule, because we can then write a lower bound for the amount left over as a sum of squares. Squares are never negative, so the energy has always fallen by enough.
+
+\todo{Steve: does this read well to a friend outside maths? Mark anything that loses you.}
+
+\section{Results}\label{sec:results}
+Throughout, $G$ is a finite simple graph with $n$ vertices, $m$ edges, adjacency matrix $A$ and degree matrix $D$.
+Its independence number is $\alpha$, and its vertex cover number is $\tau=n-\alpha$. We write $\nuc{X}$ for the
+trace norm of a symmetric matrix, that is, the sum of the absolute values of its eigenvalues. With $L=D-A$ and
+$Q=D+A$, the Laplacian and signless Laplacian energies are
+\[
+  \LE(G)=\nuc{L-\tfrac{2m}{n}I},\qquad \QE(G)=\nuc{Q-\tfrac{2m}{n}I}.
+\]
+The Laplacian energy was introduced by Gutman and Zhou~\cite{GutmanZhou}.
+
+For the ordinary graph energy, Kumar and Pragada~\cite{KumarPragada} proved $\nuc{A}\ge 2\tau$, which had been
+conjectured by Fajtlowicz~\cite{Fajtlowicz} (Conjecture~543 in the survey of Aouchiche and Hansen~\cite{AouchicheHansen}). Cazenave~\cite{Cazenave} lists the Laplacian analogue,
+$\LE(G)\ge 2\tau$ for connected $G$, among automatically generated statements that resisted several AI systems
+(Table~1, entry~40). Weaker bounds for $\nuc A$ in terms of $\tau$ were known earlier~\cite{WangMa,Akbari}. Abiad et
+al.~\cite{Abiad} approached the problem through semidefinite programming, Mojallal~\cite{Mojallal} studied the case of
+equality, and Samanta, Deepshikha and Das~\cite{Samanta} extended the bound to signed graphs. We searched MathSciNet and arXiv for lower bounds on the trace norm of matrices with a nonzero diagonal, and on $\LE$ and $\QE$,
+in terms of the vertex cover, independence or matching number. We did not find one that is proportional to $\tau$, other than the consequences of known results described next.
+
+The conjecture for $\LE$ is also related to an older one. Gutman et al.~\cite{GutmanEtAl} conjectured that $\nuc A\le\LE(G)$ for every graph, and
+Stevanovi\'c, Stankovi\'c and Milo\v sevi\'c~\cite{Stevanovic} and Liu and Liu~\cite{LiuLiu} found counterexamples. Since $\nuc A\ge2\tau$, every graph with $\LE(G)<2\tau$ is
+also a counterexample to the older conjecture. For bipartite graphs $\nuc A\le\LE(G)$ does hold, by a theorem of So et al.~\cite{SoEtAl}, so
+$\LE(G)\ge2\tau$ for these graphs follows from known results.
+
+\begin{theorem}\label{thm:main}
+For every finite simple graph $G$ and every real diagonal matrix $W$,
+\begin{equation}\label{eq:main}
+  \nuc{A-W}\;\ge\;\tfrac43\,\tau(G)+\tfrac13\tr W .
+\end{equation}
+\end{theorem}
+
+\begin{corollary}\label{cor:energies}
+For every finite simple graph, $\LE(G)\ge\tfrac43\tau(G)$ and $\QE(G)\ge\tfrac43\tau(G)$. Both inequalities are strict
+if $G$ has an edge.
+\end{corollary}
+\begin{proof}
+With $c=2m/n$, we have $L-cI=-(A-W)$ for $W=D-cI$, and $Q-cI=A-W$ for $W=cI-D$. Both choices of $W$ have trace
+zero. By Proposition~\ref{prop:equality} below, equality would force $W$ to have positive trace if $G$ has an edge.
+\end{proof}
+
+\begin{proposition}\label{prop:sharp}
+Let $\lambda$ and $\kappa$ be real. The inequality $\nuc{A-W}\ge\lambda\,\tau(G)+\kappa\tr W$ holds for every graph $G$
+and every real diagonal $W$ if and only if $|\kappa|\le1$ and $\lambda\le\min(1+\kappa,\,2-2\kappa)$. In particular, the
+constant $\tfrac43$ in Theorem~\ref{thm:main} is best possible, even for diagonal matrices of trace zero.
+\end{proposition}
+\begin{proof}
+For $G=K_1$ and $W=\pm1$ we need $|\kappa|\le1$. For $G=K_2$ and $W=I$ the trace norm is $2$, which gives
+$\lambda\le2-2\kappa$. For $G=K_a$ and $W=-I$ the matrix $A-W$ is the all-ones matrix, with trace norm $a$, so
+$\lambda(a-1)\le(1+\kappa)a$ for every $a$ and hence $\lambda\le1+\kappa$. Conversely, the inequality holds for
+$(\lambda,\kappa)=(0,\pm1)$ because $\nuc Y\ge|\tr Y|$, and for $(\tfrac43,\tfrac13)$ by Theorem~\ref{thm:main}. The set of
+valid pairs is convex, and a valid pair stays valid if $\lambda$ is decreased because $\tau\ge0$, so it contains the whole
+region.
+
+For trace zero, let $a$ be even and let $G$ be the disjoint union of $K_a$ and $a/2$ copies of $K_2$, with $W=-I$ on $K_a$
+and $W=I$ on the copies of $K_2$. Then $\nuc{A-W}=2a$ and $\tau(G)=\tfrac32a-1$, and the ratio tends to $\tfrac43$ as
+$a\to\infty$.
+\end{proof}
+
+\begin{proposition}\label{prop:equality}
+Equality holds in Theorem~\ref{thm:main} if and only if $G$ is a disjoint union of copies of $K_2$, on which $W=I$, and
+isolated vertices, on which $W=0$.
+\end{proposition}
+The proof is in Appendix~\ref{app:equality}.
+
+\subsection{The Laplacian energy}
+Proposition~\ref{prop:sharp} does not show that $\tfrac43$ is sharp for the Laplacian energy, because the matrix $W$
+used in its proof is not of the form $D-cI$. The best constant for the Laplacian energy is larger, and we do not know its value. For graphs of large average degree we can determine it exactly.
+
+\begin{theorem}\label{thm:limit}
+For every $\varepsilon>0$ there is a number $c_0$ such that every graph with average degree at least $c_0$ satisfies
+$\LE(G)\ge(\tfrac{12}7-\varepsilon)\,\tau(G)$ and $\QE(G)\ge(\tfrac{12}7-\varepsilon)\,\tau(G)$. The constant $\tfrac{12}7$ is best
+possible in both inequalities.
+\end{theorem}
+The proof is in Appendix~\ref{app:limit}. It uses no computer calculation, and the theorem has been proved in Lean. The proof gives an explicit value of $c_0$,
+but this value is far too large to be useful for graphs of practical size.
+
+To see that $\tfrac{12}7$ cannot be improved, let $s$ be even, and let $H$ be the graph $K_{s,s}$ with a perfect matching added inside
+each side. The disjoint union of $H$ and two copies of $K_s$ has average degree $s$, energy $\LE=6s$ and $\tau=\tfrac72s-2$. For
+$\QE$ we use $s+4$ copies of $H$ and $2s$ copies of $K_{s+4}$, as the appendix explains.
+
+For graphs in general the best constant is smaller than $\tfrac{12}7$.
+
+\begin{proposition}\label{prop:eightfifths}
+There is a graph on $54$ vertices with $\LE(G)=72$ and $\tau(G)=45$, so that $\LE(G)=\tfrac85\tau(G)$.
+\end{proposition}
+\begin{proof}
+Let $H$ be the collinearity graph of the generalised quadrangle $GQ(2,4)$, which is the graph of the $27$ lines on a
+smooth cubic surface with two lines joined when they meet. It has $27$ vertices, is $10$-regular, has $\alpha=6$, and has
+Laplacian eigenvalues $0$, $9$ (twenty times) and $15$ (six times), which we confirmed by direct computation. Take $G$ to be the
+disjoint union of $H$ and three copies of $K_9$. The average degree is $9$. The contribution of $H$ to the energy is
+$9+20\cdot0+6\cdot6=45$, and each $K_9$ contributes $9$, so $\LE(G)=72$. Also $\tau(G)=21+3\cdot8=45$.
+\end{proof}
+
+We conjecture that $\tfrac85$ is the best constant for all graphs, and Section~\ref{sec:questions} describes some evidence for this. What we can prove is weaker.
+
+\begin{theorem}\label{thm:universal}
+For every finite simple graph, $\LE(G)\ge\tfrac{28}{19}\,\tau(G)$.
+\end{theorem}
+The proof is in Section~\ref{app:universal} of the supplement. Like the proof
+of Theorem~\ref{thm:main}, it is an induction in which we delete a vertex $v$ and its neighbours. Two steps come from the proof of Kumar and Pragada~\cite{KumarPragada} for $\nuc A$:
+we add up the inequality for a single deletion over all vertices~$v$, and we then reduce the sum to one inequality for each edge. The rest of the argument differs in
+three ways.
+Let $c$ be the average degree or $7$, whichever is larger.
+\begin{enumerate}[leftmargin=1.8em]
+\item It uses the degrees. The induction is over matrices $P-A=M-N$ as in Section~\ref{sec:proof}, but only those with
+$p_u\ge d_u-c$ for every vertex $u$, and the
+inequality includes a small penalty for the edges that have been lost in earlier steps.
+\item It uses two further inequalities for the entries of $M$ and $N$. One comes from the Schur product theorem, by which the
+matrix with entries $M_{uv}^3$ is positive semidefinite. The other says that
+\[
+  M_{uu}\;\ge\sum_{v\sim u}\frac{(t_v^+)^2}{M_{vv}+(d_u-1)N_{vv}},\qquad t_v=-M_{uv},
+\]
+where a term with $t_v^+=0$ counts as $0$. It follows from the Cauchy--Schwarz inequality and the fact that $M$ is PSD, and most of the improvement over our earlier bounds comes from it.
+\item The inequality for an edge has six real variables, and we prove it with a computer. We divide the space into $7658$ boxes, and on each box we check that the Bernstein coefficients of at most four polynomials are nonnegative, in exact arithmetic.
+\end{enumerate}
+A different AI model refereed the argument, for the slightly smaller constant $\tfrac{16}{11}$, and found no error. Only the numbers change for $\tfrac{28}{19}$. Another agent wrote its own program to check
+the boxes, working only from the written proof, and this program accepts all of them. The theorem was then proved in Lean, including the computer check. Our calculations suggest that no argument which deletes one vertex and its neighbours at a time in this way can prove a constant larger than about $1.52$ for all graphs.
+
+We can prove the conjectured bound for many of the graphs whose average degree is not close to an integer.
+
+\begin{theorem}\label{thm:fractional}
+Let $f$ be the fractional part of the average degree of $G$. If $\tfrac9{32}\le f\le\tfrac12$, then $\LE(G)\ge\tfrac85\,\tau(G)$. If $\tfrac12\le f\le\tfrac{23}{32}$, then
+$\QE(G)\ge\tfrac85\,\tau(G)$.
+\end{theorem}
+The proof is in Section~\ref{app:fractional} of the supplement. Let $c$ be the average degree. The graphs that limit the constant in
+Theorem~\ref{thm:main} are complete graphs with $W=\pm I$, and the diagonal entries $d_u-c$ of $L-cI$ cannot be $\pm1$ when $c$ is not an integer. This property concerns only the
+diagonal entries and not the degrees, so it is unchanged when vertices are deleted, and no penalty for lost edges is needed. The rest of the proof is similar to that of
+Theorem~\ref{thm:universal}. A separate AI agent refereed it and found no error, and it proved the inequality for an edge with its own program in exact arithmetic. The theorem was then proved in Lean, including the
+computer check. The same proof with other numbers gives $\LE(G)\ge\tfrac{41}{25}\,\tau(G)$ for $\tfrac{11}{32}\le f\le\tfrac{13}{32}$ and $\LE(G)\ge\tfrac32\,\tau(G)$ for $\tfrac9{32}\le f\le\tfrac{43}{64}$. These two statements are also proved in Lean. We are not aware of another bound for the
+Laplacian energy that depends on the fractional part of the average degree. Among the graphs that we tried, the ratio $\LE/\tau$ is smallest when the average degree is an integer.
+
+For small average degree we can prove the conjectured bound on longer ranges.
+
+\begin{theorem}\label{thm:small}
+If the average degree of $G$ is at most $5.9$, or lies in one of the intervals
+\[
+ [6.04,6.82],\quad[7.07,7.77],\quad[8.09,8.74],\quad[9.1,9.71],\quad[10.11,10.68],
+\]
+then $\LE(G)\ge\tfrac85\,\tau(G)$.
+\end{theorem}
+For average degree at most $4.77$ this is part of Theorem~\ref{thm:bounded}. The proof for larger values is in Section~\ref{app:small} of the supplement. It is again an induction in which we delete a vertex and its neighbours.
+For an average degree close to an integer, the inequality that we used for Theorem~\ref{thm:fractional} is false, because complete graphs and single edges need different values of one of its constants. We avoid this by subtracting
+a small penalty for each edge that has been lost, as in the proof of Theorem~\ref{thm:universal}. Here we choose the size of the penalty separately for each value of the original degree. In all cases there remains an inequality for an edge, which we
+check by computer in exact arithmetic on $66322$ boxes. At average degree $5$ the complete graph $K_5$ gives equality in this inequality, and a neighbourhood of this case is treated by hand. The theorem was then proved in Lean, including the computer check.
+
+The theorem leaves out the averages close to an integer that is at least $6$, on both sides: from $5.9$ to $6.04$, from $6.82$ to $7.07$, and so on. Our calculations suggest that this method cannot close the gaps below the integers. At average degree $9$ the constant $\tfrac85$ cannot be improved, because the graph in Proposition~\ref{prop:eightfifths} gives equality.
+
+Although $\LE$ and $\QE$ can each be smaller than $2\tau$, this cannot happen for both on the same graph.
+\begin{proposition}\label{prop:sum}
+For every graph, $\LE(G)+\QE(G)\ge2\nuc A\ge4\tau(G)$.
+\end{proposition}
+\begin{proof}
+With $c=2m/n$ we have $(Q-cI)-(L-cI)=2A$, so the first inequality is the triangle inequality. It is due to Abreu et al.~\cite{AbreuEtAl}, and it is stated as inequality~(6) in~\cite{DasMojallal}. The second is the theorem of Kumar and Pragada~\cite{KumarPragada}. We have also proved their theorem in Lean, following the method that is described in Section~\ref{sec:proof}.
+\end{proof}
+
+For very small average degree the original conjecture is true, and we can find the best constant.
+\begin{proposition}\label{prop:low}
+Let $G$ have average degree $c\le2$. Then $\LE(G)\ge(4-2c)\,\tau(G)$. In particular $\LE(G)\ge2\tau(G)$ if $c\le1$. For every rational number $c$ with $0<c\le1$ there is a graph of average degree $c$ for which the first inequality is an equality.
+\end{proposition}
+\begin{proof}
+Let $G$ have $k$ components, and let $\Pi$ be the orthogonal projector onto the vectors whose entries sum to zero on every component. Since $L$ vanishes on the orthogonal complement,
+$\tr(\Pi L)=\tr L=2m$, and $\tr\Pi=n-k$. The trace of $L-cI$ is zero, so $\LE(G)=2\tr(L-cI)^+\ge2\tr\bigl(\Pi(L-cI)\bigr)=2\bigl(2m-c(n-k)\bigr)$. Each component with $n_i$ vertices has at least $n_i-1$ edges, so $m\ge n-k$.
+Hence $\LE(G)\ge2(2-c)(n-k)$. One vertex from each component gives an independent set, so $\tau(G)\le n-k$, and the inequality follows.
+
+For equality let $G$ be the disjoint union of $t\ge1$ copies of $K_2$ and $s$ isolated vertices. Then $c=\frac{2t}{2t+s}\le1$ and $\tau=t$. The Laplacian eigenvalues are $2$ ($t$ times) and $0$ ($t+s$ times), so $\LE=2t(2-c)=(4-2c)\tau$.
+\end{proof}
+
+\subsection{Particular classes of graphs}
+For some classes of graphs we can prove more. The precise statements are in Appendix~\ref{app:classes}, and the proofs are in Sections~\ref{app:maxdeg} and~\ref{app:classproofs} of the supplement.
+\begin{itemize}[leftmargin=1.6em]
+\item The original bound $\LE(G)\ge2\tau(G)$ is true if every component of $G$ is a split graph, or if every component has at most one cycle and none is a $5$-cycle.
+\item For cographs the best constant is exactly $\tfrac{12}7$.
+\item For planar graphs $\LE(G)\ge\tfrac32\tau(G)$, and for graphs of maximum degree $3$ $\LE(G)\ge\tfrac{11}6\tau(G)$.
+\end{itemize}
+
+\todo{The papers of Fajtlowicz, Gutman et al., So et al.\ and Abreu et al.\ are cited from other papers and from MathSciNet records. Read them. Check the
+current title of Ke's preprint. The literature search covers MathSciNet and arXiv but not zbMATH, which asks for a check that Claude may not complete.}
+
+\section{Proof of the main theorem}\label{sec:proof}
+Matrices are real and symmetric. We write $Z[S]$ for the principal submatrix of $Z$ on the index set $S$, and $Z[S,v]$
+for the part of column $v$ of $Z$ with rows in $S$. The set of neighbours of a vertex $v$ is $\Gamma(v)$, and
+$\bar\Gamma(v)=\Gamma(v)\cup\{v\}$. For symmetric
+$X$ the spectral theorem gives positive semidefinite (PSD) matrices $M=X^+$ and $N=X^-$ with $X=M-N$ and $MN=0$, and
+then $\nuc X=2\tr X^+-\tr X$. Applying this to $X=W-A$ shows that \eqref{eq:main} is equivalent to
+\begin{equation}\label{eq:plus}
+  \tr(P-A)^+\;\ge\;\tfrac23\,\tau(G)+\tfrac23\tr P\qquad\text{for every real diagonal }P=\operatorname{diag}(p_u).
+\end{equation}
+
+\begin{lemma}\label{lem:min}
+If $X=R-R'$ with $R,R'$ PSD, then $\tr X^+\le\tr R$.
+\end{lemma}
+\begin{proof}
+Let $\Pi$ be the orthogonal projector onto the range of $X^+$. Then
+$\tr X^+=\tr(\Pi X)=\tr(\Pi R)-\tr(\Pi R')\le\tr(\Pi R)\le\tr R$.
+\end{proof}
+
+\begin{lemma}\label{lem:cs}
+Let $Z$ be PSD, $v$ an index, $S$ a set of indices not containing $v$, and $z=Z[S,v]$. If $\delta>0$ and
+$\delta\ge Z_{vv}$, then $Z[S]-zz^{\mathsf T}/\delta$ is PSD.
+\end{lemma}
+\begin{proof}
+For $x$ supported on $S$, the Cauchy--Schwarz inequality for the form $Z$ gives
+$(x^{\mathsf T}z)^2=(x^{\mathsf T}Ze_v)^2\le Z_{vv}\,x^{\mathsf T}Zx\le\delta\,x^{\mathsf T}Z[S]x$.
+\end{proof}
+
+\paragraph{Set-up.} Let $X=P-A$, $M=X^+$, $N=X^-$ and $\delta_u=\max(M_{uu},N_{uu})$. Fix a vertex $v$ with $d\ge1$
+neighbours. Let $S$ be the set of non-neighbours of $v$ other than $v$ itself, and write
+\[
+ \mu=M_{vv},\quad \nu=N_{vv},\quad \delta=\delta_v,\quad \xi=M[S,v],\quad t_u=-M_{uv}\ \ (u\sim v).
+\]
+Since $M-N=X$, we have $M_{uu}-N_{uu}=p_u$, $N_{uv}=1-t_u$ for $u\sim v$, and $N[S,v]=\xi$. Also $\delta>0$, since
+otherwise the rows of $M$ and $N$ at $v$ would vanish, contradicting $X_{uv}=-1$. The entry $(MN)_{vv}=0$ reads
+\begin{equation}\label{eq:s}
+  s:=\sum_{u\sim v}t_u(1-t_u)=\mu\nu+|\xi|^2 ,
+\end{equation}
+so $s/\delta\ge\min(\mu,\nu)$ and $|\xi|^2/\delta=s/\delta-\min(\mu,\nu)$.
+
+\begin{lemma}\label{lem:delete}
+$\tr X^+\ge\tr(X[S])^+ +\sum_{u\in\bar\Gamma(v)}M_{uu}+|\xi|^2/\delta$.
+\end{lemma}
+\begin{proof}
+$X[S]=(M[S]-\xi\xi^{\mathsf T}/\delta)-(N[S]-\xi\xi^{\mathsf T}/\delta)$, and both terms are PSD by
+Lemma~\ref{lem:cs}. By Lemma~\ref{lem:min}, $\tr(X[S])^+\le\sum_{u\in S}M_{uu}-|\xi|^2/\delta$.
+\end{proof}
+
+\begin{proposition}\label{prop:local}
+If $\delta_u\ge\delta_v$ for every neighbour $u$ of $v$, then
+\[
+ T_v:=\sum_{u\in\bar\Gamma(v)}\bigl(M_{uu}-\tfrac23p_u\bigr)+\frac{|\xi|^2}{\delta}-\tfrac23d\;\ge\;0 .
+\]
+\end{proposition}
+\begin{proof}
+\emph{Step 1.} Splitting $s/\delta$ into two thirds and one third, and using $s/\delta\ge\min(\mu,\nu)$ in the last
+third,
+\[
+ \mu-\tfrac23(\mu-\nu)+\frac{|\xi|^2}{\delta}
+ \ge\tfrac13\mu+\tfrac23\nu-\tfrac23\min(\mu,\nu)+\tfrac23\frac s\delta\ge\frac\delta3+\tfrac23\frac s\delta .
+\]
+Therefore
+\begin{equation}\label{eq:step1}
+ T_v\ge\frac\delta3+\sum_{u\sim v}\Bigl[M_{uu}-\tfrac23(1+p_u)+\tfrac23\,\frac{t_u(1-t_u)}\delta\Bigr].
+\end{equation}
+
+\emph{Step 2.} By Lemma~\ref{lem:cs}, $M_{uu}\ge t_u^2/\delta$ and $N_{uu}\ge(1-t_u)^2/\delta$. As
+$\delta_u\ge\delta$, we also have $M_{uu}\ge\delta$ if $p_u\ge0$ and $M_{uu}\ge\delta+p_u$ if $p_u<0$.
+
+\emph{Step 3: neighbours with $p_u<0$.} Average the bounds $t_u^2/\delta$, $\;\delta+p_u$ and
+$p_u+(1-t_u)^2/\delta$ for $M_{uu}$. The bracket in \eqref{eq:step1} is at least
+\[
+ \frac{t_u^2+(1-t_u)^2+2t_u(1-t_u)}{3\delta}+\frac\delta3-\frac23=\frac{(\delta-1)^2}{3\delta}\ge0 .
+\]
+
+\emph{Step 4: neighbours with $p_u\ge0$.} Let $B$ be the set of these and $k=|B|$. If $k=0$ we are done, since
+$\delta/3>0$. Otherwise
+put $\Sigma=\sum_BM_{uu}$, $p=\sum_Bp_u$, $\rho=\frac1k\sum_Bt_u$ and $V=\sum_B(t_u-\rho)^2$. Then
+\begin{align*}
+ \text{(i)}\quad&\Sigma\ge k\delta, &
+ \text{(ii)}\quad&\Sigma\ge p+\frac{k(1-\rho)^2+V}\delta, &
+ \text{(iii)}\quad&\Sigma\ge\Bigl(1-\frac1k\Bigr)p+\frac{k\rho^2+V}\delta .
+\end{align*}
+The first two follow from Step~2. For (iii), let $J$ be the all-ones matrix on $B$. Then
+$\Sigma=\tr(\frac1kJM[B])+\tr((I-\frac1kJ)M[B])$. The first term is at least $k\rho^2/\delta$ by
+Lemma~\ref{lem:cs}. In the second, $M[B]=X[B]+N[B]$. The part from $X[B]$ is
+$p-\frac1k(p-2e(B))\ge(1-\frac1k)p$, where $e(B)$ is the number of edges inside $B$. The part from $N[B]$ is at least
+$V/\delta$, again by Lemma~\ref{lem:cs}.
+
+Add $\frac{k-1}{3k}$(i), $\frac{k+1}{3k}$(ii) and $\frac13$(iii). The weights sum to $1$ and $p$ gets the coefficient
+$\frac23$. Since $\sum_Bt_u(1-t_u)=k\rho(1-\rho)-V$, the part of \eqref{eq:step1} made up of $\delta/3$ and the terms
+in $B$ is at least
+\[
+ \frac{k(\delta-1)^2+(\rho-1)^2+V/k}{3\delta}\;\ge\;0 . \qedhere
+\]
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+We prove \eqref{eq:plus} by induction on the number of vertices. There is nothing to prove for the empty graph. If $u$ is isolated, then
+$M_{uu}\ge\max(p_u,0)\ge\frac23p_u$, and Lemma~\ref{lem:min} gives
+$\tr X^+\ge M_{uu}+\tr(X[V\setminus u])^+$. Deleting $u$ does not change $\tau$, so the claim follows by induction.
+
+If no vertex is isolated, choose $v$ minimising $\delta_u$ over all vertices. Lemma~\ref{lem:delete}, the induction
+hypothesis for $G[S]$ and Proposition~\ref{prop:local} give
+\[
+ \tr X^+\ge\tfrac23\bigl(\tau(G[S])+d\bigr)+\tfrac23\tr P+T_v\ge\tfrac23\bigl(\tau(G[S])+d\bigr)+\tfrac23\tr P .
+\]
+The neighbours of $v$ together with a vertex cover of $G[S]$ cover $G$, so $\tau(G)\le\tau(G[S])+d$.
+\end{proof}
+
+The method is based on the proof of Kumar and Pragada~\cite{KumarPragada} for $\nuc A$. They also delete a vertex and its neighbours, use a
+Schur complement to bound the trace norm of what is left, and argue by induction. They sum over all vertices, where we choose a vertex at which $\max(\mu_v,\nu_v)$ is smallest, and
+we have to allow for a nonzero diagonal. We do not use their theorem.
+
+\section{Counterexamples to the original conjecture}
+\begin{proposition}\label{prop:counterexample}
+Take the complete bipartite graph $K_{6,6}$ and add one edge inside each of its two parts. Join it to a $K_6$ by a single
+edge, which ends at a vertex of $K_{6,6}$ that is not on either added edge. The resulting graph $G$ is connected, has $18$
+vertices, and satisfies $\LE(G)<2\tau(G)=24$.
+\end{proposition}
+\begin{proof}
+The graph has $15+38+1=54$ edges, so its average degree is $6$. It has $\alpha=6$ and $\tau=12$. The Laplacian eigenvalues of
+$K_6$ are $0$ and $6$ (five times), and those of $K_{6,6}$ are $0$, $6$ (ten times) and $12$. Adding edges to a graph does not
+decrease any Laplacian eigenvalue, so all the eigenvalues of $G$ except the two smallest are at least $6$. The smallest is
+$0$, and the second smallest, $\mu_2$, is positive because $G$ is connected. Since $G$ has a cut vertex, $\mu_2\le1$. The deviations from the average sum to zero, so
+$\LE(G)=2\bigl((6-0)+(6-\mu_2)\bigr)=24-2\mu_2<24$.
+\end{proof}
+
+Here $\LE(G)\approx23.61$ (Figure~\ref{fig:counterexample}). The same argument applies to $K_{4,4,4}$ with one edge added in
+each part, joined to a $K_8$ by an edge that ends at a vertex which is not on an added edge. This has $20$ vertices, $\LE\approx31.66$ and $2\tau=32$, and it was the first counterexample
+that we found.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\linewidth]{figures/counterexample.pdf}
+\caption{The $18$-vertex counterexample. Left: the graph, with the bridge in black and the two added edges in red. Right:
+its Laplacian eigenvalues. Sixteen of the eighteen are at or above the average degree (those equal to it have no bar), and
+the energy is twice the total shortfall of the other two.}
+\label{fig:counterexample}
+\end{figure}
+
+Ke~\cite{Ke} published counterexamples independently on 24~December 2026, a week after we had found the
+$20$-vertex example and before we had made it public. Ke gives an infinite family of counterexamples, a family for which $\LE-2\tau$ is unbounded below, a
+$20$-vertex example built from the same two pieces but joined at a different vertex, and a $19$-vertex example for the signless Laplacian, and
+formalises all of them in Lean. Ke does not give a lower bound for the energy. By Ke's result the shortfall $2\tau-\LE$
+can be arbitrarily large, while by Corollary~\ref{cor:energies} it is at most $\tfrac23\tau$.
+
+We also searched for smaller examples by computer. A complete enumeration found no connected graph with at most $14$ vertices and $\LE<2\tau$, so
+the smallest connected counterexample for the Laplacian energy has between $15$ and $18$ vertices. Ke reports the same for $10$ vertices. The search relies on a lemma, proved
+in Section~\ref{app:search} of the supplement, by which every counterexample can be built up from a graph with $11$ vertices one vertex at a time, so that every
+step satisfies an inequality that can be tested. It started from all $1{,}018{,}997{,}864$ graphs with $11$ vertices. This is a computation in floating-point arithmetic and not a proof. The rounding error was measured, at
+most $1.6\times10^{-4}$ against a safety margin of $10^{-2}$, but not bounded. A separate AI agent repeated about a third of the first stage with a different
+algorithm, and all of the later stages for $12$ and $13$ vertices. For $14$ vertices it repeated the last stage and random samples of the two stages before it. It found the same graphs. The supplement gives the details.
+
+If we do not require the graph to be connected, then the smallest counterexample has $11$ vertices: the disjoint union of a $5$-cycle and three copies of $K_2$ has
+$\LE=\tfrac{82}{11}+2\sqrt5\approx11.93$ and $2\tau=12$. For the signless Laplacian energy we checked, also in floating-point arithmetic, that $\QE\ge2\tau$ for
+every connected graph with at most $10$ vertices.
+
+The bound $\QE\ge2\tau$ fails for much smaller graphs. The disjoint
+union of $K_3$ and $K_2$ has $\QE=\tfrac{28}5$ and $2\tau=6$, and the disjoint union of $K_4$ and two copies of $K_2$ has
+$\QE=8=\tfrac85\tau$. There is also a connected graph with $13$ vertices and $21$ edges for which $\QE\approx17.859$ and
+$2\tau=18$. It is made of a $K_5$ on the vertices $3,4,7,8,12$, the edge joining $2$ and $12$, and the edges
+\[
+ \{0,6\},\{0,9\},\{0,10\},\{1,5\},\{1,6\},\{2,10\},\{2,11\},\{5,9\},\{5,10\},\{9,11\}.
+\]
+These examples have been checked in Lean. (For the energies of the two connected graphs, Lean proves the bounds $31.7$ and $17.9$.) Together with the floating-point search above, this shows that the smallest connected
+counterexample for the signless Laplacian energy has between $11$ and $13$ vertices.
+
+\section{Other matrices}
+The method also gives information about matrices other than $A$. The results in this section are also proved in Lean.
+
+Theorem~\ref{thm:main} applies directly to graphs with loops. If $\sigma$ of the $n$ vertices have a loop, and $J$ is the diagonal matrix with entry $1$ at these vertices and $0$ elsewhere, then
+Gutman et al.~\cite{GutmanLoops} define the energy of the graph as $\nuc{A+J-\frac\sigma nI}$. For $W=\frac\sigma nI-J$ we have $\tr W=0$, so this energy is at least $\tfrac43\tau(G)$ for every set of loops. We do not know whether $\tfrac43$ is the best constant here.
+
+A \emph{fractional vertex cover} gives each vertex a weight between $0$ and $1$ so that the two ends of every edge have
+total weight at least $1$, and $\tau_f(G)$ is the smallest possible sum of the weights.
+
+\begin{proposition}\label{prop:fractional}
+If $G$ has an edge, then $\nuc{A-W}\ge2\tau_f(G)\ge\tau(G)+1$ for every real diagonal $W$.
+\end{proposition}
+\begin{proof}
+Let $B$ be the bipartite double cover of $G$. It has two vertices $v'$ and $v''$ for every vertex $v$ of $G$, and $u'$ is joined to $v''$ whenever $uv$ is an edge of $G$. By K\"onig's theorem $B$ has a vertex cover $C$ and a
+matching $M$ with $|C|=|M|$. Let $x_v=\tfrac12|C\cap\{v',v''\}|$. This is a fractional vertex cover of $G$ with values $0,\tfrac12,1$ and total weight $\tfrac12|C|$. For any fractional vertex cover $y$, the sum of $y_u+y_v$ over the edges $u'v''$ of $M$ is
+at least $|M|$ and at most $2\sum_vy_v$. Hence $x$ is optimal and $|M|=2\tau_f(G)$. Let $U$ be the matrix with $U_{uv}=1$ if $u'v''\in M$ and $U_{uv}=0$ otherwise. It has at most one $1$ in each row and in each column, so its operator norm is at most $1$, and its diagonal is
+zero. Therefore $\nuc{A-W}\ge\tr(U^{\mathsf T}(A-W))=\tr(U^{\mathsf T}A)=|M|=2\tau_f(G)$.
+
+For the second inequality let $a$ and $b$ be the numbers of ones and halves among the $x_v$, so that
+$2\tau_f=2a+b$. If $b=0$ then $\tau\le a$ and $a\ge1$. If $b\ge1$, the vertices with nonzero values still cover $G$ when we
+leave out one vertex of value $\tfrac12$, because its neighbours all have nonzero values, and so $\tau\le a+b-1$.
+\end{proof}
+
+If the vertex cover number equals the matching number, as it does for bipartite graphs, then $\tau_f=\tau$ and we get
+$\nuc{A-W}\ge2\tau$ for every $W$. The original conjecture therefore holds for all such graphs.
+
+The proof of Theorem~\ref{thm:main} also works if $A$ is replaced by a Hermitian matrix $H$ that has entries of modulus $1$
+on the edges and zeros elsewhere, provided that $\operatorname{Re}(H_{uv}H_{vw}H_{wu})\ge0$ for every triangle $uvw$. The
+condition is only used in bound (iii). It holds for the matrix $H=iS$ of an oriented graph with skew-symmetric adjacency
+matrix $S$, where these products are $\pm i$. The condition cannot be dropped. For signed graphs, the matrix
+$H=-A(K_4)$ with $W=I$ has $\nuc{H-W}=4$, whereas \eqref{eq:main} would require $\tfrac{16}3$.
+
+\section{What Lean checks}\label{sec:lean}
+Every theorem, proposition and corollary in this paper has been proved in Lean, with one exception: Mathlib does not define planar graphs, so Lean proves the statements about them for all graphs with at most
+$2n$ edges (outerplanar graphs, and planar graphs without triangles) or $3n$ edges (planar graphs). These include the classes in question, as explained in the proof of Corollary~\ref{cor:classes} and after Theorem~\ref{thm:classes}. The numerical searches and experiments that we mention are not proofs, and they are not in Lean. Where the text gives the energy of an example as a decimal, Lean proves an upper bound for it. For the chordal example and the connected example with $1064$ vertices Lean proves only upper bounds for the energy. Section~\ref{app:classproofs} of the supplement also proves a lower bound for the first. That the ratio of the second is larger than $\tfrac85$ comes from a separate computation.
+Appendix~\ref{app:lean} lists the theorems.
+
+The files use Lean~4.36.0 and Mathlib, contain no \texttt{sorry}, and depend only on Lean's three standard axioms. The Laplacian, the independence number, the eigenvalues, and the notions of bipartite, triangle-free, complete multipartite and connected
+graphs are Mathlib's own definitions. The files define the signless Laplacian, the two energies, the fractional vertex cover number, the constant $\lambda_2$, split, chordal and trivially perfect graphs, cographs, graphs with at most one cycle in each component, and every
+explicit graph. The graphs with $27$ and $112$ vertices are defined by the lines on a cubic surface and by the points of a quadric over the field with three elements. Lean proves the properties of these graphs that we use, but not that they come from generalised quadrangles.
+The energies are defined as sums of $|\mu_i-c|$ over the eigenvalues, and $\tau$ as $n-\alpha$. A separate file proves that $n-\alpha$ is the vertex cover number.
+
+Several of the theorems need an inequality for an edge that is checked on many boxes. Lean's kernel does these calculations, without trusting any other program. For Theorem~\ref{thm:universal} there are $7658$ boxes, for Theorem~\ref{thm:fractional} $47949$ and $54290$ more for the constants $\tfrac{41}{25}$ and $\tfrac32$ after it, for Theorem~\ref{thm:small}
+$66322$, and for Theorem~\ref{thm:classes}~(d) $80508$. Most of these are the certificates in the repository. Those for Theorem~\ref{thm:fractional} are rounded versions, so that Lean gives a second proof of the inequality there. The Lean proof of Theorem~\ref{thm:limit} uses no computer calculation. It is the
+proof in Appendix~\ref{app:limit}. The Lean statement says that $c_0$ exists and does not give a value. Checking all the files takes between three and four hours on one processor core.
+
+Lean guarantees that the proofs are correct, but a reader still has to check that the statements, and the definitions they use, say what we claim. AI agents have compared them with this paper in three rounds, on 31~December 2026 and 1~January 2027. The third round was a short check of the files that were added last. In each round two agents, which used different models and did not
+see each other's work, wrote independent reports. They found one statement that was slightly weaker than our claim, because it did not contain the value $\tau=12$ in Proposition~\ref{prop:counterexample}, and we added it. They also found several sentences in this paper that claimed more than the Lean files proved at the time, and we corrected them.
+Both agents of the first round and one agent of the later rounds restated the theorems with their own definitions and let Lean derive these versions from ours. The reports are in the repository.
+Lean cannot tell us whether the results are new.
+
+\section{Open questions}\label{sec:questions}
+\begin{question}
+What is the largest constant $\lambda^*$ with $\LE(G)\ge\lambda^*\tau(G)$ for every graph? We know
+$\tfrac{28}{19}\le\lambda^*\le\tfrac85$, and by Theorem~\ref{thm:fractional} a graph with $\LE(G)<\tfrac85\tau(G)$ cannot have an average degree whose fractional part is between $\tfrac9{32}$ and $\tfrac12$. By
+Theorem~\ref{thm:small} its average degree is larger than $5.9$ and not in the intervals listed there.
+\end{question}
+
+\begin{question}
+Is $\lambda^*=\tfrac85$? We conjecture that it is. In that case every graph $H$ with $n$ vertices, $m$ edges and Laplacian
+eigenvalues $\mu_i$
+must satisfy
+\[
+  \sum_i|\mu_i-9|\;\ge\;\tfrac85\,\tau(H)+\tfrac{19}{45}\,(2m-9n).
+\]
+A single graph for which this fails would show that $\lambda^*<\tfrac85$. We tested the inequality on $2703$ graphs and it
+held for all of them. We also tested pairs made from a complete graph and a strongly regular graph, for all feasible parameters up to $1300$ vertices, and found no ratio below $\tfrac85$. This was a computation in floating-point arithmetic, for a finite set of average degrees for each pair. It used a lower bound for $\alpha$ that depends only on the parameters, except in ten cases in which this bound is not sufficient. We treated these separately. For the parameters $(112,30,2,10)$ and $(162,56,10,24)$ we used the value of $\alpha$ for the known graph, which is the only one with these parameters~\cite{CGS,DixmierZara}. Apart from the graph of Proposition~\ref{prop:eightfifths}, the closest ratio was $\tfrac{21}{13}\approx1.615$.
+\end{question}
+
+We also searched for a graph with
+ratio below $\tfrac85$ by simulated annealing, on up to $42$ vertices in general and up to $63$ vertices for graphs with
+certain symmetries. The smallest ratio was $\tfrac85$, and the only graph that gave it was that of
+Proposition~\ref{prop:eightfifths}.
+
+Section~\ref{app:regular} of the supplement treats the case where every component of $G$ is regular. We prove there an inequality for the eigenvalues of a regular graph, which contains a theorem of Balla~\cite{Balla} and is an equality for the collinearity graph of $GQ(2,4)$, and we use it to restrict the possible counterexamples of this kind.
+
+\begin{question}\label{q:bonus}
+Is it true that, for every graph with $n$ vertices and every real diagonal matrix $P$,
+\[
+  \tr(P-A)^+\;\ge\;\tfrac65\,\tau(G)+\tfrac45\,\tr P-\tfrac25\,n\,?
+\]
+Equality holds for $K_2$ and for the collinearity graph of $GQ(2,4)$, both with $P=I$. We tested the inequality numerically on all connected graphs with
+at most $9$ vertices, and on strongly regular graphs and their subgraphs, and found no counterexample. It would not
+imply that $\lambda^*=\tfrac85$, but it would restrict the possible counterexamples further. For $P=I$ we can prove the following inequality, which is weaker if $\alpha(G)<\tfrac n2$ (for $\alpha(G)\ge\tfrac n2$ both are trivial, because the left side is at least $n$):
+$\tr(I-A)^+\ge\tfrac32n-\alpha(G)$, which says that $\sum_i\max(\lambda_i-1,0)\ge\tfrac n2-\alpha(G)$ for the eigenvalues $\lambda_i$ of $A$. The proof is in Section~\ref{app:bonus} of the supplement, and it has been checked in Lean.
+\end{question}
+
+\begin{question}
+What is the best constant for graphs of a given average degree? Proposition~\ref{prop:low} answers this for average degree at most $1$. Theorem~\ref{thm:bounded} gives a lower bound for average
+degree at most $6.90$, and by Theorem~\ref{thm:limit} the best constant for graphs of average degree at least $c$ tends to $\tfrac{12}7$ when $c$ tends to infinity.
+\end{question}
+
+\begin{question}
+Is the best constant for the Laplacian energy the same for connected graphs? If components are joined by the smallest
+possible number of edges, the energy increases by at most $4$ for each edge added. This is because a new edge adds a matrix of trace norm $2$ to $L$ and changes the average degree by $\tfrac2n$.
+There is also a connected graph on $1064$ vertices with $\LE<1.641\,\tau$, which is slightly above $\tfrac85\tau$. It is made of three copies of the
+collinearity graph of $GQ(3,9)$ and $26$ copies of $K_{28}$, where the $28$ vertices of one copy of $K_{28}$ are joined, by one edge each, to the $28$ other components.
+\end{question}
+To see this, let $L_0$ be the Laplacian matrix before the $28$ edges are added. The collinearity graph of $GQ(3,9)$ is $30$-regular on $112$ vertices, with $\alpha=16$ and Laplacian eigenvalues $0$, $28$ and $40$. Hence the average degree of the new graph is exactly $28$. All eigenvalues of $L_0$ are at least $28$ except for the
+eigenvalue $0$, which occurs once for each of the $29$ components. Since $L-L_0$ is PSD, $\LE=2\tr(28I-L)^+\le2\tr(28I-L_0)^+=2\cdot29\cdot28=1624$. Also $\tau\ge1064-3\cdot16-26=990$.
+
+\begin{question}
+What are the smallest connected counterexamples to $\LE\ge2\tau$ and to $\QE\ge2\tau$? In the second case, is there one
+with fewer than $13$ vertices?
+\end{question}
+
+\begin{question}
+What is the best constant for the signless Laplacian energy? It is at least $\tfrac43$, and it is smaller than
+$\tfrac85$: the disjoint union of $13$ copies of the collinearity graph of $GQ(2,4)$ and $27$ copies of $K_{13}$ has
+$\QE=\tfrac{312}{199}\tau\approx1.568\,\tau$.
+\end{question}
+
+\begin{question}
+Which graphs satisfy $\LE(G)\ge2\tau(G)$? It holds for regular graphs, by the theorem of Kumar and Pragada, and for graphs
+whose vertex cover number equals their matching number. Theorem~\ref{thm:classes} gives more classes. It fails for some cographs and for some chordal graphs.
+\end{question}
+
+\todo{The experiments with $2703$ graphs and with strongly regular graphs in Question 2 have not been reviewed. See
+\texttt{notes/exact-constant.md}.}
+
+\section{How the result was developed}\label{sec:dev}
+This is an outline of the working conversations, which are not published. The repository contains the proofs, the review reports and the notes of the agents. The events before 29~December, the requests of the author and some details of the later work cannot be checked from the repository. Dates without a year are in December 2026.
+\begin{itemize}[leftmargin=1.4em]
+\item The author asked Claude to solve a major open problem in mathematics. Claude replied that it could not, and offered to look for a smaller one. After two false starts it chose
+entry~40 of Cazenave's list.
+\item By 17~December an agent had found the $20$-vertex counterexample, which we checked in Lean on the same day. Another agent and Google's Gemini compared the Lean statement with the conjecture. That night an agent proved $\LE\ge\frac{12}{11}\tau$ and proposed the statement
+that is now Theorem~\ref{thm:main}. On 18~December we worked on that statement without a complete proof, and then stopped for eleven days.
+\item On 24~December Ke published independent counterexamples. We found them on 29~December, when we searched the literature again before posting our own.
+\item On 29~December an agent proved Theorem~\ref{thm:main}, using a computer calculation for some small cases. A second agent refereed the proof and replaced it with the shorter
+proof in Section~\ref{sec:proof}, which Claude formalised in Lean.
+\item Over the following night and day, agents improved the constant for the Laplacian energy to $\tfrac75$, to $\tfrac{36}{25}$ and then to $\tfrac{28}{19}$. A first attempt at $1.44$ was withdrawn because of a mistake
+in the cost of lost edges.
+\item On 30~December Claude Fable~5.2 read all the notes and proposed four plans, one of which led to Theorem~\ref{thm:limit}. The author then asked for results on
+particular classes of graphs, which are in Appendix~\ref{app:classes}.
+\item That evening the author asked for a literature search for methods from other fields that might reach the constant $\tfrac85$. One agent tested a stronger conjecture that came out of it, which
+was false. While working out why, it found Theorem~\ref{thm:fractional}. Another
+followed an idea from work on random eigenvectors. Harangi and Vir\'ag~\cite{HarangiVirag} obtained large independent sets in transitive graphs as the vertices at which a Gaussian vector is larger than at all neighbours. Together with an argument of Mulgund~\cite{Mulgund}, this gave a first version of
+Theorem~\ref{thm:small}, for average degree at most $5.65$.
+\item On the same day an agent compared every result with the literature. It found that an earlier draft of this paper did not give Kumar and Pragada enough credit for the
+method, and it advised us to move most of the smaller results out of the main text. We have done both.
+\item In the night to 31~December an agent proved Theorems~\ref{thm:universal} and~\ref{thm:fractional} in Lean, together with the examples with $18$ and $54$ vertices and the sharpness of Theorem~\ref{thm:main}. It found no error in the
+written proofs. In the morning of 31~December the same agent proved Theorem~\ref{thm:limit} in Lean and simplified the argument while doing so. It also proved Theorem~\ref{thm:bounded} in Lean.
+\item The author then asked for every result in the paper to be proved in Lean. The first proof of Theorem~\ref{thm:small} was not suitable for this. While the agent looked for a simpler one, it noticed that an elementary argument might cover
+more. A second agent developed this into the present proof, which covers longer intervals. During the same work the proofs of Proposition~\ref{prop:fractional}, Theorem~\ref{thm:limit} and several parts of Theorem~\ref{thm:classes} became shorter. The Lean proofs were finished on 1~January 2027.
+\item On 1~January 2027 three agents wrote the proofs that were until then only in the repository as appendices, and two other agents refereed the new text. Google's Gemini Neon then reviewed the full draft. After that we moved these appendices into the supplement.
+\end{itemize}
+At each stage the author chose what to work on next. Most runs had a time limit until the evening of 29~December, when the author removed the limits because he suspected that they were making the agents stop early.
+
+Each agent was given a written brief, which set out the goal, what was already known, which approaches had failed, and the report it had to produce. We asked for every report to separate proofs from
+numerical evidence. When a report contained a new proof, we gave it to a different agent to review, without the reasoning that had led to it. In the results that we kept, the reviews found one false step and one step without a proof, both in the first proofs of the results in Appendix~\ref{app:classes}. The second was found only when a different model reviewed the same proofs again. They also found two places in Appendix~\ref{app:limit} where the text needed a further argument.
+
+We did not use a repository until 29~December. Files made in one chat could not be opened in another, so on that day we had to recover the earlier proofs from the text of the first
+conversation. The repository now contains the Lean project, this paper, the proofs and certificates, reports from the agents, and an interactive page that explains the results. It is available at\\
+\url{https://github.com/StephWilleniams/LaplacianEnergyTheorems}.
+
+
+
+\begin{prompts}[Optional additions from Steve]
+\item What would you set up differently next time: a repo from day one, a planning file, fixed review stages?
+\item When did you feel in control of the project, and when did you not?
+\end{prompts}
+
+\section{\mine{The state of research}}
+\begin{minetext}
+\todo[Steve]{Your text goes here, inside this environment.}
+\end{minetext}
+\begin{prompts}[Prompts for Steve: opinion, about one page]
+\item Your one-sentence position. If a reader remembers one thing, what should it be?
+\item You are an applied mathematician who got a theorem in a field you do not work in. Is that good for mathematics?
+\item Answers now arrive before understanding. What was lost here, and what was gained?
+\item ``Math 1.0'' and ``Math 2.0'' are Tao's terms (thread of 6 October 2026). Which part do you agree with, and where do
+you differ? Read the whole thread and his ICM essay first.
+\item Tao argues that authors should be able to give a clear expert talk on a result before publishing it. Could you?
+Should this paper exist by that standard? Answer it directly.
+\item What should journals, repositories and hiring committees do with work like this?
+\item What does this change for early-career researchers, including you?
+\end{prompts}
+\todo{Tao sources to read before citing: \emph{Mathematics in the age of AI} (arXiv:2608.16753); his posts of
+2 September and 6 October 2026. Claude has only seen summaries of the essay and the 2 September post, and only the
+first part of the 6 October thread.}
+
+\section{\mine{Author reflections}}
+\begin{minetext}
+\todo[Steve]{Your text goes here, inside this environment.}
+\end{minetext}
+\begin{prompts}[Prompts for Steve: first person, two to four short paragraphs]
+\item \textbf{Background.} Your field, and how far it is from spectral graph theory.
+\item \textbf{The path.} What did you ask for first, and why? What did you expect to happen?
+\item \textbf{What you can vouch for.} Which steps of Section~\ref{sec:proof} have you followed yourself? Where do you
+rely on Lean, and where on AI review?
+\item \textbf{Choosing a machine-made problem.} You were worried about taking problems from people. This one came from a
+list of automatically generated conjectures. Then you found out that Ke had been working on it too. How did that feel,
+and what does it do to the argument? We do not know when Ke started, only that the work appeared on 24~December.
+\item \textbf{Unequal access.} The strongest model costs twice as much per token as the next one, and it used up your
+weekly limit partway through. Who can and cannot do this kind of work?
+\item \textbf{Surprise.} What surprised you most? Was anything uncomfortable about putting your name on it?
+\end{prompts}
+
+\section{Use of AI}
+Claude produced the theorem, its proof, the counterexample, the Lean code, the figures and the first draft of all the
+text in black. We used Claude Fable~5.2 to find the counterexample, the first proof of Theorem~\ref{thm:main} and the first
+improvement on $\tfrac43$, and Claude Opus to review most of the proofs, find the short proof, prove Theorems~\ref{thm:universal}, \ref{thm:fractional}, \ref{thm:small}, \ref{thm:bounded}, \ref{thm:maxdeg}, \ref{thm:classes} and~\ref{thm:limit}, and write
+the Lean files. Claude Fable~5.2 also refereed Theorem~\ref{thm:universal}, the results of Appendix~\ref{app:classes} and the present proof of Theorem~\ref{thm:small}, and did one of the two audits of the Lean statements in each round. From 29~December on, the Opus model was Claude Opus~5.6. Google's Gemini reviewed the statement of our first
+counterexample in Lean. The supplement was written by three agents running Claude Opus~5.6 and refereed by two others. All reviews were carried out by separate AI agents, and no human expert has reviewed the proofs. The author directed the work and takes responsibility for the
+paper.
+
+We did not record usage throughout the project. Some of the runs on 29~December reported their totals. These were about
+$263{,}000$ tokens for the first proof of Theorem~\ref{thm:main}, $166{,}000$ for the review that found the short proof,
+and $674{,}000$ for the proof of $\LE\ge\tfrac75\tau$. On 30~December the proof of Theorem~\ref{thm:universal} took about $437{,}000$ tokens and its
+review $214{,}000$. These numbers come from the conversations and are not recorded in the repository.
+
+
+After the first full draft, Google's Gemini Neon reviewed the paper and the repository. It checked the proof of Theorem~\ref{thm:main}, read the main Lean files without compiling them, and ran one of the certificate checkers and the calculations of the companion page. It found no error in the proofs.
+It asked for a more careful account of the test with strongly regular graphs in Section~\ref{sec:questions}, and it suggested that we include Proposition~\ref{prop:low}, which was in our notes. One of its remarks was wrong: it said that the uniqueness of the strongly regular graph with parameters $(112,30,2,10)$ is an open problem.
+Its report and our answers are in the repository.
+
+
+\appendix
+\section{The equality case}\label{app:equality}
+We prove Proposition~\ref{prop:equality}, using the notation of Section~\ref{sec:proof}. Equality in \eqref{eq:main} is the
+same as equality in \eqref{eq:plus} with $P=W$. For $K_2$ with $P=I$, the matrix $I-A$ has eigenvalues $0$ and $2$, and both
+sides of \eqref{eq:plus} equal $2$. For $K_1$ with $P=0$ both sides are $0$. Both sides are additive over components, so
+equality holds in all the cases listed.
+
+For the converse we use induction on the number of vertices. Suppose that equality holds for $(G,P)$. If $u$ is an isolated
+vertex, then every inequality in the proof of Theorem~\ref{thm:main} for this case is an equality. In particular
+$\max(p_u,0)=\tfrac23p_u$, so $p_u=0$, and equality holds for $G-u$, to which we apply induction. Now suppose that no vertex
+is isolated, and let $v$ minimise $\delta_u$ over all vertices. Then $T_v=0$ and equality holds for $G[S]$.
+
+\emph{The set $B$ is not empty, $\delta=1$, and $t_u=1$ for $u\in B$.} If $B$ were empty, Steps 1 and 3 would give
+$T_v\ge\delta/3>0$. By Step 4, $T_v\ge\bigl(k(\delta-1)^2+(\rho-1)^2+V/k\bigr)/(3\delta)$, so $\delta=\rho=1$ and $V=0$. Every
+inequality that was used with positive weight must also be an equality.
+
+\emph{The set $B$ has one element.} The weights of (ii) and (iii) are positive, so $\Sigma=p$ and $\Sigma=(1-\frac1k)p+k$,
+which give $p=k^2$. If $k\ge2$, the weight of (i) is positive too, so $\Sigma=k$ and $k=k^2$, a contradiction. Hence $B=\{u\}$
+with $M_{uu}=p_u=1$ and $N_{uu}=0$.
+
+\emph{Neighbours $w$ with $p_w<0$.} The three bounds averaged in Step 3 are all equalities, so
+$M_{ww}=t_w^2=1+p_w=p_w+(1-t_w)^2$. The last equality gives $t_w\in\{0,2\}$, and $t_w=2$ would give $p_w=3$. Hence $t_w=0$.
+
+\emph{The vertex $v$.} All neighbours have $t\in\{0,1\}$, so $s=0$, and \eqref{eq:s} gives $\xi=0$ and $\mu\nu=0$. The last
+inequality in Step 1 is strict if $\nu>\mu$, so $\nu\le\mu$, and therefore $\mu=\delta=1$, $\nu=0$ and $p_v=1$. Since $N$ is
+PSD and $N_{vv}=0$, row $v$ of $N$ is zero. A neighbour $w$ with $p_w<0$ would have $N_{wv}=1-t_w=1$, so there are none, and
+$u$ is the only neighbour of $v$.
+
+\emph{The pair $\{u,v\}$ is a component.} We have $M_{uu}=M_{vv}=1$ and $M_{uv}=-1$, so $y=e_u+e_v$ satisfies
+$y^{\mathsf T}My=0$ and hence $My=0$. For $x\in S$ this gives $M_{xu}=-M_{xv}=-\xi_x=0$. Also $N_{xu}=0$, because $N$ is PSD
+and $N_{uu}=0$. Hence $X_{xu}=0$ and $x$ is not adjacent to $u$. So $\{u,v\}$ is a component $K_2$ with $p_u=p_v=1$, and we
+apply induction to $G[S]$. \qed
+
+\input{limit-proof}
+
+\section{Graphs of small degree and particular classes}\label{app:classes}
+This appendix states our results for graphs of small degree and for particular classes of graphs. The proofs are in Sections~\ref{app:bounded}, \ref{app:maxdeg} and~\ref{app:classproofs} of the supplement. The results have been checked in Lean, except for the bounds on the number of edges of a planar graph.
+
+The bound for all graphs can be improved when the average degree is small.
+
+\begin{theorem}\label{thm:bounded}
+For every graph whose average degree is at most the value $c$ in the table below, $\LE(G)\ge\lambda\,\tau(G)$ with the constant
+$\lambda$ given there.
+\end{theorem}
+\begin{center}
+\small
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+$c$ & 3.59 & 4.77 & 5.86 & 6.90\\
+$\lambda$ & $\frac{12}{7}$ & $\frac85$ & $\frac{20}{13}$ & $\frac32$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The constants are $\frac{4n}{3n-2}$ for $n=3,4,5,6$. The proof uses an earlier version of the method of Theorem~\ref{thm:universal} without the penalty. Here $c$ is a fixed number for each constant, so there is one variable fewer. It needs at most $922$ boxes for each constant in the table.
+A separate AI agent refereed the proof, found no gap and checked all of the boxes with its own program.
+
+The theorem applies to several familiar classes of graphs, because their average degree is bounded.
+
+\begin{corollary}\label{cor:classes}
+The inequality $\LE(G)\ge\lambda\,\tau(G)$ holds with
+\begin{enumerate}[leftmargin=1.8em,label=(\alph*)]
+\item $\lambda=\tfrac85$ if $G$ is outerplanar;
+\item $\lambda=\tfrac32$ if $G$ is planar.
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+If $G$ has at most two vertices, its average degree is at most $1$, and the table applies. So let $n\ge3$. A planar graph with $n\ge3$ vertices has at most $3n-6$ edges~\cite[Corollary~4.2.10]{Diestel}, so the average degree is less than $6$ in (b). If $G$ is outerplanar, we add a vertex and join it to all the others.
+The new graph is planar and has $n+1$ vertices and $m+n$ edges, so $m+n\le3(n+1)-6$. Hence $m\le2n-3$, and the average degree is less than $4$. The constants for these values are in the table.
+\end{proof}
+Lean proves the two bounds for all graphs with at most $2n$ and at most $3n$ edges. It does not prove the bounds on the number of edges, because Mathlib does not define planar graphs.
+
+When every vertex has small degree we can improve the constants further.
+
+\begin{theorem}\label{thm:maxdeg}
+Let $G$ be a graph with at least one edge and maximum degree at most $\Delta$.
+\begin{enumerate}[leftmargin=1.8em,label=(\alph*)]
+\item If $\Delta=2$, then $\LE(G)>\lambda_2\,\tau(G)$ with $\lambda_2=\frac{43\sqrt5-15}{41}\approx1.9793$, and this constant is best possible.
+\item If $\Delta=3$, then $\LE(G)\ge\tfrac{11}6\,\tau(G)$.
+\item If $\Delta=4$, then $\LE(G)\ge\tfrac{12}7\,\tau(G)$, and $\LE(G)\ge\tfrac74\,\tau(G)$ unless the average degree is between $2.93$ and $3.05$.
+\end{enumerate}
+\end{theorem}
+Part (a) uses a small finite check, and the constant is
+approached by disjoint unions of copies of $C_5$ and $K_2$. Parts (b) and (c) use the method of Theorem~\ref{thm:bounded} and a similar computer check. A separate AI agent refereed the proofs of (b) and (c) and an earlier proof of (a), and checked the boxes with its own program. Part (c) includes the graphs of carbon skeletons of
+molecules, for which graph energy was first studied.
+
+We conjecture that the best constants for $\Delta=3$ and $\Delta=4$ are $16\sqrt{15}-60\approx1.9677$ and $\tfrac{15}8$. Disjoint unions of copies of $K_3$ and of the Wagner graph, which is the M\"obius ladder on $8$ vertices,
+have ratios below $16\sqrt{15}-60+\varepsilon$ for every $\varepsilon>0$. The second is the ratio
+for four copies of $K_3$ and one copy of the circulant graph $C_{12}(2,3)$. We tested both numerically for all graphs whose components have
+at most $16$ vertices (for $\Delta=3$) or $12$ vertices (for $\Delta=4$).
+
+We do not know the best constant for each average degree. For average degree at most $4$, the smallest ratio we have found is $\tfrac{40}{23}\approx1.739$,
+for the disjoint union of the Clebsch graph and four copies of $K_4$.
+
+For some classes of graphs the original conjecture is true, or the best constant is known.
+
+\begin{theorem}\label{thm:classes}
+Let $G$ be a graph with at least one edge.
+\begin{enumerate}[leftmargin=1.8em,label=(\alph*)]
+\item If every component of $G$ is a split graph, a trivially perfect graph or a complete multipartite graph, then $\LE(G)\ge2\tau(G)$.
+\item If every component of $G$ has at most one cycle, then $\LE(G)>\lambda_2\,\tau(G)$, with $\lambda_2$ as in Theorem~\ref{thm:maxdeg}, and
+this constant is best possible. If in addition no component is a $5$-cycle, then $\LE(G)\ge2\tau(G)$.
+\item If $G$ is a cograph, then $\LE(G)\ge\tfrac{12}7\,\tau(G)$, and this constant is best possible.
+\item If $G$ is triangle-free, then $\LE(G)\ge\tfrac85\,\tau(G)$ and $\QE(G)\ge\tfrac85\,\tau(G)$. If its average degree is also at most~$4$, then
+$\LE(G)\ge\tfrac{12}7\,\tau(G)$. This includes all planar triangle-free graphs.
+\item If $G$ is connected with $n$ vertices and $n-1+g$ edges, where $g\ge1$ and $n\ge255g$, then $\LE(G)>2\tau(G)$.
+\end{enumerate}
+\end{theorem}
+A split graph is one whose vertices can be divided into a clique and an independent set. A cograph is a graph that has no induced path on four
+vertices, and it is trivially perfect if it also has no induced $4$-cycle. In (d), a planar triangle-free graph with $n\ge3$ vertices has at most $2n-4$ edges. To see this we may assume that the graph is connected, because an edge between two components creates no triangle and can be added in the plane. A tree has $n-1\le2n-4$ edges. Otherwise the boundary of every face contains a cycle, which has at least four edges, and every edge is on the boundary of at most two faces. So the number $f$ of faces satisfies $4f\le2m$, and Euler's formula $n-m+f=2$~\cite[Theorem~4.2.9]{Diestel} gives $m\le2n-4$. Part (d) relies on a computer
+check like that of Theorem~\ref{thm:bounded}, and part (b) on a small finite check. The other parts are by hand. A separate AI agent refereed our first proofs. It found a mistake in the proof of (e) and repaired it, and it checked the certificates for (d) with its own program. A second referee, which was a different model, found a step without proof in a lemma behind (b), and supplied the argument. The proofs of (a), (b) and (e) in Section~\ref{app:classproofs} of the supplement are different and shorter. They were found during the work in Lean, and they are the ones that Lean has checked. For the ordinary graph energy,
+Samanta~\cite{SamantaCover} proved the bound $2\tau$ for bipartite graphs, split graphs and some other classes.
+
+Part (a) does not extend to chordal graphs, although split graphs and trivially perfect graphs are both chordal. Replace the vertices of a path on five
+vertices by cliques of sizes $900$, $1140$, $13$, $1140$ and $900$, and join consecutive cliques completely. Then $500$ copies of the
+resulting graph together with $48139$ copies of $K_{2000}$ form a chordal graph with average degree $2000$, $\tau=98274861$ and
+$\LE\approx2\tau-966.3$. The ratio is smaller than $2$ by about $10^{-5}$.
+
+
+\section{The theorems in Lean}\label{app:lean}
+The table lists the main Lean theorems. The file \texttt{lean/COVERAGE.md} in the repository lists every claim of the paper.
+\begin{center}
+\small
+\footnotesize\setlength{\tabcolsep}{2.8pt}
+\begin{tabular}{@{}ll>{\raggedright\arraybackslash}p{4.6cm}@{}}
+\toprule
+File & Lean name & Statement\\
+\midrule
+\texttt{FourThirds} & \texttt{traceNorm\_ge} & Theorem~\ref{thm:main}, for every real diagonal $W$\\
+ & \texttt{lapEnergy\_ge} & $\LE(G)\ge\frac43(n-\alpha(G))$\\
+ & \texttt{signlessEnergy\_ge} & $\QE(G)\ge\frac43(n-\alpha(G))$\\
+\texttt{Equality} & \texttt{lapEnergy\_gt}, \texttt{signlessEnergy\_gt} & Corollary~\ref{cor:energies}, strict inequalities\\
+ & \texttt{traceNorm\_eq\_iff} & Proposition~\ref{prop:equality}\\
+\midrule
+\texttt{Sharp} & \texttt{sharp\_iff} & Proposition~\ref{prop:sharp}, the pairs $(\lambda,\kappa)$\\
+ & \texttt{sharp\_trace\_zero} & Proposition~\ref{prop:sharp}, trace zero\\
+\texttt{Graph18} & \texttt{graph18\_counterexample} & Proposition~\ref{prop:counterexample}\\
+\texttt{Examples1} & \texttt{graph18\_indepNum\_eq} & $\alpha=6$ for the graph in Proposition~\ref{prop:counterexample}\\
+ & \texttt{graph54\_values} & Proposition~\ref{prop:eightfifths}\\
+ & \texttt{condition\_nine} & the condition in Question~2\\
+\texttt{Examples2} & \texttt{graph20\_counterexample} & the connected graph with $20$ vertices, $\LE<2\tau$\\
+ & \texttt{graph13\_counterexample} & the connected graph with $13$ vertices, $\QE<2\tau$\\
+\midrule
+\texttt{Universal} & \texttt{lapEnergy\_ge\_universal} & Theorem~\ref{thm:universal}\\
+\texttt{Fractional} & \texttt{lapEnergy\_ge\_of\_fract} & Theorem~\ref{thm:fractional}, for $\LE$\\
+ & \texttt{signlessEnergy\_ge\_of\_fract} & Theorem~\ref{thm:fractional}, for $\QE$\\
+\texttt{FractionalConst} & \texttt{lapEnergy\_ge\_41\_25\_of\_fract} & the constant $\frac{41}{25}$ after Theorem~\ref{thm:fractional}\\
+ & \texttt{lapEnergy\_ge\_3\_2\_of\_fract} & the constant $\frac32$ after Theorem~\ref{thm:fractional}\\
+\midrule
+\texttt{Limit} & \texttt{limit\_lap}, \texttt{limit\_signless} & Theorem~\ref{thm:limit}, the two inequalities\\
+\texttt{LimitSharp} & \texttt{limit\_sharp\_lap}, \texttt{limit\_sharp\_signless} & Theorem~\ref{thm:limit}, $\frac{12}7$ is best possible\\
+\texttt{BaseLemma2} & \texttt{lemmaB} & Lemma~\ref{lem:base}\\
+\texttt{BaseEquality} & \texttt{lemmaB\_eq} & equality in Lemma~\ref{lem:base}\\
+\midrule
+\texttt{BoundedThree} & \texttt{lapEnergy\_ge\_meanDegree\_3} & Theorem~\ref{thm:bounded}, $c=3.59$\\
+\texttt{SmallDegree} & \texttt{lapEnergy\_ge\_small\_meanDegree} & Theorem~\ref{thm:small}\\
+\texttt{Bounded} & \texttt{lapEnergy\_ge\_meanDegree\_4}, \texttt{\_5}, \texttt{\_6} & Theorem~\ref{thm:bounded}, other columns\\
+\texttt{SparseGraphs} & \texttt{lapEnergy\_ge\_of\_card\_edges\_\dots} & Corollary~\ref{cor:classes}, without Euler's formula\\
+\texttt{MaxDegree} & \texttt{lapEnergy\_ge\_maxDegree\_three}, \texttt{\_four} & Theorem~\ref{thm:maxdeg}, (b) and (c)\\
+\texttt{FewCycles} & \texttt{lapEnergy\_gt\_maxDegree\_two} & Theorem~\ref{thm:maxdeg}, (a)\\
+ & \texttt{lapEnergy\_gt\_lam2\_of\_oneCycle} & Theorem~\ref{thm:classes}, (b)\\
+ & \texttt{lapEnergy\_ge\_two\_tau\_of\_oneCycle} & Theorem~\ref{thm:classes}, (b), no component $C_5$\\
+\texttt{FewCyclesSharp} & \texttt{lam2\_best} & the constant $\lambda_2$ is best possible\\
+\texttt{Multipartite} & \texttt{lapEnergy\_ge\_two\_tau\_of\_components} & Theorem~\ref{thm:classes}, (a)\\
+\texttt{ClassesC} & \texttt{lapEnergy\_ge\_of\_cograph}, \texttt{cograph\_best} & Theorem~\ref{thm:classes}, (c)\\
+\texttt{SparseConn} & \texttt{lapEnergy\_gt\_two\_tau\_of\_sparse} & Theorem~\ref{thm:classes}, (e)\\
+\texttt{TriangleFree} & \texttt{lapEnergy\_ge\_of\_triangleFree}, \texttt{signlessEnergy\_\dots} & Theorem~\ref{thm:classes}, (d), without Euler's formula\\
+\midrule
+\texttt{KumarPragada} & \texttt{energy\_ge\_two\_tau} & $\nuc A\ge2\tau$, theorem of Kumar and Pragada\\
+ & \texttt{lap\_add\_signless\_ge} & Proposition~\ref{prop:sum}\\
+\texttt{FracCover} & \texttt{traceNorm\_ge\_two\_fracCover}, \texttt{two\_fracCover\_ge} & Proposition~\ref{prop:fractional}\\
+\texttt{Hermitian} & \texttt{traceNorm\_ge\_hermitian} & Hermitian matrices, after Proposition~\ref{prop:fractional}\\
+\texttt{Regular} & \texttt{regular\_cubic} & Proposition~\ref{prop:cubic}\\
+\texttt{UnionsRegular} & \texttt{unions\_of\_regular} & unions of regular graphs, supplement\\
+\midrule
+\texttt{Chordal} & \texttt{chordal\_example} & the chordal graph in Appendix~\ref{app:classes}\\
+\texttt{Connected1064} & \texttt{connected\_example} & the connected graph with $1064$ vertices\\
+\texttt{VertexBonus} & \texttt{sum\_one\_sub\_ge} & the inequality for $P=I$ after Question~\ref{q:bonus}\\
+\texttt{Examples1}, \texttt{3} & several & the other examples and cases of equality in the text\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{thebibliography}{99}
+\bibitem{Abiad} A.~Abiad, G.~Coutinho, E.~Juliano and L.~Reijnders, \emph{A graph energy conjecture through the lenses of
+semidefinite programming}, arXiv:2509.05814 (2025).
+\bibitem{AbreuEtAl} N.~Abreu, D.~M.~Cardoso, I.~Gutman, E.~A.~Martins and M.~Robbiano, \emph{Bounds for the signless Laplacian energy}, Linear Algebra Appl.
+\textbf{435} (2011), 2365--2374.
+\bibitem{Akbari} S.~Akbari, S.~K\"u\c{c}\"uk\c{c}if\c{c}i, H.~Saveh and E.~\c{S}.~Yaz{\i}c{\i}, \emph{A lower bound for the
+energy of graphs in terms of the vertex cover number}, Discrete Math. \textbf{348} (2025), 114582.
+\bibitem{AouchicheHansen} M.~Aouchiche and P.~Hansen, \emph{A survey of automated conjectures in spectral graph theory}, Linear Algebra Appl.
+\textbf{432} (2010), 2293--2322.
+\bibitem{Balla} I.~Balla, \emph{Equiangular lines via matrix projection}, Adv. Math. \textbf{482} (2025), 110620. Theorem numbers are those of arXiv:2110.15842v5.
+\bibitem{Cazenave} T.~Cazenave, \emph{Lemmas and conjectures in spectral graph theory}, arXiv:2611.03879v2 (2026).
+\bibitem{CGS} P.~J.~Cameron, J.-M.~Goethals and J.~J.~Seidel, \emph{Strongly regular graphs having strongly regular subconstituents}, J. Algebra \textbf{55} (1978), 257--280.
+\bibitem{DasMojallal} K.~C.~Das and S.~A.~Mojallal, \emph{Relation between energy and (signless) Laplacian energy of graphs}, MATCH Commun. Math. Comput. Chem.
+\textbf{74} (2015), 359--366.
+\bibitem{Diestel} R.~Diestel, \emph{Graph Theory}, 5th ed., Graduate Texts in Mathematics \textbf{173}, Springer, Berlin, 2017.
+\bibitem{DixmierZara} S.~Dixmier and F.~Zara, \emph{Etude d'un quadrangle g\'en\'eralis\'e autour de deux de ses points non li\'es}, unpublished (1976).
+\bibitem{Fajtlowicz} S.~Fajtlowicz, \emph{On conjectures of Graffiti.~II}, Congr. Numer. \textbf{60} (1987), 189--197.
+\bibitem{GutmanEtAl} I.~Gutman, N.~M.~M.~de Abreu, C.~T.~M.~Vinagre, A.~S.~Bonif\'acio and S.~Radenkovi\'c, \emph{Relation between energy and
+Laplacian energy}, MATCH Commun. Math. Comput. Chem. \textbf{59} (2008), 343--354.
+\bibitem{GutmanLoops} I.~Gutman, I.~Red\v{z}epovi\'c, B.~Furtula and A.~M.~Sahal, \emph{Energy of graphs with self-loops}, MATCH Commun. Math. Comput. Chem. \textbf{87} (2022), 645--652.
+\bibitem{GutmanZhou} I.~Gutman and B.~Zhou, \emph{Laplacian energy of a graph}, Linear Algebra Appl. \textbf{414}
+(2006), 29--37.
+\bibitem{HarangiVirag} V.~Harangi and B.~Vir\'ag, \emph{Independence ratio and random eigenvectors in transitive graphs}, Ann. Probab. \textbf{43} (2015), 2810--2840.
+\bibitem{Ke} W.~Ke, \emph{Unbounded and small-order disproofs of the Laplacian and signless Laplacian
+energy--independence number conjectures, formally verified in Lean~4}, preprint (2026),
+\href{https://doi.org/10.5281/zenodo.25621230}{doi:10.5281/zenodo.25621230}.
+\bibitem{KumarPragada} H.~Kumar and S.~Pragada, \emph{Energy and independence number}, arXiv:2607.19817 (2026).
+\bibitem{LiuLiu} J.~Liu and B.~Liu, \emph{On relation between energy and Laplacian energy}, MATCH Commun. Math. Comput. Chem.
+\textbf{61} (2009), 403--406.
+\bibitem{Mojallal} S.~A.~Mojallal, \emph{Extremal graphs for the energy--independence number inequality},
+arXiv:2608.04367 (2026).
+\bibitem{Samanta} A.~Samanta, Deepshikha and K.~C.~Das, \emph{Energy of signed graphs and the vertex cover number},
+arXiv:2610.24146 (2026).
+\bibitem{Mulgund} A.~Mulgund, \emph{Stochastic domination of Gaussian maxima: a resolution of the weak simplex conjecture}, arXiv:2607.14087 (2026).
+\bibitem{SamantaCover} A.~Samanta, \emph{Improved bound of graph energy in terms of vertex cover number},
+arXiv:2507.00798 (2025).
+\bibitem{SoEtAl} W.~So, M.~Robbiano, N.~M.~M.~de Abreu and I.~Gutman, \emph{Applications of a theorem by Ky Fan in the theory of graph
+energy}, Linear Algebra Appl. \textbf{432} (2010), 2163--2169.
+\bibitem{Stevanovic} D.~Stevanovi\'c, I.~Stankovi\'c and M.~Milo\v sevi\'c, \emph{More on the relation between energy and Laplacian energy of
+graphs}, MATCH Commun. Math. Comput. Chem. \textbf{61} (2009), 395--401.
+\bibitem{WangMa} L.~Wang and X.~Ma, \emph{Bounds of graph energy in terms of vertex cover number}, Linear Algebra Appl.
+\textbf{517} (2017), 207--216.
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,11 @@
+.lake
+*.aux
+*.log
+*.out
+*.cb
+*.cb2
+*.toc
+.DS_Store
+__pycache__/
+!main-labels.aux
+!supplement-labels.aux

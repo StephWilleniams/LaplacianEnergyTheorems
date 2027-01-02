@@ -1,0 +1,207 @@
+% Section of the supplement: facts shared by the proofs that reduce a bound to an inequality for one edge.
+\section{Tools for the edge inequalities}\label{app:tools}
+Several theorems of this paper are proved by the same method: an induction in which we delete a vertex and its neighbours reduces the theorem to an inequality for the two ends of an
+edge, and this inequality is checked on finitely many boxes. In this section we prove the facts that these proofs share, and we describe the method in general. The sections that follow refer to
+the facts as \ref{fact:minors} to \ref{fact:bern}.
+
+\subsection{Notation}\label{sec:common:notation}
+Let $H$ be a graph with adjacency matrix $A_H$, and let $P=\operatorname{diag}(p_u)$ be a real diagonal matrix indexed by its vertices. We write
+\[
+  \Phi(H,P)=\tr(P-A_H)^+ .
+\]
+For a set $W$ of vertices, $H-W$ is the graph that remains when $W$ is deleted, $H[W]$ is the subgraph induced on $W$, and $\Phi(H-W,P)$ and $\Phi(H[W],P)$ are formed with the restriction of $P$.
+The degree of $u$ in $H$ is $d_u$.
+
+As in Section~\ref{sec:proof} let $X=P-A_H=M-N$ with $M=X^+$ and $N=X^-$, so that $M$ and $N$ are PSD and $MN=0$. We write
+\[
+ \mu_u=M_{uu},\quad \nu_u=N_{uu},\quad \delta_u=\max(\mu_u,\nu_u),\quad m_u=\min(\mu_u,\nu_u)\ge0 .
+\]
+Then $p_u=\mu_u-\nu_u$ and $\mu_u\nu_u=\delta_um_u$. If $p_u\ge0$, then $\nu_u=m_u$ and $\mu_u=\delta_u=m_u+p_u$. If $p_u\le0$, then $\mu_u=m_u$ and $\nu_u=\delta_u=m_u+|p_u|$. So the pair $(p_u,m_u)$
+determines $\mu_u$, $\nu_u$ and $\delta_u$.
+
+If $u\sim v$ we put $t_{uv}=-M_{uv}$. Since $M_{uv}-N_{uv}=-1$, we have $N_{uv}=1-t_{uv}$. If $u\ne w$ are not adjacent, then $M_{uw}=N_{uw}$. We write $\xi_u$ for the vector of the entries $M_{uw}$
+over the vertices $w\notin\bar\Gamma(u)$, so that
+\[
+  |\xi_u|^2=\sum_{w\notin\bar\Gamma(u)}M_{uw}^2=\sum_{w\notin\bar\Gamma(u)}N_{uw}^2 .
+\]
+When the edge is clear we write $t$ for $t_{uv}$. In a sum over $v\sim u$ the vertex $u$ is fixed.
+
+\subsection{The facts}
+\begin{enumerate}[leftmargin=2.8em,label=(T\arabic*)]
+\item\label{fact:minors} \emph{If $u\sim v$, then $\mu_u\mu_v\ge t_{uv}^2$ and $\nu_u\nu_v\ge(1-t_{uv})^2$.}
+
+These are the $2\times2$ principal minors of the PSD matrices $M$ and $N$.
+
+\item\label{fact:min} \emph{If $X=R-R'$ with $R$ and $R'$ PSD, then $\tr X^+\le\tr R$. Consequently, for every set $W$ of vertices,}
+\[
+ \Phi(H,P)\ge\sum_{u\in W}\mu_u+\Phi(H-W,P)\qquad\text{and}\qquad\sum_{u\in W}\mu_u\ge\Phi(H[W],P).
+\]
+The first statement is Lemma~\ref{lem:min}. For the consequences let $S$ be the complement of $W$. Then $P[S]-A_{H-W}=M[S]-N[S]$, so $\Phi(H-W,P)\le\sum_{u\in S}\mu_u=\Phi(H,P)-\sum_{u\in W}\mu_u$.
+In the same way $P[W]-A_{H[W]}=M[W]-N[W]$ gives the second inequality.
+
+\item\label{fact:delete} \emph{If $v$ is not isolated, then $\delta_v>0$ and}
+\[
+ \Phi(H,P)\ge\Phi\bigl(H-\bar\Gamma(v),P\bigr)+\sum_{u\in\bar\Gamma(v)}\mu_u+\frac{|\xi_v|^2}{\delta_v}.
+\]
+This is Lemma~\ref{lem:delete}. We recall the argument. If $\delta_v=0$, then row $v$ of $M$ and of $N$ would vanish, and $v$ would have no neighbour. Outside $\bar\Gamma(v)$ the columns $v$ of $M$ and $N$ are both equal to
+$\xi_v$. By Lemma~\ref{lem:cs} the matrices $M[S]-\xi_v\xi_v^{\mathsf T}/\delta_v$ and $N[S]-\xi_v\xi_v^{\mathsf T}/\delta_v$ are PSD for $S=V\setminus\bar\Gamma(v)$, and their difference is $X[S]$. Now we use
+\ref{fact:min}.
+
+\item\label{fact:K} \emph{For every vertex $u$,}
+\[
+ \sum_{v\sim u}t_{uv}(1-t_{uv})=\mu_u\nu_u+|\xi_u|^2=\delta_um_u+|\xi_u|^2 .
+\]
+This is the equation $(MN)_{uu}=0$, as in \eqref{eq:s}.
+
+\item\label{fact:R} \emph{If $d_u\ge1$, then}
+\[
+ \sum_{v\sim u}\Bigl[\nu_v+\frac{p_v}{d_u}-\frac{t_{uv}^2}{\delta_u}\Bigr]\ge0 .
+\]
+\item\label{fact:Rp} \emph{If $d_u\ge1$ and $p_u\le0$, then for every real number $s$}
+\[
+ \sum_{v\sim u}\Bigl[m_u\Bigl(\nu_v+\frac{p_v}{d_u}\Bigr)-\frac{m_ut_{uv}^2}{\delta_u}-\frac{|p_u|}{\delta_u}\bigl(2st_{uv}-s^2\bigr)\Bigr]\ge0 .
+\]
+We prove \ref{fact:R} and \ref{fact:Rp} together. Let $B=\Gamma(u)$ and $d=d_u=|B|$. Let $t$ be the vector with entries $t_{uv}$ for $v\in B$, let $\rho$ be the mean of its entries, and let
+$\sigma^2=\sum_{v\in B}(t_{uv}-\rho)^2$. Let $J$ be the all-ones matrix on $B$, so that $\frac1dJ$ is an orthogonal projector, and let $\mathbf 1$ be the all-ones vector. Let $q\ge\mu_u$ and $q'\ge\nu_u$ be positive. By Lemma~\ref{lem:cs} the matrices
+$M[B]-tt^{\mathsf T}/q$ and $N[B]-(\mathbf 1-t)(\mathbf 1-t)^{\mathsf T}/q'$ are PSD. Let $e(B)$ be the number of edges inside $B$. Since $X[B]=M[B]-N[B]$ has the diagonal entries $p_v$ and the entry $-1$ for every ordered pair of adjacent
+vertices of $B$,
+\begin{equation}\label{eq:common:J}
+ \tr\bigl(\tfrac1dJM[B]\bigr)-\tr\bigl(\tfrac1dJN[B]\bigr)=\frac1d\Bigl(\sum_{v\in B}p_v-2e(B)\Bigr).
+\end{equation}
+We write $\tr N[B]$ as the sum of $\tr((I-\frac1dJ)N[B])$ and $\tr(\frac1dJN[B])$. The first term is at least $\sigma^2/q'$, because $(I-\frac1dJ)(\mathbf 1-t)$ has squared length $\sigma^2$. By \eqref{eq:common:J} the second term is at least
+$d\rho^2/q-\frac1d\sum_Bp_v$. Therefore
+\begin{equation}\label{eq:common:RR}
+ \sum_{v\sim u}\Bigl(\nu_v+\frac{p_v}d\Bigr)\ge\frac{\sigma^2}{q'}+\frac{d\rho^2}q .
+\end{equation}
+For $q=q'=\delta_u$ this is \ref{fact:R}, because $\sigma^2+d\rho^2=\sum_{v\sim u}t_{uv}^2$.
+
+Now let $p_u\le0$, so that $\mu_u=m_u$ and $\nu_u=\delta_u$. If $m_u=0$, then all $t_{uv}$ vanish by \ref{fact:minors}, and the sum in \ref{fact:Rp} is $d|p_u|s^2/\delta_u\ge0$. If $m_u>0$, we take $q'=\delta_u$ and
+$q=m_u$ in \eqref{eq:common:RR} and multiply by $m_u$. This gives
+\[
+ m_u\sum_{v\sim u}\Bigl(\nu_v+\frac{p_v}d\Bigr)\ge\frac{m_u\sigma^2}{\delta_u}+d\rho^2=\frac{m_u}{\delta_u}\sum_{v\sim u}t_{uv}^2+\Bigl(1-\frac{m_u}{\delta_u}\Bigr)d\rho^2 .
+\]
+Here $1-m_u/\delta_u=|p_u|/\delta_u$, and $d\rho^2\ge d(2s\rho-s^2)=\sum_{v\sim u}(2st_{uv}-s^2)$. This proves \ref{fact:Rp}.
+
+\item\label{fact:Y} \emph{Let $d_u\ge1$. For all real numbers $z_v\ge0$, one for each neighbour $v$ of $u$,}
+\[
+ \sum_{v\sim u}\Bigl[\mu_u-2z_vt_{uv}+z_v^2\Bigl(\nu_v+\frac{p_v}{d_u}\Bigr)\Bigr]\ge0 .
+\]
+Let $B=\Gamma(u)$, $d=d_u$ and $x_v=z_v/d$. Since $|N_{vw}|\le\sqrt{\nu_v\nu_w}$, the Cauchy--Schwarz inequality gives
+$x^{\mathsf T}N[B]x\le(\sum_Bx_v\sqrt{\nu_v})^2\le d\sum_B\nu_vx_v^2$. Also $M[B]=N[B]+\operatorname{diag}(p_v)-A_H[B]$ and $x^{\mathsf T}A_H[B]x\ge0$, so that
+\[
+ x^{\mathsf T}M[B]x\le\sum_{v\in B}(d\nu_v+p_v)x_v^2 .
+\]
+We test the PSD matrix $M$ with the vector that is $1$ at $u$, $x_v$ at $v\in B$, and $0$ elsewhere. The result is $0\le\mu_u-2\sum_Bx_vt_{uv}+\sum_B(d\nu_v+p_v)x_v^2$, and we multiply by $d$.
+
+Let $Q_v=d\nu_v+p_v=\mu_v+(d-1)\nu_v$. If $t_{uv}>0$, then $Q_v\ge\mu_v>0$ by \ref{fact:minors}. With $z_v=d\,t_{uv}^+/Q_v$, or $z_v=0$ if $t_{uv}\le0$, we obtain
+$\mu_u\ge\sum_{v\sim u}(t_{uv}^+)^2/(\mu_v+(d_u-1)\nu_v)$, where a term with $t_{uv}^+=0$ counts as $0$. This is the form in which the inequality is stated after Theorem~\ref{thm:universal}. In the proofs we use the form with $z_v$.
+
+\item\label{fact:S3} \emph{Suppose that no vertex of $H$ is isolated. Let $K$ be a PSD matrix indexed by the vertices of $H$, and let $V_u=K_{uu}\,\mu_up_u(\mu_u+\nu_u)$. Then}
+\[
+ \sum_{uv}\Bigl[\frac{V_u}{d_u}+\frac{V_v}{d_v}+\bigl(K_{uu}\nu_u+K_{vv}\nu_v\bigr)t_{uv}(1-t_{uv})-2K_{uv}t_{uv}^3\Bigr]\ge0 ,
+\]
+\emph{where the sum is over the edges $uv$ of $H$.}
+
+By the Schur product theorem the matrix with entries $K_{uv}M_{uv}^3$ is PSD, so the sum of its entries is not negative:
+\[
+ 0\le\sum_uK_{uu}\mu_u^3-\sum_{u\sim v}K_{uv}t_{uv}^3+\sum_{u\not\sim w}K_{uw}M_{uw}^3 .
+\]
+Here and in the next line the last two sums are over ordered pairs, and in the last one $u\ne w$. We multiply \ref{fact:K} by $K_{uu}\nu_u$ and add over $u$, which gives
+\[
+ 0=\sum_uK_{uu}\nu_u\Bigl(\sum_{v\sim u}t_{uv}(1-t_{uv})-\mu_u\nu_u\Bigr)-\sum_{u\not\sim w}\tfrac12\bigl(K_{uu}\nu_u+K_{ww}\nu_w\bigr)M_{uw}^2 .
+\]
+Now we add the two lines. A pair $u\not\sim w$ contributes $M_{uw}^2\bigl[K_{uw}M_{uw}-\frac12(K_{uu}\nu_u+K_{ww}\nu_w)\bigr]$. This is at most $0$, because $|K_{uw}|\le\sqrt{K_{uu}K_{ww}}$ and $|M_{uw}|=|N_{uw}|\le\sqrt{\nu_u\nu_w}$. The
+diagonal terms are $K_{uu}(\mu_u^3-\mu_u\nu_u^2)=V_u$, and we divide each of them equally among the $d_u$ edges at $u$.
+
+\item\label{fact:bern} \emph{Let $f$ be a real polynomial in $x_1,\dots,x_k$ of degree at most $n_i$ in $x_i$, and consider the box of all $x$ with $l_i\le x_i\le h_i$ for every $i$, where $l_i<h_i$. Write $x_i=l_i+(h_i-l_i)z_i$. There are unique real
+numbers $c_j$, for $j=(j_1,\dots,j_k)$ with $0\le j_i\le n_i$, such that}
+\[
+ f(x)=\sum_jc_j\prod_{i=1}^k\binom{n_i}{j_i}z_i^{j_i}(1-z_i)^{n_i-j_i} .
+\]
+\emph{If all $c_j$ are at least $0$, then $f\ge0$ on the box.}
+
+The polynomials $\binom ni z^i(1-z)^{n-i}$ with $0\le i\le n$ are a basis of the polynomials of degree at most $n$ in one variable, and their products are a basis in several variables. This gives the numbers $c_j$, which are called the Bernstein
+coefficients of $f$ on the box for the degrees $n_i$. For $z\in[0,1]^k$ all the products in the sum are nonnegative.
+
+The coefficients are linear functions of the coefficients of $f$, or of the values of $f$ at the points whose coordinates $z_i$ are multiples of $1/n_i$. If these are rational numbers, we can compute the $c_j$ exactly. The degrees $n_i$ may be larger than
+the true degrees of $f$. They must not be smaller, and for this reason every proof below states a bound for the degrees.
+\end{enumerate}
+
+\subsection{The general scheme}\label{sec:common:scheme}
+\paragraph{From the energy to an inequality for weights.} Let $G$ have average degree $c$, and let $D$ be its degree matrix. For $P=D-cI$ we have $P-A=L-cI$, and for $P=cI-D$ we have $P-A=-(Q-cI)$. In both cases $\tr P=0$, and therefore
+\begin{equation}\label{eq:common:energy}
+ \LE(G)=2\,\Phi(G,D-cI),\qquad \QE(G)=2\,\Phi(G,cI-D).
+\end{equation}
+To prove $\LE(G)\ge2a\,\tau(G)$ it is thus enough to prove an inequality
+\begin{equation}\label{eq:common:S}
+ \Phi(H,P)\ge a\,\tau(H)+b\tr P
+\end{equation}
+for all pairs $(H,P)$ of a class that contains $(G,D-cI)$. Here $a$ and $b$ are constants with $0<a<1$ and $0<b<1$. If the class is closed under deleting vertices, where $P$ is restricted to the remaining vertices and is not computed again from the new
+degrees, then we can use induction on the number of vertices. In some of the proofs a penalty is subtracted from the right side for each edge that has been lost in earlier steps. This variant is described in Section~\ref{app:universal}.
+
+\paragraph{The steps of the induction.} For a constant $b\in(0,1)$ let
+\begin{equation}\label{eq:common:gamma}
+ \gamma_u=\mu_u-bp_u=(1-b)\mu_u+b\nu_u=m_u+h(p_u),\qquad h(p)=\begin{cases}(1-b)p&(p\ge0),\\ b|p|&(p\le0).\end{cases}
+\end{equation}
+In particular $\gamma_u\ge0$.
+\begin{lemma}\label{lem:common:reduce}
+Suppose that \eqref{eq:common:S} holds for $(H-W,P)$ for every non-empty set $W$ of vertices of $H$.
+\begin{enumerate}[leftmargin=1.8em,label=(\roman*)]
+\item If $H$ has an isolated vertex, then \eqref{eq:common:S} holds for $(H,P)$.
+\item If $\gamma_x\ge a$ for some vertex $x$, then \eqref{eq:common:S} holds for $(H,P)$.
+\item If $v$ is not isolated, then
+\[
+ \Phi(H,P)-a\,\tau(H)-b\tr P\;\ge\;T_v:=\sum_{u\in\bar\Gamma(v)}\gamma_u+\frac{|\xi_v|^2}{\delta_v}-a\,d_v .
+\]
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+For a single vertex $x$, \ref{fact:min} and the hypothesis give
+\[
+ \Phi(H,P)\ge\mu_x+a\,\tau(H-x)+b(\tr P-p_x)=a\,\tau(H)+b\tr P+\gamma_x-a\bigl(\tau(H)-\tau(H-x)\bigr).
+\]
+If $x$ is isolated, then $\tau(H-x)=\tau(H)$, and (i) follows from $\gamma_x\ge0$. For every $x$ we have $\tau(H-x)\ge\tau(H)-1$, and this gives (ii). For (iii) we use \ref{fact:delete} and the hypothesis for $W=\bar\Gamma(v)$, together with
+$\tau(H)\le\tau(H-\bar\Gamma(v))+d_v$. The last inequality holds because $\Gamma(v)$ and a vertex cover of $H-\bar\Gamma(v)$ together cover $H$.
+\end{proof}
+
+\paragraph{The sum over all vertices.} If no vertex is isolated and $\sum_vT_v\ge0$, then some $T_v$ is nonnegative, and \eqref{eq:common:S} holds for $(H,P)$. In the sum each $\gamma_u$ occurs once for every $v\in\bar\Gamma(u)$, so that
+\begin{equation}\label{eq:common:sum}
+ \sum_vT_v=\sum_u\Bigl[(d_u+1)\gamma_u-a\,d_u+\frac{|\xi_u|^2}{\delta_u}\Bigr] .
+\end{equation}
+
+\paragraph{One inequality for each edge.} We divide the contribution of each vertex among its edges. Let $0\le\kappa_u\le1$ for every vertex $u$. By \ref{fact:K}, $\sum_{v\sim u}\bigl[t_{uv}(1-t_{uv})/\delta_u-m_u/d_u\bigr]=|\xi_u|^2/\delta_u$, and hence
+\begin{equation}\label{eq:common:edges}
+\begin{gathered}
+ \sum_vT_v=\sum_{uv}\bigl(e_0(u;v)+e_0(v;u)\bigr)+\sum_u(1-\kappa_u)\frac{|\xi_u|^2}{\delta_u},\\
+ e_0(u;v)=\Bigl(1+\frac1{d_u}\Bigr)\gamma_u-a+\kappa_u\Bigl[\frac{t_{uv}(1-t_{uv})}{\delta_u}-\frac{m_u}{d_u}\Bigr],
+\end{gathered}
+\end{equation}
+where the first sum is over the edges. The last sum is not negative. So it would be enough to prove that $e_0(u;v)+e_0(v;u)\ge0$ for every edge.
+
+\paragraph{Multipliers.} That inequality is false for some values of the variables that satisfy \ref{fact:minors}, and we need further information about $M$ and $N$. The inequalities \ref{fact:R}, \ref{fact:Rp} and \ref{fact:Y} have the form $\sum_{v\sim u}f_u(v)\ge0$. We may
+choose a number $\lambda_u\ge0$ for each vertex and subtract $\lambda_uf_u(v)$ from $e_0(u;v)$ for every $v\sim u$. All the edges at $u$ must use the same $\lambda_u$. The numbers $z_v$ in \ref{fact:Y} may be different for every edge, because \ref{fact:Y} holds for every choice of them. The sum over all edges decreases by $\sum_u\lambda_u\sum_{v\sim u}f_u(v)\ge0$, and therefore an inequality for the new
+sum implies the inequality for the old one. In the same way we may subtract the terms of \ref{fact:S3} for a PSD matrix $K$. The numbers $\kappa_u$, $\lambda_u$ and the entries of $K$ are called multipliers. We let them depend only on the \emph{state} of a vertex, which consists of $p_u$,
+$m_u$ and some information about $d_u$.
+
+What is left is an \emph{edge inequality}: a function of the states of two vertices and of one number $t$ must be nonnegative whenever the inequalities \ref{fact:minors} and the bounds obtained from Lemma~\ref{lem:common:reduce}~(ii) hold. The graph no longer occurs in it. The
+following remark reduces the possible degrees to finitely many.
+\begin{lemma}\label{lem:common:ends}
+Let $\alpha,\beta$ be real, $\omega\ge0$ and $0<d_1\le d_2$. The minimum of $\alpha/d+\beta-\omega d$ over $d\in[d_1,d_2]$ is attained at $d_1$ or at $d_2$.
+\end{lemma}
+\begin{proof}
+If $\alpha\ge0$ the function is decreasing, and if $\alpha<0$ it is concave.
+\end{proof}
+
+\paragraph{Boxes.} To prove an edge inequality we divide the set of states into finitely many \emph{cells}, on each of which every multiplier is given by one formula, an affine function with rational coefficients. For two cells and given degrees, the variables lie in a box. Let $E$ be the function that must be
+nonnegative. In our cases $\sigma E$ is a polynomial for some polynomial $\sigma$ that is positive at all points that matter, namely a product of factors such as $\delta_u$ and $\delta_v$. We also know polynomials $g_1,\dots,g_r$ that are nonnegative at the points that matter, for example $\mu_u\mu_v-t^2$. If we find numbers $y_i\ge0$ such that
+\[
+ F=\sigma E-\sum_iy_ig_i
+\]
+has only nonnegative Bernstein coefficients on a box, then $F\ge0$ there by \ref{fact:bern}, and $E\ge0$ at every point of the box where all $g_i$ are nonnegative. Instead of numbers we may use polynomials $y_i$ that are nonnegative at the points that matter. If one choice of the $y_i$ does not work for
+the box, we divide it into two halves and treat each of them in the same way.
+
+A \emph{certificate} is therefore a finite list of data: the cells with their multipliers, for each pair of cells a binary tree that describes how the box is divided by successive bisections, and the numbers $y_i$ for every box at the end of a branch. We call these last boxes the
+\emph{leaves} of the tree. To check a certificate we compute the Bernstein coefficients for every leaf in exact rational arithmetic and verify that they are not negative. We also have to verify that the cells contain all states that can occur, that all pairs of cells are present, and that the
+multipliers have the required signs. It does not matter how the certificate was found. The programs that found ours use floating-point arithmetic, and nothing in the proofs depends on them.
+
+The Lean proofs check the certificates in the same way. There, $x_i=(l_i+h_iz_i)/(1+z_i)$ with $z_i\ge0$, which gives all $x_i$ with $l_i\le x_i<h_i$, and the end point $h_i$ follows by continuity. After multiplication by $\prod_i(1+z_i)^{n_i}$ the polynomial $f$ has the coefficients $c_j\prod_i\binom{n_i}{j_i}$, which have the same signs as the $c_j$.

@@ -1,0 +1,842 @@
+% Sections: proofs of Theorem \ref{thm:maxdeg} and Theorem \ref{thm:classes}, and of the chordal example.
+% Sources: graph-classes/PROOF-SHORT.md, graph-classes/PROOF.md, bounded-max-degree/PROOF.md and the Lean files.
+\section{Proofs for graphs of small maximum degree}\label{app:maxdeg}
+We prove Theorem~\ref{thm:maxdeg}. A graph of maximum degree at most $2$ is a disjoint union of paths and cycles, so each of its components has at most one cycle. Part (a) is therefore contained in
+Theorem~\ref{thm:classes}~(b), which we prove in Section~\ref{app:classproofs}. That proof uses a small finite check by computer. The graphs that show that the constant is best possible are disjoint unions of copies of $C_5$ and $K_2$, and they have maximum degree $2$.
+[\lean{lapEnergy\_gt\_maxDegree\_two}]
+
+The rest of this section proves parts (b) and (c). The argument is an induction that deletes a vertex and its neighbours. It leaves one inequality for the two ends of an edge, which we check by computer in exact arithmetic.
+
+\subsection{The inequality for labelled graphs}\label{sec:classes:labelled}
+Let $\Delta\in\{3,4\}$. A \emph{labelled graph} is a graph $H$ with an integer label $k_v$ at every vertex such that $d_H(v)\le k_v\le\Delta$. For a real number $c\in[0,\Delta]$ we put $p_v=k_v-c$ and $P=\operatorname{diag}(p_v)$.
+If vertices are deleted from $H$, the remaining vertices keep their labels, and the result is again a labelled graph. Let $0<a<1$ and $0<b<1$. We want to prove
+\begin{equation}\label{eq:classes:N}
+ \Phi(H,P)=\tr(P-A_H)^+\;\ge\;a\,\tau(H)+b\sum_vp_v\qquad\text{for every labelled graph }H.
+\end{equation}
+If this holds for a given $c$, with any $b$, then $\LE(G)\ge2a\,\tau(G)$ for every graph $G$ with maximum degree at most $\Delta$ and average degree $c$. To see this we take $k_v=d_G(v)$. Then $P-A_G=L-cI$ has trace zero, so
+$\sum_vp_v=0$ and $\LE(G)=2\Phi(G,P)$. The number $b$ may depend on $c$. We divide the range of $c$ into intervals, which we call cells, and on each cell $b$ is an affine function of $c$.
+
+We use the notation of Section~\ref{app:tools} for $X=P-A_H=M-N$. In particular $t=t_{uv}=-M_{uv}$ for an edge $uv$, and
+\[
+ \gamma_u=\mu_u-bp_u=\begin{cases}m_u+(1-b)p_u&\text{if }p_u\ge0,\\ m_u+b|p_u|&\text{if }p_u\le0.\end{cases}
+\]
+
+\subsection{The induction}
+We prove \eqref{eq:classes:N} by induction on the number of vertices of $H$. The empty graph is trivial. By Lemma~\ref{lem:common:reduce}~(i) and~(ii) the induction step is finished if $H$ has an isolated vertex or if $\gamma_x\ge a$ for some vertex $x$.
+
+Suppose next that a vertex $v$ has degree $1$, and let $u$ be its neighbour and $S=V\setminus\{u,v\}$. By Lemma~\ref{lem:min}, $\tr X[W]^+\le\sum_W\mu_w$ for every set $W$ of vertices, because $M[W]$ and $N[W]$ are PSD with difference $X[W]$. We add this for $W=\{u,v\}$ and $W=S$ and get
+$\tr X^+\ge\tr X[\{u,v\}]^++\tr X[S]^+$. Also $\tau(H)\le1+\tau(H[S])$. So the induction step follows from
+\begin{equation}\label{eq:classes:K2}
+ \Phi(K_2;k,k')\ge a+b(k+k'-2c)\qquad\text{for all integers }1\le k\le k'\le\Delta .
+\end{equation}
+Here $\Phi(K_2;k,k')$ is the sum of the positive eigenvalues of the matrix with diagonal entries $k-c,k'-c$ and off-diagonal entries $-1$. The eigenvalues are $\frac{k+k'}2-c\pm\sqrt{1+\frac14(k'-k)^2}$, and therefore
+\[
+ \Phi(K_2;k,k')=\max\Bigl\{0,\;k+k'-2c,\;\tfrac{k+k'}2-c+\sqrt{1+\tfrac14(k'-k)^2}\Bigr\}.
+\]
+
+There remains the case in which every degree is at least $2$ and $\gamma_u<a$ for every $u$. We call it the \emph{main case}. By Lemma~\ref{lem:common:reduce}~(iii) it is enough to show that $T_v\ge0$ for one vertex $v$, where
+$T_v=\sum_{u\in\bar\Gamma(v)}\gamma_u+|\xi_v|^2/\delta_v-a\,d_v$, and for this it is enough that $\sum_vT_v\ge0$.
+
+\subsection{Reduction to an inequality for an edge}
+We assume now that we are in the main case. We use three families of inequalities. For every vertex $u$, the identity \ref{fact:K} says that
+\begin{equation}\label{eq:classes:K}
+ \frac{|\xi_u|^2}{\delta_u}=\sum_{v\sim u}\frac{t_{uv}(1-t_{uv})}{\delta_u}-m_u ,
+\end{equation}
+and \ref{fact:R} says that
+\begin{equation}\label{eq:classes:R}
+ R_u:=\sum_{v\sim u}\Bigl[\nu_v+\frac{p_v}{d_u}-\frac{t_{uv}^2}{\delta_u}\Bigr]\ge0 .
+\end{equation}
+For the third family, let $\omega_1,\dots,\omega_r$ be real functions of the pair $(k_u,d_u)$, and let $K_{uv}=\sum_i\omega_i(u)\omega_i(v)$. This matrix is PSD. By \ref{fact:S3} the sum of $C_K(u,v)$ over the edges $uv$ is nonnegative, where
+\begin{equation}\label{eq:classes:S}
+ C_K(u,v)=\frac{V_u}{d_u}+\frac{V_v}{d_v}+(K_{uu}\nu_u+K_{vv}\nu_v)\,t(1-t)-2K_{uv}t^3,\qquad V_u=K_{uu}\,\mu_up_u(\mu_u+\nu_u).
+\end{equation}
+
+We call the pair $(k_u,d_u)$ the \emph{type} of $u$. In the main case the types are the pairs with $2\le d\le k\le\Delta$, so there are $3$ types for $\Delta=3$ and $6$ for $\Delta=4$. For each cell and each type we choose numbers $\kappa_u\le1$, $\ell^0_u$ and $\ell^1_u$ such that
+$\ell_u=\ell^0_u+\ell^1_um_u\ge0$, where $\kappa_u$ may be negative, and values of the functions $\omega_i$. For an edge $uv$ with $t=t_{uv}$ we put
+\begin{gather*}
+ e(u;v)=\gamma_u\Bigl(1+\frac1{d_u}\Bigr)-a+\kappa_u\Bigl[\frac{t(1-t)}{\delta_u}-\frac{m_u}{d_u}\Bigr]-\ell_u\Bigl[\nu_v+\frac{p_v}{d_u}-\frac{t^2}{\delta_u}\Bigr],\\
+ E(u,v)=e(u;v)+e(v;u)-C_K(u,v).
+\end{gather*}
+In $\sum_vT_v$ the term $\gamma_u$ is counted once for every $v\in\bar\Gamma(u)$, which is $d_u+1$ times. We sum $e(u;v)$ over the neighbours $v$ of $u$, use \eqref{eq:classes:K} and \eqref{eq:classes:R}, and then sum over $u$. This gives
+\[
+ \sum_vT_v=\sum_{uv}E(u,v)+\sum_{uv}C_K(u,v)+\sum_u\Bigl[(1-\kappa_u)\frac{|\xi_u|^2}{\delta_u}+\ell_uR_u\Bigr]\ge\sum_{uv}E(u,v),
+\]
+where $uv$ runs over the edges. So \eqref{eq:classes:N} for the given $c$ follows from \eqref{eq:classes:K2} and the following statement. For every two types $(k_u,d_u)$ and $(k_v,d_v)$,
+\begin{equation}\label{eq:classes:EI}
+\begin{gathered}
+ E(u,v)\ge0\quad\text{for all real $m_u,m_v\ge0$ and $t$ with $\gamma_u,\gamma_v<a$, $\delta_u,\delta_v>0$,}\\
+ \mu_u\mu_v\ge t^2\quad\text{and}\quad\nu_u\nu_v\ge(1-t)^2 .
+\end{gathered}
+\end{equation}
+The last two conditions are \ref{fact:minors}. Together with $c$ there are four real variables, $c$, $m_u$, $m_v$ and $t$. There are $6$ unordered pairs of types for $\Delta=3$ and $21$ for $\Delta=4$.
+
+\subsection{The computer check}
+The cells are chosen so that no integer $k$ with $2\le k\le\Delta$ lies strictly inside a cell. Then $p=k-c$ has a constant sign on each cell for each type, and $\mu$, $\nu$, $\delta$ and $\gamma$ are polynomials in $c$ and $m$.
+
+\paragraph{Multipliers.} For each cell $[c_0,c_1]$ there is a list with the values of $b$ at $c_0$ and $c_1$ and, for each type, a number $\bar m$ and the numbers $\kappa$, $\ell^0$, $\ell^1$, $\omega_1,\dots,\omega_r$. All of them are rational. The program verifies the following statements.
+\begin{itemize}[leftmargin=1.6em]
+\item The cells are adjacent and cover the range of $c$, and $0\le b\le1$ at the ends of each cell. (In the three certificates below $0<b<1$.)
+\item Inequality \eqref{eq:classes:K2} holds on the cell. The cell is subdivided, and on each part one of the three functions of which $\Phi(K_2;k,k')$ is the maximum is shown to be at least the right side. The difference is a quadratic polynomial in $c$, and its
+Bernstein coefficients are nonnegative. The square roots are replaced by rational lower bounds, and the program checks the squares of these bounds.
+\item If $m=\bar m$, then $\gamma\ge a$ for all $c$ in the cell. As $\gamma$ increases with $m$, the condition $\gamma<a$ implies $m<\bar m$. In particular, a type with $\bar m=0$ does not occur in the main case.
+\item For each type $\kappa\le1$, $\ell^0\ge0$ and $\ell^0+\ell^1\bar m\ge0$, so that $\ell\ge0$ for $0\le m\le\bar m$.
+\item The bounds on $\gamma$ and $p$ imply that $\mu\le2$ and $\nu\le\frac32$. Here we use that $\gamma<a$ gives $\mu=\gamma+bp<a+bp$, that $\mu\le\gamma/(1-b)<a/(1-b)$ if $p\ge0$, that $\nu=\gamma-(1-b)p<a-(1-b)p$ if $p\le0$, and that $\nu=m\le\gamma<a$ if $p\ge0$. By \ref{fact:minors} it follows that $|t|\le2$ and
+$|1-t|\le\frac32$, and hence $-\frac12\le t\le2$.
+\end{itemize}
+
+\paragraph{Boxes.} For each cell and each unordered pair of types with $\bar m_u,\bar m_v>0$ we start from the box
+\[
+ [c_0,c_1]\times[0,\bar m_u]\times[0,\bar m_v]\times[-\tfrac12,2]
+\]
+in the variables $(c,m_u,m_v,t)$, and divide it by repeated bisection. The certificate lists the bisections, and for each box of the final subdivision it contains six rational numbers $y_1,\dots,y_6\ge0$. We consider
+\begin{align*}
+ F={}&\delta_u\delta_vE(u,v)-(y_1+y_5\delta_u\delta_v)(\mu_u\mu_v-t^2)-(y_2+y_6\delta_u\delta_v)\bigl(\nu_u\nu_v-(1-t)^2\bigr)\\
+ &-y_3(a-\gamma_u)-y_4(a-\gamma_v).
+\end{align*}
+This is a polynomial of degree at most $5$ in $c$ and at most $3$ in each of $m_u$, $m_v$ and $t$. To see this, note that $p$, $\delta$ and $b$ have degree at most $1$ in $c$ and $\gamma$ has degree at most $2$, so that $\delta_u\delta_v\gamma_u$ has degree at most $4$. The term
+$\delta_u\delta_vV_u$ has degree at most $5$, and the other terms have smaller degree. In the variable $m_u$ the term $\delta_uV_u$ has degree at most $3$, because $\mu_up_u(\mu_u+\nu_u)$ is quadratic in $m_u$, and all other terms have degree at most $2$. In $t$ the highest
+power is $t^3$, from $2K_{uv}t^3$.
+
+The program computes the $6\cdot4\cdot4\cdot4=384$ Bernstein coefficients of $F$ on the box from its values on a grid of $6\times4\times4\times4$ equidistant points, and accepts the box if all of them are nonnegative. By \ref{fact:bern} we then have $F\ge0$ on the box. At every point of the box that
+satisfies the conditions in \eqref{eq:classes:EI}, the terms that are subtracted in $F$ are nonnegative, so $\delta_u\delta_vE(u,v)\ge0$ and $E(u,v)\ge0$. All calculations are in rational arithmetic.
+
+\paragraph{Results.} The certificates are in the folder \texttt{bounded-max-degree/certificates} of the repository. A file \texttt{NAME.txt} contains the multipliers and \texttt{NAME.tree} the boxes. The program \texttt{bounded-max-degree/check.py} accepts the following three.
+\begin{center}
+\small
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+file & $\Delta$ & range of $c$ & $2a$ & cells & starting boxes & final boxes\\
+\midrule
+\texttt{d3} & $3$ & $[0,3]$ & $\frac{11}6$ & $9$ & $54$ & $877$\\[2pt]
+\texttt{d4\_lo} & $4$ & $[0,2.93]$ & $\frac74$ & $6$ & $111$ & $570$\\[2pt]
+\texttt{d4\_hi} & $4$ & $[3.05,4]$ & $\frac74$ & $5$ & $93$ & $685$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{proof}[Proof of Theorem~\ref{thm:maxdeg} (b) and (c)]
+The average degree $c$ of $G$ lies in $[0,\Delta]$. For $\Delta=3$ the first certificate proves \eqref{eq:classes:N} with $a=\frac{11}{12}$ for every $c\in[0,3]$, and this is (b). For $\Delta=4$ the other two prove it with $a=\frac78$ if $c\le2.93$ or $c\ge3.05$. If
+$2.93<c<3.05$, then $c\le3.59$, and Theorem~\ref{thm:bounded} gives $\LE(G)\ge\frac{12}7\tau(G)$. As $\frac74>\frac{12}7$, this proves (c).
+[\lean{lapEnergy\_ge\_maxDegree\_three}, \lean{lapEnergy\_ge\_maxDegree\_four}, \lean{lapEnergy\_ge\_maxDegree\_four'}]
+\end{proof}
+
+\section{Proofs for particular classes}\label{app:classproofs}
+We prove the five parts of Theorem~\ref{thm:classes} and then the statements about the chordal example that follows it. Parts (a), (b) and (e) are given in the form in which they were proved in Lean. Part (b) needs a small finite check, and part (d) needs a computer check on
+$80508$ boxes. The other parts are by hand.
+
+\subsection{Tools}\label{sec:classes:tools}
+For a graph $H$ and a real number $c$ let $n(H)$ be the number of vertices, let $z(H)$ be the sum of the degrees, and put
+\[
+ \Phi(H,c)=\tr(L_H-cI)^+,\qquad g(H,c)=\tr(L_H-cI)=z(H)-c\,n(H).
+\]
+All of $n$, $z$, $\tau$, $\Phi$ and $g$ are additive over the components of $H$.
+
+\begin{lemma}\label{lem:classes:components}
+Let $c$ be the average degree of $G$, and let $a\ge0$ and $b$ be real numbers such that $\Phi(H,c)\ge a\,\tau(H)+b\,g(H,c)$ for every component $H$ of $G$. Then $\LE(G)\ge2a\,\tau(G)$.
+\end{lemma}
+\begin{proof}
+The matrix $L-cI$ has trace $0$, so $\LE(G)=2\Phi(G,c)$ and the numbers $g(H,c)$ add up to $0$. We add the inequalities.
+\end{proof}
+
+\begin{lemma}\label{lem:classes:norm}
+Let $X$ be a symmetric matrix.
+\begin{enumerate}[leftmargin=2.2em,label=(\roman*)]
+\item\label{it:classes:pinch} If $S_1,\dots,S_r$ are disjoint sets of indices, then $\nuc X\ge\sum_i\nuc{X[S_i]}$.
+\item\label{it:classes:refl} If $S$ is symmetric and $S^2=d^2I$ with $d>0$, then $d\,\nuc X\ge\tr(XS)$.
+\item\label{it:classes:match} Let $F$ be a set of disjoint pairs $\{u,v\}$ of indices with $X_{uv}=-1$. Then $\nuc X\ge2|F|+\sum_wX_{ww}$, where $w$ runs over the indices that are in no pair of $F$.
+\item\label{it:classes:proj} If $\Pi$ is an orthogonal projection, then $\tr X^+\ge\tr(X\Pi)$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Let $X=M-N$ with $M=X^+$ and $N=X^-$, so that $\nuc X=\tr M+\tr N$.
+
+\ref{it:classes:pinch} The matrices $M[S_i]$ and $N[S_i]$ are PSD with difference $X[S_i]$. By Lemma~\ref{lem:min}, applied to $X[S_i]$ and to $-X[S_i]$, we get $\nuc{X[S_i]}\le\tr M[S_i]+\tr N[S_i]$. We add these inequalities.
+
+\ref{it:classes:refl} The eigenvalues of $S$ are $\pm d$, so $dI\pm S$ is PSD. Hence $\tr(MS)\le d\tr M$ and $-\tr(NS)\le d\tr N$.
+
+\ref{it:classes:match} We apply \ref{it:classes:refl} with $d=1$ to the matrix $S$ that has $S_{uv}=S_{vu}=-1$ for the pairs in $F$, $S_{ww}=1$ for the indices $w$ in no pair, and zeros elsewhere.
+
+\ref{it:classes:proj} $\tr(X\Pi)\le\tr(M\Pi)\le\tr M$.
+\end{proof}
+
+\subsection{Split, trivially perfect and complete multipartite graphs: part (a)}
+Let $c>0$ be a real number, $m=\lceil c\rceil$ and $\beta=1-\frac1m$, so that $m\ge1$ and $m-1<c\le m$. We show that every connected graph $H$ in one of the three classes satisfies
+\begin{equation}\label{eq:classes:W}
+ \Phi(H,c)\ge\tau(H)+\beta\,g(H,c).
+\end{equation}
+Since $G$ has an edge, its average degree is positive, and part (a) then follows from Lemma~\ref{lem:classes:components} with $a=1$ and $b=\beta$. For an orthogonal projection $\Pi$ on $\R^{V(H)}$ we write
+\[
+ F(H,c,\Pi)=\tr\bigl((L_H-cI)\Pi\bigr).
+\]
+By Lemma~\ref{lem:classes:norm}~\ref{it:classes:proj} $\Phi(H,c)\ge F(H,c,\Pi)$, so it is enough to find a projection $\Pi$ for which $F(H,c,\Pi)$ is at least the right side of \eqref{eq:classes:W}. We write $J$ for the all-ones matrix and $\mathbf 1$ for the all-ones vector.
+
+\paragraph{Trivially perfect graphs.} \emph{A connected trivially perfect graph has a vertex that is adjacent to all others.} Let $r$ be a vertex of largest degree and suppose that it is not adjacent to all others. As the graph is connected, there are a neighbour $u$ of $r$ and a neighbour $z\ne r$ of $u$ that is not
+adjacent to $r$. Let $w\ne u$ be a neighbour of $r$. If $w$ were not adjacent to $u$, then $w,r,u,z$ would induce a path on four vertices, or a $4$-cycle if $w\sim z$. Hence $u$ is adjacent to $z$, to $r$ and to all neighbours of $r$ other than $u$, and its degree is larger than that of $r$. This is a contradiction.
+
+We now prove a more general statement by induction.
+\begin{lemma}[\lean{tp\_ind}]\label{lem:classes:tp}
+Let $C$ be a real number and $m\ge1$ an integer with $m-1<C\le m$, and let $\beta=1-\frac1m$. Let $H$ be a trivially perfect graph with $n\ge1$ vertices, connected or not. Let $j$ be an integer with $0\le j\le C$, and $c=C-j$. Then there is an orthogonal projection $\Pi$ with $\Pi\mathbf 1=0$ and
+\[
+ F(H,c,\Pi)\;\ge\;\tau(H)+\beta\,(z(H)-cn)+\frac{j(c+1-n)}m .
+\]
+\end{lemma}
+For $j=0$ this gives \eqref{eq:classes:W}. In the induction, $j$ is the number of vertices that have been removed and were adjacent to all of $H$.
+\begin{proof}
+We use induction on $n$.
+
+\emph{Case $n=1$.} Let $\Pi=0$. The left side is $0$ and the right side is $-\beta c+\frac{jc}m=-\frac{(m-1-j)c}m$. If $c>0$, then $j<C\le m$, so $j\le m-1$. In both cases the right side is at most $0$.
+
+\emph{Case where $H$ is disconnected.} Let $H$ be the disjoint union of $H_1$ and $H_2$ with $n_1$ and $n_2$ vertices. We add the projections for $H_1$ and $H_2$. All terms on the right side except the last are additive, and for the last
+\[
+ \frac{j(c+1-n_1)}m+\frac{j(c+1-n_2)}m-\frac{j(c+1-n)}m=\frac{j(c+1)}m\ge0 .
+\]
+
+\emph{Case where $H$ is connected, $n\ge2$ and $c\le1$.} Let $\Pi=I-\frac1nJ$. Since $L_H\mathbf 1=0$, we have $F(H,c,\Pi)=z-c(n-1)$ with $z=z(H)$. From $j=C-c\ge C-1>m-2$ we get $j\ge m-1$. We have $\tau(H)\le n-1$, and $z\ge2(n-1)$ because $H$ is connected. So $m$ times the difference of the two sides is at least
+\begin{multline*}
+ m\bigl(z-c(n-1)\bigr)-m(n-1)-(m-1)(z-cn)-j(c+1-n)\\
+ =\bigl(z-2(n-1)\bigr)+\bigl(j-(m-1)\bigr)(n-1-c)+(n-1)(1-c)\ge0 .
+\end{multline*}
+
+\emph{Case where $H$ is connected, $n\ge2$ and $c>1$.} Let $r$ be a vertex adjacent to all others. Then $j+1<C$, and $H-r$ is trivially perfect. Let $\Pi'$ be the projection for $H-r$ and $j+1$, extended by zero to $\R^{V(H)}$. Let $w$ be the vector with entry $-(n-1)$ at $r$ and $1$ elsewhere, and
+$\Pi=\Pi'+ww^{\mathsf T}/|w|^2$. As $\Pi'\mathbf 1=0$, we have $\Pi'w=0$, so $\Pi$ is a projection, and $\Pi\mathbf 1=0$ because the entries of $w$ add up to $0$. Now $L_Hw=nw$. If a vector $x$ is zero at $r$ and its entries add up to $0$, then $L_Hx=L_{H-r}x+x$. Therefore
+\[
+ F(H,c,\Pi)=F(H-r,c-1,\Pi')+n-c .
+\]
+By the induction hypothesis, $\tau(H)\le1+\tau(H-r)$ and $z(H)=z(H-r)+2(n-1)$,
+\begin{align*}
+ F(H-r,c-1,\Pi')&\ge\tau(H-r)+\beta\bigl(z(H-r)-(c-1)(n-1)\bigr)+\frac{(j+1)(c+1-n)}m\\
+ &\ge\tau(H)-1+\beta\bigl(z(H)-cn\bigr)+\beta(c+1-n)+\frac{(j+1)(c+1-n)}m .
+\end{align*}
+Since $\beta+\frac1m=1$, the right side is the bound that we want minus $n-c$.
+\end{proof}
+
+\paragraph{Connected split graphs.} Let $H$ be a connected split graph. We divide its vertices into a clique $K$ and an independent set $I$ so that $k=|K|$ is as large as possible, and put $q=|I|$. Then $k\ge1$. No vertex of $I$ is adjacent to all of $K$, because we could move it to $K$. Every $i\in I$ has a neighbour in $K$, since $H$ is
+connected and $I$ is independent. Therefore $1\le d_i\le k-1$ for $i\in I$. Let $E=\sum_Id_i$ be the number of edges between $K$ and $I$. Then
+\[
+ q\le E\le(k-1)q,\qquad z:=z(H)=k(k-1)+2E,\qquad g:=g(H,c)=z-c(k+q).
+\]
+We put $\sigma=\sum_I(d_i-c)^+$ and $s=\sum_I(c-d_i)^+$, so that $\sigma-s=E-cq$.
+
+We mostly use two projections. Let $\Pi_1$ be the projection onto the span of the vectors that are supported on $K$ with sum $0$ and of the coordinate vectors $e_i$ for $i\in I$ with $d_i>c$. Let $\Pi_2=I-\frac1{k+q}J$. Since the degrees in $K$ add up to $k(k-1)+E$,
+\begin{align}
+ F_1&:=F(H,c,\Pi_1)=k(k-1)+\bigl(1-\tfrac1k\bigr)E-c(k-1)+\sigma,\notag\\
+ F_2&:=F(H,c,\Pi_2)=z-c(k+q-1)=g+c.\label{eq:classes:F2}
+\end{align}
+The formula for $F_1$ uses the following fact. If $T$ is a set of vertices that spans $e(T)$ edges and $\Pi_T$ is the projection onto the vectors that are supported on $T$ and have sum $0$, then
+\begin{equation}\label{eq:classes:PT}
+ F(H,c,\Pi_T)=\Bigl(1-\frac1{|T|}\Bigr)\sum_{v\in T}d_v+\frac{2e(T)}{|T|}-c(|T|-1).
+\end{equation}
+A direct calculation with $E-cq=\sigma-s$ gives
+\begin{equation}\label{eq:classes:splitkey}
+ mk\bigl(F_1-(k-1)-\beta g\bigr)=(k-m)\bigl(k(k-1-c)+E\bigr)+k\sigma+k(m-1)s .
+\end{equation}
+
+\emph{Case $c\le1$.} Then $m=1$ and $\beta=0$. Since $\tau(H)\le k+q-1$ and $E\ge q$,
+\[
+ F_2-\tau(H)\ge k(k-1)+2q-2(k+q-1)=(k-1)(k-2)\ge0 .
+\]
+From now on $c>1$ and $m\ge2$.
+
+\emph{An estimate for $m>k$.} In this case $c>m-1\ge k$, so $d_i<c$ for all $i\in I$ and $\sigma=0$. Let $\rho=c-k+1$. Then $\rho>m-k\ge1$ and $s=\sum_I(c-d_i)\ge\rho q$. As $E\le(k-1)q$, the right side of \eqref{eq:classes:splitkey} is
+\begin{equation}\label{eq:classes:mk}
+\begin{aligned}
+ (m-k)k\rho-(m-k)E+k(m-1)s&\ge(m-k)k\rho-\rho(k-1)q+k(m-1)\rho q\\
+ &=(m-k)k\rho+\rho q\bigl(k(m-1)-(k-1)\bigr).
+\end{aligned}
+\end{equation}
+
+\emph{Case I: some vertex of $K$ has no neighbour in $I$.} This vertex and $I$ form an independent set, so $\tau(H)\le k-1$. It is enough to show that the right side of \eqref{eq:classes:splitkey} is nonnegative. If $m<k$, then $c\le m\le k-1$ and all its terms are nonnegative. If $m=k$, the first term is $0$ and the others are
+nonnegative. If $m>k$, we use \eqref{eq:classes:mk}.
+
+\emph{Case II: every vertex of $K$ has a neighbour in $I$.} Then $E\ge k$, and $\tau(H)\le k$. As $E\le(k-1)q$, we have $k\ge2$ and $q\ge2$. By \eqref{eq:classes:splitkey}, and by \eqref{eq:classes:F2} with $g-\beta g=\frac gm$, it is enough to prove one of
+\begin{align}
+ (k-m)\bigl(k(k-1-c)+E\bigr)+k\sigma+k(m-1)s&\ge mk,\label{eq:classes:A}\\
+ g&\ge m(k-c),\label{eq:classes:B}
+\end{align}
+except in four situations that we treat with other projections.
+
+Suppose first that $m>k$. By \eqref{eq:classes:mk} with $q\ge2$, $\rho\ge1$ and $m-k\ge1$, the left side of \eqref{eq:classes:A} is at least $k+2k(m-1)-2(k-1)=mk+k(m-3)+2>mk$, where we used $m\ge k+1\ge3$.
+
+Suppose next that $m<k$, and let $Q=(k-m)(k-c)$. Then $k-c\ge k-m\ge1$ and $Q\ge1$. We have
+\[
+ g-m(k-c)=Q-k+E+\sigma-s .
+\]
+If $s\le Q+E-k+\sigma$, this is nonnegative and \eqref{eq:classes:B} holds. Otherwise $s>Q+E-k$. Since $(k-m)(k-1-c)=Q-(k-m)$, the left side of \eqref{eq:classes:A} is at least
+\[
+ kQ-k(k-m)+(k-m)E+k(m-1)(Q+E-k).
+\]
+This increases with $E$, and for $E=k$ it equals $kmQ\ge km$.
+
+Suppose finally that $m=k$. Then $d_i\le k-1<c$ for $i\in I$, so $\sigma=0$ and $s=cq-E>(k-1)q-E$. Now \eqref{eq:classes:A} says that $(k-1)s\ge k$, and \eqref{eq:classes:B} says that $E-s\ge k$. Suppose that both fail. Then $s<\frac k{k-1}$ and $E<k+s$.
+\begin{itemize}[leftmargin=1.6em]
+\item If $k\ge5$, then $s\le\frac54$ and so $E\le k+1$. But $s>2(k-1)-(k+1)=k-3\ge2$, a contradiction.
+\item If $k=4$, then $s<\frac43$ and $E\le5$. If $q\ge3$, then $s>9-5=4$, a contradiction. If $q=2$, then $6-E<s<\frac43$, so $E=5$.
+\item If $k=3$, then $s<\frac32$ and $E\le4$. If $q\ge3$, then $s>6-4=2$, a contradiction. So $q=2$ and $E\in\{3,4\}$.
+\item The remaining case is $k=2$.
+\end{itemize}
+It remains to find projections for $m=k=2$ and for the three cases with $m=k\in\{3,4\}$ and $q=2$. In each of them we have to show that $F(H,c,\Pi)\ge k+\beta g$.
+
+\emph{$m=k=2$.} All $d_i$ are $1$, so $E=q$ and $g=2+2q-c(2+q)$. Let $K=\{u,v\}$. There are $i,j\in I$ with $i\sim u$ and $j\sim v$, and $i\ne j$ because $d_i=1$. Let $\Pi$ be the projection onto the span of $e_u-e_i$ and $e_v-e_j$. For an edge $xy$, the projection onto $e_x-e_y$ contributes $\frac12(d_x+d_y)+1-c$. Since
+$d_u+d_v=2+q$, we get $F(H,c,\Pi)=\frac12(q+4)+2-2c=\frac q2+4-2c$, and
+\[
+ F(H,c,\Pi)-2-\tfrac12g=\tfrac12(c-1)(q-2)\ge0 .
+\]
+
+\emph{$m=k=3$, $q=2$, $E=3$.} One vertex $i$ of $I$ has degree $2$ and the other has degree $1$. We use \eqref{eq:classes:PT} with $T=K\cup\{i\}$. The degrees in $T$ add up to $6+3+2=11$ and $e(T)=5$, so $F=\frac34\cdot11+\frac{10}4-3c=\frac{43}4-3c$. We need $3+\frac23(12-5c)=11-\frac{10}3c$, and this is smaller, because $c>2$.
+
+\emph{$m=k=3$, $q=2$, $E=4$.} Both vertices $i,j$ of $I$ have degree $2$. We take the projection onto the vectors with sum $0$ that are orthogonal to $e_i-e_j$, that is, $\Pi_2$ minus the projection onto $e_i-e_j$. The vertices $i$ and $j$ are not adjacent, so the second projection contributes $\frac12(2+2)-c=2-c$. As
+$F_2=14-4c$, we get $F=12-3c$. We need $3+\frac23(14-5c)=\frac{37}3-\frac{10}3c$, and this is smaller, because $c>1$.
+
+\emph{$m=k=4$, $q=2$, $E=5$.} One vertex $i$ of $I$ has degree $3$ and the other has degree $2$. We use \eqref{eq:classes:PT} with $T=K\cup\{i\}$. The degrees in $T$ add up to $12+5+3=20$ and $e(T)=9$, so $F=\frac45\cdot20+\frac{18}5-4c=\frac{98}5-4c$. We need $4+\frac34(22-6c)=\frac{41}2-\frac92c$, and this is smaller, because $c>3$.
+
+This proves \eqref{eq:classes:W} for connected split graphs. [\lean{Wset\_of\_split}]
+
+\paragraph{Complete multipartite graphs.} Let $H$ be complete multipartite with parts of sizes $q_1,\dots,q_p$, and let $n=\sum_iq_i$, $S=\sum_iq_i^2$ and $Q=\max_iq_i$. Then $\tau(H)=n-Q$ and $z(H)=n^2-S$. The Laplacian eigenvalues are $0$, then $n$ with multiplicity $p-1$, for the vectors with sum $0$ that are constant on the parts, and
+$n-q_i$ with multiplicity $q_i-1$ for each $i$, for the vectors with sum $0$ that are supported on the $i$th part. So we have to show that
+\begin{equation}\label{eq:classes:multi}
+ (p-1)(n-c)^++\sum_i(q_i-1)(n-q_i-c)^+\;\ge\;n-Q+\beta\,g,\qquad g=n^2-S-cn .
+\end{equation}
+We note that $p\le n\le S\le Qn$.
+
+\emph{Case $c\ge n$.} Then $-g=cn-n^2+S\ge S\ge n$, and $\beta\ge1-\frac1n$ because $m\ge c\ge n$. So the right side of \eqref{eq:classes:multi} is at most $n-Q-(n-1)\le0$.
+
+\emph{Case $c\le n-Q$.} All eigenvalues except one $0$ are at least $c$, so the left side is $g+c$, and we need $\frac gm\ge n-Q-c$. This holds because $g=n(n-c)-S\ge n(n-c-Q)$, and $m\le n$ because $m<c+1\le n+1$.
+
+\emph{Case $n-Q<c<n$ and $m=1$.} Then $n-Q<1$, so $n=Q$. Since $\beta=0$, the right side is $0$.
+
+\emph{Case $n-Q<c<n$ and $m\ge2$.} Then $\beta\ge\frac12$. We have to show that
+\begin{equation}\label{eq:classes:multisum}
+ \sum_i\Bigl[(q_i-1)(n-q_i-c)^++(1-\beta q_i)(n-q_i-c)\Bigr]\ge n-c-Q,
+\end{equation}
+because $\sum_i(1-\beta q_i)(n-q_i-c)=p(n-c)-n-\beta g$. The right side is negative.
+
+Suppose first that $c\le n-1$. We show that no term of the sum is negative. If $n-q_i-c\ge0$, the term is $(1-\beta)q_i(n-q_i-c)\ge0$. If $n-q_i-c<0$, then $q_i\ge2$, so $1-\beta q_i\le0$ and the term is again nonnegative.
+
+Suppose now that $n-1<c<n$. Then $m=n$, and $n-q_i-c<0$ for all $i$. Put $y=c-n+1\in(0,1)$. The term for $i$ is
+\[
+ (\beta q_i-1)(q_i-1+y)=(\beta q_i-1)(q_i-1)+y(\beta q_i-1).
+\]
+The first product is $0$ if $q_i=1$ and nonnegative if $q_i\ge2$. Since $\beta n=n-1$, the numbers $y(\beta q_i-1)$ add up to $y(n-1-p)\ge-y$. The right side of \eqref{eq:classes:multisum} is $1-y-Q\le-y$. This proves \eqref{eq:classes:multi}. [\lean{CT.phM\_ge}]
+
+\smallskip
+So \eqref{eq:classes:W} holds for the components of every graph $G$ as in (a), and $\LE(G)\ge2\tau(G)$. [\lean{lapEnergy\_ge\_two\_tau\_of\_components}]
+
+\subsection{At most one cycle in every component: part (b)}\label{sec:classes:cycles}
+Let
+\[
+ \lambda_2=\frac{43\sqrt5-15}{41},\qquad c_*=\frac{5-\sqrt5}2,\qquad\eta=2-\lambda_2=\frac{97-43\sqrt5}{41}\approx0.0207 .
+\]
+In this subsection and in the proof of (e), a labelled graph is a graph $H$ with integers $k_v\ge d_H(v)$, and $X(H)=\operatorname{diag}(k_v-c)-A_H$. There is no upper bound on the labels. If $k_v=d_H(v)$ for all $v$, then $X(H)=L_H-cI$. When vertices are deleted, the others keep their labels, and $X$ of the smaller graph is a principal submatrix of $X(H)$.
+
+\begin{lemma}[\lean{Cyc.tn\_cycle}]\label{lem:classes:cycle}
+Let $0\le c\le2$, and let the cycle $C_r$ have labels $k_i\ge2$. Then $\nuc{X(C_r)}\ge2\lceil r/2\rceil=2\tau(C_r)$, except possibly if $r=5$ and all labels are $2$.
+\end{lemma}
+\begin{proof}
+If $r$ is even, we apply Lemma~\ref{lem:classes:norm}~\ref{it:classes:match} to a perfect matching. Let $r$ be odd. We have to show that the norm is at least $r+1$. We write $k_i-c=\delta+z_i$ with $\delta=2-c\in[0,2]$ and integers $z_i\ge0$.
+
+\emph{Step 1.} We apply Lemma~\ref{lem:classes:norm}~\ref{it:classes:refl} to $S=I-\frac2rJ$, for which $S^2=I$. The cycle has $2r$ ordered pairs of adjacent vertices, so
+\begin{equation}\label{eq:classes:J}
+ \nuc{X(C_r)}\ge\Bigl(1-\frac2r\Bigr)\sum_i(\delta+z_i)+4 .
+\end{equation}
+If $\delta\ge1$, the right side is at least $r+2$. If $r=3$, it is at least $4$. So we may assume that $\delta<1$ and $r\ge5$.
+
+\emph{Step 2.} If $z_i\ge2$ for some $i$, we match the other $r-1$ vertices in pairs. Lemma~\ref{lem:classes:norm}~\ref{it:classes:match} gives the lower bound $(r-1)+\delta+2\ge r+1$. So we may assume that all $z_i$ are $0$ or $1$.
+
+\emph{Step 3: $r=5$ and $r=7$.} For $r=5$ and $z\ne0$ the norm is at least $6$, and for $r=7$ it is at least $8$. We check this by computer as described below.
+
+\emph{Step 4: $r\ge9$ and $z_i=1$ for some $i$.} We cut the cycle into the path on the $8$ vertices after $i$ and the remaining path, which has $r-8$ vertices. This number is odd, and $i$ is the last vertex of the remaining path. By the computer check below the first path contributes at least $9-\delta$, for all possible labels. In the second
+path we match all vertices except $i$, which gives at least $(r-9)+(1+\delta)$. The sum is $r+1$.
+
+\emph{Step 5: $r\ge9$ and $z=0$.} For $r=9$ the norm is at least $10$ by the computer check. For $r\ge11$ we cut off a path with $10$ vertices, which contributes at least $12-\delta$ by the computer check. The remaining path has $r-10$ vertices, and we match all of them except one end vertex. This gives $(r-11)+\delta$, and the sum is $r+1$.
+\end{proof}
+
+\paragraph{The finite check.} Steps 3, 4 and 5 use the following bounds, for $0\le\delta<1$. Here $P_r$ is the path on $r$ vertices, and the matrix is $\delta I+\operatorname{diag}(z)-A$.
+\begin{center}
+\small
+\begin{tabular}{@{}lccc@{}}
+\toprule
+graph & $z$ & number of vectors $z$ & lower bound for the norm\\
+\midrule
+$C_5$ & $\{0,1\}^5$, $z\ne0$ & $31$ & $6$\\
+$C_7$ & $\{0,1\}^7$ & $128$ & $8$\\
+$C_9$ & $0$ & $1$ & $10$\\
+$P_8$ & $\{0,1\}^8$ & $256$ & $9-\delta$\\
+$P_{10}$ & $0$ & $1$ & $12-\delta$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For each of these $417$ matrices the certificate divides the interval $[0,1]$ for $\delta$ into one or two parts, with a division point that is a multiple of $\frac1{64}$. For each part it contains an integer $d>0$ and a symmetric integer matrix $S$ with $S^2=d^2I$. By
+Lemma~\ref{lem:classes:norm}~\ref{it:classes:refl} the norm is at least $\frac1d\tr(XS)$. Both this number and the claimed bound are affine functions of $\delta$, so it is enough to compare them at the two ends of the part. All of these comparisons are between rational numbers. There are $422$ matrices $S$ in total. They are in the file
+\texttt{lean/CycCertData.lean} of the repository, and Lean checks them.
+
+\begin{lemma}[\lean{oneCycle\_ind}]\label{lem:classes:onecycle}
+Let $0\le c\le2$, $0\le D\le2$ and $-1\le s\le0$ with $s(2-2c)\le D$. Let $H$ be a labelled graph in which every component has at most one cycle. If $H$ contains an induced $5$-cycle whose labels are all $2$, assume also that
+\begin{equation}\label{eq:classes:star}
+ \nuc{X(C_5)}\ge3(2-D)+5s(2-c)\qquad\text{for the $5$-cycle with all labels $2$.}
+\end{equation}
+Then $\nuc{X(H)}\ge(2-D)\,\tau(H)+s\sum_v(k_v-c)$.
+\end{lemma}
+\begin{proof}
+We use induction on the number of vertices. The hypotheses pass to induced subgraphs, and the empty graph is trivial. By Lemma~\ref{lem:classes:norm}~\ref{it:classes:pinch} it is enough to find a nonempty set of vertices for which the norm of the corresponding block of $X(H)$ is at least the amount by which the right side decreases when we delete the set.
+
+\emph{A vertex $v$ of degree $0$.} Deleting it does not change $\tau$, and $|k_v-c|\ge s(k_v-c)$ because $|s|\le1$.
+
+\emph{A vertex $x$ of degree $1$.} Let $y$ be its neighbour. We delete both. Then $\tau$ decreases by at most $1$, and the norm of the block is at least $2$ by Lemma~\ref{lem:classes:norm}~\ref{it:classes:match}. Since $k_x,k_y\ge1$ and $s\le0$, we have $s(k_x+k_y-2c)\le s(2-2c)\le D$. So the right side decreases by at most $(2-D)+D=2$.
+
+\emph{All degrees are at least $2$.} A connected graph with at most one cycle has at most as many edges as vertices. Hence all degrees are equal to $2$, and every component is a cycle. We delete one of them, $C_r$. Its labels are at least $2\ge c$, so $s\sum(k_v-c)\le0$ on it. Unless $r=5$ and all labels are $2$, Lemma~\ref{lem:classes:cycle} shows that the
+norm of the block is at least $2\tau(C_r)\ge(2-D)\tau(C_r)$. In the exceptional case we use \eqref{eq:classes:star}, because $\tau(C_5)=3$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:classes}~(b)]
+Every component of $G$ has at most as many edges as vertices, so the average degree satisfies $0<c\le2$. We take $k_v=d_G(v)$. Then $X(G)=L-cI$ and $\sum_v(k_v-c)=0$. If Lemma~\ref{lem:classes:onecycle} applies with some $D$ and $s$, then $\LE(G)\ge(2-D)\tau(G)$.
+
+\emph{No component is a $5$-cycle.} An induced $5$-cycle whose vertices all have degree $2$ in $G$ is a component. So \eqref{eq:classes:star} is not needed, and with $D=s=0$ we get $\LE(G)\ge2\tau(G)$. [\lean{lapEnergy\_ge\_two\_tau\_of\_oneCycle}]
+
+\emph{The general case.} Let $E=\nuc{X(C_5)}$ for the $5$-cycle with all labels $2$. Its Laplacian eigenvalues are $0$, $c_*$ (twice) and $5-c_*$ (twice). By \eqref{eq:classes:J} we have $E\ge3(2-c)+4=10-3c$. If $c_*\le c\le2$, the eigenvalues give
+\[
+ E=c+2(c-c_*)+2(5-c_*-c)=c+10-4c_*=c+2\sqrt5 .
+\]
+If $E\ge6$, then \eqref{eq:classes:star} holds with $D=s=0$, and $\LE(G)\ge2\tau(G)>\lambda_2\tau(G)$. This includes all $c\le\frac43$.
+
+Let $E<6$, so that $c>\frac43$. We put
+\[
+ D=\frac{2(6-E)(c-1)}{c+4},\qquad s=-\frac{6-E}{c+4}.
+\]
+Then $s(2-2c)=D$. We have $0<6-E\le3c-4\le2$, and therefore $-1\le s\le0$ and $0\le D\le2$. In \eqref{eq:classes:star} there is equality, because
+\[
+ 3(2-D)+5s(2-c)=6-\frac{(6-E)\bigl(6(c-1)+5(2-c)\bigr)}{c+4}=6-(6-E)=E .
+\]
+So $\LE(G)\ge(2-D)\tau(G)$. As $\tau(G)\ge1$, it remains to show that $D<\eta$, that is, $2(6-E)(c-1)-\eta(c+4)<0$. The number $c$ is rational, so $c\ne c_*$. We use the identity $2(3c_*-4)(c_*-1)=\eta(c_*+4)$, in which both sides are equal to $18-8\sqrt5$.
+
+If $c<c_*$, then $6-E\le3c-4$ and
+\[
+ 2(6-E)(c-1)-\eta(c+4)\le2(3c-4)(c-1)-\eta(c+4)=6(c-c_*)(c-c')
+\]
+with $c'=\frac{8-4\eta}{6c_*}<1$. This is negative, because $c'<c<c_*$.
+
+If $c>c_*$, then $6-E=6-2\sqrt5-c$. This is equal to $3c-4$ at $c=c_*$, so the expression $2(6-E)(c-1)-\eta(c+4)$ vanishes there, and it is equal to $-2(c-c_*)(c-c'')$ with $c''=\frac{6-2\sqrt5+2\eta}{c_*}<1.14<c_*$. This is negative as well. So $D<\eta$ and $\LE(G)\ge(2-D)\tau(G)>\lambda_2\tau(G)$.
+[\lean{lapEnergy\_gt\_lam2\_of\_oneCycle}]
+
+\emph{The constant is best possible.} Let $G$ consist of $x\ge1$ copies of $C_5$ and $y$ copies of $K_2$, and let $\varrho=y/x$. The average degree is $c=\frac{10+2\varrho}{5+2\varrho}$, which tends to $c_*$ when $\varrho$ tends to
+$\frac{5(2-c_*)}{2(c_*-1)}=\frac{5(1+\sqrt5)}4$. We let $\varrho$ approach this value from below through rational numbers, so that $c$ decreases to $c_*$. Each $K_2$ contributes $c+(2-c)=2$ to the energy, and $\tau(G)=3x+y$. Hence
+\[
+ \frac{\LE(G)}{\tau(G)}=\frac{c+2\sqrt5+2\varrho}{3+\varrho}\;\longrightarrow\;\frac{5+4\sqrt5}{\frac14(17+5\sqrt5)}=\frac{43\sqrt5-15}{41}=\lambda_2 .
+\]
+These graphs have maximum degree $2$, so the constant in Theorem~\ref{thm:maxdeg}~(a) is also best possible. [\lean{lam2\_best}]
+\end{proof}
+
+\subsection{Cographs: part (c)}
+We use the numbers $n$, $z$, $\tau$, $\Phi$ and $g$ of Section~\ref{sec:classes:tools} and, for a graph $H$ with independence number $\alpha(H)$ and $c\ge0$,
+\[
+ N(H,c)=\tr(cI-L_H)^+,\qquad\text{so that}\qquad\Phi(H,c)=g(H,c)+N(H,c).
+\]
+All of these numbers are additive over components. Since $L_H$ is PSD and has the eigenvalue $0$, we have $N(H,c)\ge c$ if $H$ is not empty.
+
+\paragraph{The constant cannot be larger.} For even $s$ let $H_s$ be the graph $K_{s,s}$ with a perfect matching added inside each side. It is the join of two copies of the disjoint union of $\frac s2$ edges. Let $G_s$ be the disjoint union of $H_s$ and two copies of $K_s$. Cographs are closed under disjoint unions and joins, so $G_s$ is a cograph. The
+graph $H_s$ has $2s$ vertices of degree $s+1$. By \eqref{eq:classes:joinspec} below, its Laplacian eigenvalues are $0$, $2s$, $s$ with multiplicity $s-2$, and $s+2$ with multiplicity $s$. The average degree of $G_s$ is $s$, and $\Phi(H_s,s)=s+2s=3s$ and $\Phi(K_s,s)=0$, so $\LE(G_s)=6s$. Since $\alpha(H_s)=\frac s2$, we have
+$\tau(G_s)=\frac32s+2(s-1)=\frac72s-2$. The ratio is $\frac{12}{7-4/s}$, which tends to $\frac{12}7$. [\lean{cograph\_best}]
+
+\paragraph{Structure of cographs.} \emph{A cograph with at least two vertices is a disjoint union or a join of two smaller cographs.} We show by induction that a graph with at least two vertices and no induced path on four vertices is disconnected or has a disconnected complement. This is clear for two vertices. Otherwise we remove a vertex $v$. The
+complement of a path on four vertices is again such a path, so we may assume that $G-v$ is disconnected. If $v$ is adjacent to all other vertices, the complement of $G$ is disconnected. If $v$ has no neighbour in some component of $G-v$, then $G$ is disconnected. Otherwise $v$ has a neighbour in every component and a non-neighbour in some component $C$. As $C$ is
+connected, it contains adjacent vertices $x,y$ with $y\sim v$ and $x\not\sim v$. Let $w$ be a neighbour of $v$ in another component. Then $x,y,v,w$ induce a path on four vertices, a contradiction.
+
+\paragraph{Joins.} Let $H$ be the join of $H_1$ and $H_2$, and let $n_i,z_i,\alpha_i,\tau_i$ be their numbers of vertices, degree sums, independence numbers and vertex cover numbers, with $n_1\le n_2$. Then
+\[
+ n=n_1+n_2,\qquad\alpha=\max(\alpha_1,\alpha_2),\qquad\tau=n-\alpha\le n_1+\tau_2,\qquad z=2n_1n_2+z_1+z_2 .
+\]
+The Laplacian eigenvalues of $H$ are
+\begin{equation}\label{eq:classes:joinspec}
+ 0,\quad n,\quad n_2+\lambda\ (\lambda\in\Lambda_1),\quad n_1+\lambda\ (\lambda\in\Lambda_2),
+\end{equation}
+where $\Lambda_i$ consists of the Laplacian eigenvalues of $H_i$ without one eigenvalue $0$. The eigenvectors for $0$ and $n$ are constant on both parts, and the others are supported on one part and have sum $0$. It follows by induction that all Laplacian eigenvalues of a cograph are integers.
+
+Let $c_1=c-n_2$ and $c_2=c-n_1$, so that $c_1\le c_2$. From \eqref{eq:classes:joinspec} we get
+\begin{equation}\label{eq:classes:joinN}
+ N(H,c)=\begin{cases}
+ cn-z&\text{if }c\ge n,\\
+ (n-c)+N(H_1,c_1)+N(H_2,c_2)&\text{if }c<n\text{ and }c_1\ge0,\\
+ n_1+N(H_2,c_2)&\text{if }c_1<0\le c_2,\\
+ c&\text{if }c_2<0.
+ \end{cases}
+\end{equation}
+Also $g(H,c)=g(H_1,c_1)+g(H_2,c_2)$ with $g(H_i,c_i)=z_i-c_in_i$, where the $c_i$ may be negative.
+
+\paragraph{What we prove.} Let $\eta_0=2$, $\eta_1=1$, $\eta_2=\frac13$, and $\eta_c=0$ for integers $c\ge3$. For all cographs $H$ we show that
+\begin{align}
+ 7N(H,c)+g(H,c)&\ge6\tau(H)-\eta_c\,n(H)&&\text{for all integers }c\ge0,\label{eq:classes:C1}\\
+ 7N(H,c)+3g(H,c)&\ge6\tau(H)&&\text{for }c=0,1,2,3.\label{eq:classes:C2}
+\end{align}
+As the Laplacian eigenvalues of $H$ are integers, $N(H,c)$ and $g(H,c)$ are affine functions of $c$ on each interval between consecutive integers. Hence $7N+g\ge6\tau$ for all real $c\ge3$, and $7N+3g\ge6\tau$ for all real $c\in[0,3]$. With $N=\Phi-g$ these inequalities become $\Phi\ge\frac67\tau+\frac67g$ and $\Phi\ge\frac67\tau+\frac47g$. We apply
+Lemma~\ref{lem:classes:components} with $a=\frac67$ and get $\LE(G)\ge\frac{12}7\tau(G)$. [\lean{lapEnergy\_ge\_of\_cograph}]
+
+Three further inequalities are used in the proof.
+
+\emph{First, for every graph,}
+\begin{equation}\label{eq:classes:T}
+ z+y\alpha\ge xn\qquad\text{for }(x,y)=(2,2),\ (4,6),\ (\tfrac52,3),\ (\tfrac32,\tfrac32).
+\end{equation}
+By Tur\'an's theorem for the complement, $z\ge\sum_iq_i(q_i-1)$ for some integers $q_1,\dots,q_\alpha\ge1$ with sum $n$. The numbers $q(q-1)+y-xq$ are $(q-1)(q-2)$, $(q-2)(q-3)$, $(q-\frac32)(q-2)$ and $(q-1)(q-\frac32)$ in the four cases, and these are nonnegative for every integer $q$.
+
+\emph{Second, for every graph with $n\ge1$ vertices and every integer $c$ with $0\le c\le n$,}
+\begin{equation}\label{eq:classes:E}
+ 7N(H,c)+g(H,c)+7(n-c)\ge6n .
+\end{equation}
+We know that $N\ge c$ and $N\ge\tr(cI-L_H)=cn-z$. If $z\ge(n-1)c$, the left side is at least $7c+z-cn+7n-7c\ge7n-c\ge6n$. If $z<(n-1)c$, it is at least $6(cn-z)+7(n-c)>6c+7n-7c\ge6n$.
+
+\emph{Third, for every cograph $H$ with $n\ge1$ vertices,}
+\begin{equation}\label{eq:classes:C3}
+ 7N(H,c)+g(H,c)+3\alpha(H)\ge\tfrac52n(H)+\tfrac72c\qquad\text{for }c=0,1,2.
+\end{equation}
+For $c=0$ this is \eqref{eq:classes:T}. If it holds for the components of $H$, we can add up, because the term $\frac72c\ge0$ then occurs once for every component. So we may assume that $H$ is connected. For $K_1$ we have $N=c$ and $g=-c$, and $6c+3\ge\frac52+\frac72c$. Otherwise $H$ is the join of $H_1$ and $H_2$ as above.
+
+Let $c=1$. Then $N=1$, because the nonzero eigenvalues are at least $1$. By \eqref{eq:classes:T} with $(x,y)=(\frac32,\frac32)$ and $3\alpha\ge\frac32(\alpha_1+\alpha_2)$, the left side is at least $7-n+2n_1n_2+\frac32n=7+\frac12n+2n_1n_2$. This minus the right side is at least $2(n_1-1)(n_2-1)+\frac32>0$.
+
+Let $c=2$. For $H=K_2$ the left side is $14+2-4+3=15$ and the right side is $12$. If $n_1=1$ and $n_2\ge2$, then $N=1+N(H_2,1)$, $g=z_2-2$ and $\alpha=\alpha_2$. By the case $c=1$ for $H_2$ the left side is
+\[
+ 5+n_2+\bigl[7N(H_2,1)+z_2-n_2+3\alpha_2\bigr]\ge5+n_2+\tfrac52n_2+\tfrac72\ge\tfrac52(n_2+1)+7 .
+\]
+If $n_1\ge2$, then $N=2$, and as for $c=1$ the left side is at least $14+2n_1n_2-\frac12n$. This minus the right side is at least $2(n_1-\frac32)(n_2-\frac32)+\frac52>0$.
+
+\paragraph{Proof of \eqref{eq:classes:C1}.} We use induction on $n$. Both sides are additive, so we may assume that $H$ is connected. For $K_1$ the left side is $6c\ge0$ and $\tau=0$. Let $H$ be the join of $H_1$ and $H_2$, and let
+\[
+ F=7N(H,c)+g(H,c)-6\tau(H),\qquad B=z_2+6\alpha_2-4n_2,\qquad R=z_1+6(\alpha-\alpha_2).
+\]
+Then $B\ge0$ by \eqref{eq:classes:T}, and $R\ge0$.
+
+\emph{Case $c=0$.} Here $N=0$, and the claim is $z+6\alpha\ge4n$, which is part of \eqref{eq:classes:T}.
+
+\emph{Case $c=1$.} Here $N=1$, and the claim is $z+6\alpha\ge6n-7$.
+\begin{itemize}[leftmargin=1.6em]
+\item If $n_1=1$, then $z+6\alpha\ge2n_2+z_2+6\alpha_2\ge6n_2=6n-6$.
+\item If $n_1=2$, then $z+6\alpha=8n_2+B+R$, and we need $6n_2+5$. This is clear if $n_2\ge3$. If $n_2=2$ we need $17$. For $H_2=2K_1$ we have $z_2+6\alpha_2=12$, which gives at least $20$. For $H_2=K_2$ we have $z_2+6\alpha_2=8$. Then $R\ge2$, because $z_1=2$ if $H_1=K_2$, and $\alpha=2>\alpha_2$ if
+$H_1=2K_1$. This gives at least $18$.
+\item If $n_1\ge3$, then $z+6\alpha\ge2n_1n_2+\sum_i(z_i+3\alpha_i)\ge2n_1n_2+\frac52n$, and $2n_1n_2-\frac72n+7=2(n_1-\frac74)(n_2-\frac74)+\frac78>0$.
+\end{itemize}
+
+\emph{Case $c=2$.} We show that $F\ge-\frac13n$. For $K_2$ we have $F=14+2-4-6=6$.
+\begin{itemize}[leftmargin=1.6em]
+\item If $n_1=1$ and $n_2\ge2$, then $N=1+N(H_2,1)$, $g=z_2-2$ and $\tau=1+\tau_2$. By \eqref{eq:classes:C1} for $H_2$ and $c=1$,
+\[
+ F=-1+\bigl[7N(H_2,1)+g(H_2,1)+n_2-6\tau_2\bigr]\ge-1\ge-\tfrac13n .
+\]
+\item If $n_1=2$, then $N=2$ and $F=14+4n_2+z_1+z_2-8(n_2+2)+6\alpha=-2+B+R$. This is at least $-\frac13n$ if $n\ge6$. In the remaining cases $B+R\ge2$, and so $F\ge0$. Let $n_2=2$. If $H_2=2K_1$, then $B=4$, and if $H_2=K_2$, then $R\ge2$ as before. Let $n_2=3$. If $H_1=K_2$, then $R\ge2$. Suppose that $H_1=2K_1$. If $\alpha_2=1$, then $R=6$. If $\alpha_2=2$, then
+$B=z_2\ge2$. If $\alpha_2=3$, then $B=6$.
+\item If $n_1\ge3$, then $N=2$ and $F\ge14+2n_1n_2+\frac52n-8n=2(n_1-\frac{11}4)(n_2-\frac{11}4)-\frac98\ge-1\ge-\frac13n$.
+\end{itemize}
+
+\emph{Case $c\ge3$.} We show that $F\ge0$. There are four subcases.
+
+(i) Let $n\le c$. Then $N=cn-z$, and $z\le n(n-1)\le(c-1)n$. So $F=6(cn-z)-6\tau\ge6n-6\tau\ge0$.
+
+(ii) Let $n_2\le c<n$. Then $0\le c_1\le c_2$ and $n_i-c_i=n-c>0$. By \eqref{eq:classes:joinN} $7N+g=7(n-c)+f_1+f_2$ with $f_i=7N(H_i,c_i)+g(H_i,c_i)$. If $c_2\ge3$, then $f_2\ge6\tau_2$ by induction, and $f_1+7(n_1-c_1)\ge6n_1$ by \eqref{eq:classes:E}. The sum is at least $6(n_1+\tau_2)\ge6\tau$. If $c_2\le2$, we use \eqref{eq:classes:C3}
+for $H_1$ and for $H_2$. As $6\alpha\ge3\alpha_1+3\alpha_2$ and $c_1+c_2=2c-n$,
+\[
+ 7N+g+6\alpha\ge7(n-c)+\tfrac52n+\tfrac72(c_1+c_2)=6n .
+\]
+
+(iii) Let $n_1\le c<n_2$. Then $c_1<0\le c_2$ and
+\[
+ 7N+g=7n_1+z_1+n_1(n_2-c)+f_2,\qquad f_2=7N(H_2,c_2)+g(H_2,c_2).
+\]
+If $c_2\ge3$, then $f_2\ge6\tau_2$ by induction, and $F\ge0$ because $\tau\le n_1+\tau_2$.
+
+If $c_2\le2$ and $n_1\ge4$, we use \eqref{eq:classes:C3} for $H_2$ and \eqref{eq:classes:T} for $H_1$. With $c=n_1+c_2$ we get
+\begin{align*}
+ F&\ge7n_1+\tfrac52n_1+n_1(n_2-c)+\tfrac52n_2+\tfrac72c_2-6n\\
+ &=\tfrac72(n_1+c_2-n_2)+n_1(n_2-c)=(n_1-\tfrac72)(n_2-c)>0 .
+\end{align*}
+
+If $c_2\le2$ and $n_1\le3$, then \eqref{eq:classes:C1} for $H_2$ gives
+\[
+ F\ge n_1(1+n_2-c)-\eta_{c_2}n_2+R .
+\]
+Here $c=n_1+c_2\ge3$ and $n_2\ge c+1$. The possible pairs $(n_1,c_2)$ other than $(3,0)$ are the following.
+\begin{center}
+\small
+\begin{tabular}{@{}ccccc@{}}
+\toprule
+$(n_1,c_2)$ & $c$ & $n_2\ge$ & $n_1(1+n_2-c)-\eta_{c_2}n_2$ & \\
+\midrule
+$(1,2)$ & $3$ & $4$ & $(n_2-2)-\frac13n_2$ & $>0$\\[1pt]
+$(2,1)$ & $3$ & $4$ & $2(n_2-2)-n_2$ & $\ge0$\\[1pt]
+$(2,2)$ & $4$ & $5$ & $2(n_2-3)-\frac13n_2$ & $>0$\\[1pt]
+$(3,1)$ & $4$ & $5$ & $3(n_2-3)-n_2$ & $>0$\\[1pt]
+$(3,2)$ & $5$ & $6$ & $3(n_2-4)-\frac13n_2$ & $>0$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For $(3,0)$ we have $c=3$, $N=3$ and $n_2\ge4$, and a direct calculation gives $F=n_2-6+B+R$. So $F\ge0$ if $n_2\ge6$. For $n_2=4$ and $n_2=5$ we need $B+R\ge2$ and $B+R\ge1$. If $H_1\ne3K_1$, then $R\ge z_1\ge2$. If $H_1=3K_1$ and $\alpha_2\le2$, then $R\ge6$. Let $H_1=3K_1$ and $\alpha_2\ge3$. If $n_2=4$, then $B\ge18-16=2$. If $n_2=5$ and $\alpha_2=3$,
+then $z_2\ge4$ by Tur\'an's theorem, and $B\ge4+18-20=2$. If $n_2=5$ and $\alpha_2\ge4$, then $B\ge24-20=4$.
+
+(iv) Let $c<n_1$. Then $N=c$. We write $n_i=c+u_i$ with integers $u_i\ge1$. By \eqref{eq:classes:T} with $(x,y)=(\frac52,3)$ for $H_1$ and $H_2$
+\[
+ F\ge7c+2n_1n_2-cn+\tfrac52n-6n=(c-\tfrac72)(u_1+u_2)+2u_1u_2\ge2u_1u_2-\tfrac12(u_1+u_2)>0 .
+\]
+This proves \eqref{eq:classes:C1}.
+
+\paragraph{Proof of \eqref{eq:classes:C2}.} As $g=z-cn$ and $\tau=n-\alpha$, the claim is
+\begin{equation}\label{eq:classes:C2b}
+ 7N(H,c)+3z+6\alpha\ge(6+3c)\,n .
+\end{equation}
+We use induction on $n$ and may assume that $H$ is connected. For $c=0$ the claim is three times \eqref{eq:classes:T} with $(x,y)=(2,2)$. For $K_1$ it says that $7c+6\ge6+3c$. Let $H$ be the join of $H_1$ and $H_2$ with $n_1\le n_2$. By the same part of \eqref{eq:classes:T} $3z_2+6\alpha\ge3z_2+6\alpha_2\ge6n_2$, so that
+\begin{equation}\label{eq:classes:C2c}
+ 3z+6\alpha\ge6n_1n_2+6n_2 .
+\end{equation}
+
+\emph{Case $c=1$.} Here $N=1$, so we need $3z+6\alpha\ge9n-7$. If $n_1=1$, then \eqref{eq:classes:C2c} gives $12n_2\ge9n_2+2$. If $n_1\ge2$, then $6n_1n_2\ge12n_2\ge6n$ and $6n_2\ge3n$.
+
+\emph{Case $c=2$.} For $K_2$ we have $N=2$ and $14+6+6\ge24$. Otherwise $N\ge2$. If $n_1=1$ and $n_2\ge2$, then $14+12n_2\ge12n_2+12$. If $n_1=2$, then $14+18n_2\ge12n_2+24$. If $n_1\ge3$, then $24n_2\ge12n$.
+
+\emph{Case $c=3$.} For $K_2$ we have $N=4$ and $28+6+6\ge30$. For $P_3$ we have $N=5$, $z=4$ and $\alpha=2$, and $35+12+12\ge45$. For $K_3$ we have $N=3$ and $21+18+6=45$. So let $n\ge4$.
+\begin{itemize}[leftmargin=1.6em]
+\item If $n_1=1$ and $n_2\ge3$, then $N=1+N(H_2,2)$, and \eqref{eq:classes:C2b} for $H_2$ and $c=2$ gives $7N(H_2,2)+3z_2+6\alpha_2\ge12n_2$. So the left side of \eqref{eq:classes:C2b} is at least $7+6n_2+12n_2\ge15n_2+15$.
+\item If $n_1=n_2=2$, then $N=1+N(H_1,1)+N(H_2,1)$, where $N(K_2,1)=1$ and $N(2K_1,1)=2$. If $H_1=K_2$, the left side is at least $21+24+6+12=63$. If $H_1=2K_1$, it is at least $28+24+12=64$. We need $60$.
+\item If $n_1=2$ and $n_2\ge3$, then $N=2+N(H_2,1)\ge3$, and $21+18n_2\ge15n_2+30$.
+\item If $n_1=3$, then $N\ge3$, and $21+24n_2\ge15n_2+45$.
+\item If $n_1\ge4$, then $30n_2\ge15n$.
+\end{itemize}
+This proves \eqref{eq:classes:C2} and with it part (c) of the theorem. \hfill\qedsymbol
+
+\subsection{Triangle-free graphs: part (d)}
+We prove the following two inequalities for the matrix $P-A$.
+\begin{proposition}\label{prop:classes:tf}
+Let $H$ be a triangle-free graph and $P=\operatorname{diag}(p_u)$ a real diagonal matrix.
+\begin{enumerate}[leftmargin=1.8em,label=(\roman*)]
+\item $\tr(P-A)^+\ge\frac45\tau(H)+\frac25\tr P$.
+\item If $p_u\ge d_u-4$ for every vertex $u$, then $\tr(P-A)^+\ge\frac67\tau(H)+\frac37\tr P$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}[Proof of Theorem~\ref{thm:classes}~(d) from Proposition~\ref{prop:classes:tf}]
+Let $c$ be the average degree of $G$. The matrices $D-cI$ and $cI-D$ have trace $0$. By \eqref{eq:common:energy} and (i), $\LE(G)\ge\frac85\tau(G)$ and $\QE(G)\ge\frac85\tau(G)$. If $c\le4$, then $P=D-cI$ satisfies $p_u=d_u-c\ge d_u-4$, and (ii) gives
+$\LE(G)\ge\frac{12}7\tau(G)$. The average degree of a planar triangle-free graph is less than $4$, as explained after Theorem~\ref{thm:classes}.
+The names in Lean are \lean{lapEnergy\_ge\_of\_triangleFree}, \lean{signlessEnergy\_ge\_of\_triangleFree} and \lean{lapEnergy\_ge\_of\_triangleFree\_meanDegree\_le\_four}.
+\end{proof}
+
+The rest of this subsection proves Proposition~\ref{prop:classes:tf}. We treat both parts together and write
+\[
+ (a,b)=(\tfrac45,\tfrac25)\ \text{in (i)},\qquad(a,b)=(\tfrac67,\tfrac37)\ \text{in (ii)},\qquad\varpi=\frac a{1-b},
+\]
+so that $a=2b$, $b<\frac12$, and $\varpi=\frac43$ in (i) and $\varpi=\frac32$ in (ii). We use the notation of Section~\ref{app:tools} for $X=P-A=M-N$, with $\gamma_u=\mu_u-bp_u=(1-b)\mu_u+b\nu_u$.
+
+\paragraph{Induction.} We use induction on the number of vertices. The hypotheses pass to induced subgraphs, because degrees only become smaller. By Lemma~\ref{lem:common:reduce}~(i) and~(ii) the induction step is finished if there is an isolated vertex or a vertex with $\gamma_x\ge a$. If $v$ has degree $1$ and
+its neighbour is $u$, we delete both. Then $\tau$ decreases by at most $1$. By \ref{fact:min} and the induction hypothesis the step is finished if $\gamma_u+\gamma_v\ge a$, and by \ref{fact:minors} and $b\le1-b$
+\[
+ \gamma_u+\gamma_v\ge2(1-b)\sqrt{\mu_u\mu_v}+2b\sqrt{\nu_u\nu_v}\ge2(1-b)|t_{uv}|+2b|1-t_{uv}|\ge2b=a .
+\]
+So we may assume that $d_u\ge2$ and $\gamma_u<a$ for every $u$. Then $\mu_u<\varpi$ and $\nu_u<\frac ab=2$, and hence
+\begin{equation}\label{eq:classes:range}
+ -2<p_u<\varpi,\qquad|t_{uv}|<\varpi,\qquad|1-t_{uv}|<2 .
+\end{equation}
+Also $m_u<a-(1-b)p_u$ if $p_u\ge0$, and $m_u<a-b|p_u|$ if $p_u\le0$. By Lemma~\ref{lem:common:reduce}~(iii) it is enough to show that $T_v\ge0$ for
+one vertex $v$, where
+\[
+ T_v=\sum_{u\in\bar\Gamma(v)}\gamma_u+\frac{|\xi_v|^2}{\delta_v}-a\,d_v ,
+\]
+and for this it is enough to find numbers $w_v>0$ with $\sum_vw_vT_v\ge0$.
+
+\paragraph{Inequalities at a vertex.} Let $u$ be a vertex, $B=\Gamma(u)$, $d=|B|$, and write $t_v$ for $t_{uv}$. \emph{Since $H$ is triangle-free, $B$ is an independent set}, so that $M[B]-N[B]=\operatorname{diag}(p_v)$, and the two matrices have the same entries off the diagonal. We use the identity \ref{fact:K} and the following inequalities.
+\begin{itemize}[leftmargin=1.6em]
+\item For every nonempty $B'\subseteq B$ with $k=|B'|$,
+\begin{equation}\label{eq:classes:RQ}
+ \sum_{v\in B'}\Bigl[\nu_v+\frac{p_v}k-\frac{t_v^2}{\delta_u}\Bigr]\ge0,\qquad\sum_{v\in B'}\Bigl[\mu_v-\frac{p_v}k-\frac{(1-t_v)^2}{\delta_u}\Bigr]\ge0 .
+\end{equation}
+\item For every real $s$, if $p_u\le0$ and if $p_u\ge0$ respectively,
+\begin{align}
+ \sum_{v\in B}\Bigl[m_u\Bigl(\nu_v+\frac{p_v}d\Bigr)-\frac{m_ut_v^2}{\delta_u}-\frac{|p_u|}{\delta_u}(2st_v-s^2)\Bigr]&\ge0,\label{eq:classes:Rp}\\
+ \sum_{v\in B}\Bigl[m_u\Bigl(\mu_v-\frac{p_v}d\Bigr)-\frac{m_u(1-t_v)^2}{\delta_u}-\frac{p_u}{\delta_u}\bigl(2s(1-t_v)-s^2\bigr)\Bigr]&\ge0.\label{eq:classes:Qp}
+\end{align}
+\item We have
+\begin{equation}\label{eq:classes:X}
+ \sum_{v\in B}\Bigl(\frac{t_v^2}{\delta_u}-\nu_v\Bigr)^+\le\varpi,\qquad\sum_{v\in B}\Bigl(\frac{(1-t_v)^2}{\delta_u}-\mu_v\Bigr)^+\le2 .
+\end{equation}
+\item For all real numbers $y_v$ ($v\in B$),
+\begin{equation}\label{eq:classes:Y}
+\begin{aligned}
+ \nu_u&\ge\sum_{v\in B}\bigl[2y_v(1-t_v)-y_v^2(\nu_v+(d-1)\mu_v)\bigr],\\
+ \mu_u&\ge\sum_{v\in B}\bigl[2y_vt_v-y_v^2(\mu_v+(d-1)\nu_v)\bigr].
+\end{aligned}
+\end{equation}
+\end{itemize}
+
+\emph{Proof of \eqref{eq:classes:RQ}.} By Lemma~\ref{lem:cs} the matrices $M[B']-tt^{\mathsf T}/\delta_u$ and $N[B']-(\mathbf 1-t)(\mathbf 1-t)^{\mathsf T}/\delta_u$ are PSD, where $t$ is the vector of the $t_v$ with $v\in B'$. Let $\rho$ be the mean of these numbers, $V=\sum_{B'}(t_v-\rho)^2$, and $J$ the all-ones matrix on $B'$. Then
+\begin{align*}
+ \sum_{B'}\nu_v&=\tr\bigl((I-\tfrac1kJ)N[B']\bigr)+\tr\bigl(\tfrac1kJM[B']\bigr)-\frac1k\sum_{B'}p_v\\
+ &\ge\frac V{\delta_u}+\frac{k\rho^2}{\delta_u}-\frac1k\sum_{B'}p_v=\sum_{B'}\frac{t_v^2}{\delta_u}-\frac1k\sum_{B'}p_v .
+\end{align*}
+This is the first inequality. The proof of the second is the same with $M$ and $N$ exchanged, $t$ replaced by $\mathbf 1-t$ and $p$ by $-p$. The exchange is possible because $B$ is independent.
+
+\emph{Proof of \eqref{eq:classes:Rp} and \eqref{eq:classes:Qp}.} The first is \ref{fact:Rp}. For the second, if $\nu_u=m_u=0$, then all $1-t_v$ are $0$ by \ref{fact:minors}, and the sum is $dp_us^2/\delta_u\ge0$. Otherwise $\delta_u=\mu_u$ and $m_u=\nu_u>0$. Let $\rho$ be the mean of the numbers $1-t_v$ over $B$, and $V$ the sum of the squares of their differences from $\rho$. We use Lemma~\ref{lem:cs}
+with $\mu_u$ for $M$ and with $\nu_u$ for $N$. As in the previous proof,
+\[
+ \sum_B\mu_v\ge\frac V{\mu_u}+\frac{d\rho^2}{\nu_u}+\frac1d\sum_Bp_v .
+\]
+We multiply by $m_u=\nu_u$ and use $V=\sum_B(1-t_v)^2-d\rho^2$. This gives
+\[
+ m_u\sum_B\Bigl(\mu_v-\frac{p_v}d\Bigr)\ge\frac{m_u}{\delta_u}\sum_B(1-t_v)^2+\Bigl(1-\frac{m_u}{\delta_u}\Bigr)d\rho^2 .
+\]
+Now $1-\frac{m_u}{\delta_u}=\frac{p_u}{\delta_u}$, and $d\rho^2\ge2sd\rho-ds^2=\sum_B(2s(1-t_v)-s^2)$.
+
+\emph{Proof of \eqref{eq:classes:X}.} Let $B'$ be the set of $v\in B$ for which the bracket is positive. If $B'$ is empty there is nothing to prove. Otherwise \eqref{eq:classes:RQ} bounds the first sum by the mean of the numbers $p_v$ over $B'$ and the second by the mean of the numbers $-p_v$, and we use \eqref{eq:classes:range}.
+
+\emph{Proof of \eqref{eq:classes:Y}.} If the $y_v$ are nonnegative, the second inequality is \ref{fact:Y} with $z_v=dy_v$, because $d\nu_v+p_v=\mu_v+(d-1)\nu_v$. Here we need it for all real $y_v$, and we need the first one too. Let $K$ be the common off-diagonal part of $M[B]$ and $N[B]$, and let $y$ be the vector of the $y_v$. As $M[B]$ is PSD,
+\[
+ y^{\mathsf T}M[B]y\le\Bigl(\sum_B|y_v|\sqrt{\mu_v}\Bigr)^2\le d\sum_B\mu_vy_v^2,\qquad\text{so}\qquad y^{\mathsf T}Ky\le(d-1)\sum_B\mu_vy_v^2
+\]
+and $y^{\mathsf T}N[B]y\le\sum_B(\nu_v+(d-1)\mu_v)y_v^2$. The matrix $N$ is PSD, and $N_{uv}=1-t_v$. With the vector that is $1$ at $u$, $-y_v$ at $v\in B$ and zero elsewhere, this gives $0\le\nu_u-2\sum_By_v(1-t_v)+y^{\mathsf T}N[B]y$, which implies the first inequality. For the second we exchange $M$ and $N$, and use the vector that is $1$
+at $u$ and $y_v$ at $v\in B$, because $M_{uv}=-t_v$.
+
+\paragraph{The inequality for an edge.} The state of a vertex $u$ is the triple $(d_u,p_u,m_u)$. We choose functions of the state
+\[
+ w>0,\quad0\le\kappa\le w,\quad\ell,q,r\ge0,\quad\zeta^1,\zeta^2,\zeta^3,\zeta^4\ge0,\quad s\in\R,
+\]
+and write $w_u$ for the value of $w$ at the state of $u$, and so on. For an edge $uv$ let $t=t_{uv}$, $x_u=\frac1{d_u}$ and
+\begin{align*}
+ \theta^3&=\max\Bigl(0,\;\sup_{y\in\R}\bigl\{2y(1-t)-y^2(\nu_v+(d_u-1)\mu_v)\bigr\}\Bigr),\\
+ \theta^4&=\max\Bigl(0,\;\sup_{y\in\R}\bigl\{2yt-y^2(\mu_v+(d_u-1)\nu_v)\bigr\}\Bigr).
+\end{align*}
+We put
+\begin{align*}
+ e(u;v)={}&w_u\bigl[\gamma_ux_u+\gamma_v-a\bigr]+\kappa_u\Bigl[\frac{t(1-t)}{\delta_u}-m_ux_u\Bigr]
+ -\ell_u\Bigl[\nu_v+p_vx_u-\frac{t^2}{\delta_u}\Bigr]\\
+ &-q_u\Bigl[\mu_v-p_vx_u-\frac{(1-t)^2}{\delta_u}\Bigr]-r_u\,\Omega_u(v)\\
+ &+\zeta^1_u\Bigl[\Bigl(\frac{t^2}{\delta_u}-\nu_v\Bigr)^+-\varpi x_u\Bigr]+\zeta^2_u\Bigl[\Bigl(\frac{(1-t)^2}{\delta_u}-\mu_v\Bigr)^+-2x_u\Bigr]\\
+ &+\zeta^3_u\bigl[\theta^3-\nu_ux_u\bigr]+\zeta^4_u\bigl[\theta^4-\mu_ux_u\bigr].
+\end{align*}
+Here $\Omega_u(v)$ is the term for $v$ in \eqref{eq:classes:Rp} if $p_u\le0$, or in \eqref{eq:classes:Qp} if $p_u\ge0$, with $s=s_u$. If $p_u=0$, both inequalities hold and either may be used.
+
+We sum $e(u;v)$ over all ordered pairs of adjacent vertices. The terms with $w$ add up to $\sum_vw_v\bigl(T_v-|\xi_v|^2/\delta_v\bigr)$. The terms with $\kappa$ add up to $\sum_v\kappa_v|\xi_v|^2/\delta_v$ by \ref{fact:K}, which is at most $\sum_vw_v|\xi_v|^2/\delta_v$. By \eqref{eq:classes:RQ} with $B'=B$, \eqref{eq:classes:Rp}, \eqref{eq:classes:Qp}, \eqref{eq:classes:X} and \eqref{eq:classes:Y}, the sum
+of the terms with any other multiplier is at most $0$. For \eqref{eq:classes:Y} we use that the inequality holds for all real $y_v$, and that we may take $y_v=0$. Therefore
+\[
+ \sum_vw_vT_v\;\ge\;\sum_{uv}\bigl[e(u;v)+e(v;u)\bigr],
+\]
+where the last sum is over the edges, and Proposition~\ref{prop:classes:tf} follows if
+\begin{equation}\label{eq:classes:tfEI}
+ e(u;v)+e(v;u)\ge0
+\end{equation}
+for all pairs of states with $d_u,d_v\ge2$ and all $t$ that satisfy $m_u,m_v\ge0$, $\delta_u,\delta_v>0$, $\gamma_u,\gamma_v<a$, $\mu_u\mu_v\ge t^2$, $\nu_u\nu_v\ge(1-t)^2$ and \eqref{eq:classes:range}, and in (ii) also $p_u\ge d_u-4$ and $p_v\ge d_v-4$.
+
+\paragraph{The computer check.} The states are divided into cells. A cell consists of a set of degrees, an interval for $p$ whose interior does not contain $0$, and an interval for $m$. In each cell the multipliers have the form
+\[
+ \kappa=\kappa^0+\kappa^1p,\quad\ell=\ell^0+\ell^1p+\ell^2m,\quad q=q^0+q^1p+q^2m,\quad r=r^0+r^1p,
+\]
+and $w$, $s$ and the $\zeta^i$ are constant. All coefficients are rational. The sign of $p$ on the cell decides which of \eqref{eq:classes:Rp} and \eqref{eq:classes:Qp} is used.
+\begin{itemize}[leftmargin=1.6em]
+\item In (ii) we have $d-4\le p<\frac32$, so only the degrees $2,3,4,5$ occur. There are $15$ cells.
+\item In (i) there are $30$ cells. Their sets of degrees are $\{2\}$, $\{3\}$, $\{4,5,6\}$, $\{7,\dots,12\}$ and $[13,\infty)$. In the cells for $[13,\infty)$ we take $\zeta^3=\zeta^4=0$. Then $e(u;v)+e(v;u)$ is an affine function of $x_u$ when everything else is fixed, and similarly for $x_v$. So it is enough to check \eqref{eq:classes:tfEI} at the two ends
+$x=\frac1{13}$ and $x=0$ of the range $0<x\le\frac1{13}$. The other degrees are checked one by one.
+\end{itemize}
+The program verifies that the cells cover all states that occur. For each degree the intervals for $p$ are adjacent and cover $[-2,\varpi]$ in (i) and $[\max(-2,d-4),\varpi]$ in (ii). For each of these intervals the intervals for $m$ are adjacent, start at $0$, and reach the bound for $m$ that follows from $\gamma<a$. The program also verifies the sign conditions
+on the multipliers at the corners of the cells. They then hold on the cells, because the multipliers are affine.
+
+For each unordered pair of states given by a cell and a degree (or $x=0$), we start from the box of all $(p_u,m_u,p_v,m_v,t)$ with $(p_u,m_u)$ and $(p_v,m_v)$ in the cells and $t\in[-1,\varpi]$, and divide it by repeated bisection. For every box of the final subdivision the certificate contains the following rational numbers.
+\begin{itemize}[leftmargin=1.6em]
+\item Six numbers $y_1,\dots,y_6\ge0$.
+\item Eight numbers in $[0,1]$, four for $e(u;v)$ and four for $e(v;u)$. In $e(u;v)$ the numbers $\bigl(\frac{t^2}{\delta_u}-\nu_v\bigr)^+$, $\bigl(\frac{(1-t)^2}{\delta_u}-\mu_v\bigr)^+$, $\theta^3$ and $\theta^4$ are replaced by the lower bounds that we get if we multiply $\frac{t^2}{\delta_u}-\nu_v$, $\frac{(1-t)^2}{\delta_u}-\mu_v$, and the expressions in braces for a fixed $y$, by these four numbers.
+\item Four numbers that are used as the values of $y$ in $\theta^3$ and $\theta^4$, two for each direction.
+\end{itemize}
+Let $e^*$ be the lower bound for $e(u;v)+e(v;u)$ that we get in this way. The program computes the $3^5=243$ Bernstein coefficients on the box of the polynomial
+\begin{multline*}
+ \delta_u\delta_ve^*-(y_1+y_5\delta_u\delta_v)(\mu_u\mu_v-t^2)-(y_2+y_6\delta_u\delta_v)\bigl(\nu_u\nu_v-(1-t)^2\bigr)\\
+ -y_3(a-\gamma_u)-y_4(a-\gamma_v),
+\end{multline*}
+and accepts the box if all of them are nonnegative. This polynomial has degree at most $2$ in each of the five variables. On a cell $\mu$, $\nu$, $\delta$ and $\gamma$ are affine in $(p,m)$, and every term is a product of a factor that depends on $u$, a factor that depends on $v$, and a polynomial of degree at most $2$ in $t$. Each factor for $u$ has degree at most $2$ in $p_u$ and
+at most $2$ in $m_u$. For $\kappa_um_u\delta_u$ and $r_um_u\delta_u$ this is true because $\kappa$ and $r$ do not depend on $m$. By \ref{fact:bern} the polynomial is nonnegative on the box. At the points of the box that satisfy the conditions for \eqref{eq:classes:tfEI} the subtracted terms are nonnegative, so $e^*\ge0$, and \eqref{eq:classes:tfEI} holds there.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+ & files & cells & starting boxes & final boxes\\
+\midrule
+(i) & \texttt{tfall.txt}, \texttt{tfall\_a.tree} to \texttt{tfall\_d.tree} & $30$ & $3081$ & $66622$\\
+(ii) & \texttt{tf4.txt}, \texttt{tf4.tree} & $15$ & $120$ & $13886$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The files are in the folder \texttt{graph-classes/certificates} of the repository. The \texttt{.txt} files contain the cells and the multipliers, and the \texttt{.tree} files contain the boxes. The programs \texttt{check.py} and \texttt{check\_fast.py} in the folder \texttt{graph-classes} do the check in exact arithmetic. This proves Proposition~\ref{prop:classes:tf}.\hfill\qedsymbol
+
+\subsection{Connected graphs with few cycles: part (e)}
+Let $\kappa=\sqrt5-2\approx0.236$ and $\varepsilon=\frac\kappa{10}$. We first prove a bound for trees and then compare $G$ with a spanning tree.
+\begin{lemma}[\lean{forest\_ind}, \lean{WT\_tree}]\label{lem:classes:tree}
+For every tree $T$ with $n\ge3$ vertices, $\nuc{L_T-2I}\ge2\tau(T)+\varepsilon(n+14)$.
+\end{lemma}
+\begin{proof}
+We work with labelled graphs $H$ as in Section~\ref{sec:classes:cycles}, with $c=2$, so that $X(H)=\operatorname{diag}(k_v-2)-A_H$. Here $H$ is an induced subgraph of $T$, and the labels are the degrees in $T$. So $H$ is a forest and $k_v\ge d_H(v)$, and since $n\ge3$ no edge has the label $1$ at both ends. We give weights to the vertices and edges of $H$.
+\begin{itemize}[leftmargin=1.6em]
+\item A vertex has weight $\kappa$ if its label is $1$, $-\varepsilon$ if its label is $2$, and $0$ otherwise.
+\item An edge has weight $2\varepsilon$ if both labels are $2$, $-\varepsilon$ if exactly one label is $2$, and $0$ otherwise.
+\end{itemize}
+Let $W(H)$ be the sum of all weights. We claim that
+\begin{equation}\label{eq:classes:forest}
+ \nuc{X(H)}\ge2\tau(H)+W(H),
+\end{equation}
+and prove this by induction on the number of vertices. The empty graph is trivial. We remove a set of vertices, and by Lemma~\ref{lem:classes:norm}~\ref{it:classes:pinch} it is enough that the norm of the corresponding block of $X(H)$ is at least twice the decrease of $\tau$ plus the decrease of $W$. The block of an edge has norm at least $2$ by
+Lemma~\ref{lem:classes:norm}~\ref{it:classes:match}. If the labels of its ends are different, the norm is at least $\sqrt5=2+\kappa$. The reason is that the matrix has diagonal entries $p\ne p'$ and off-diagonal entries $-1$, and the difference of its eigenvalues is $\sqrt{(p-p')^2+4}$.
+
+\emph{An isolated vertex.} The block has norm $|k-2|$, which is at least its weight, and $\tau$ does not change.
+
+\emph{A vertex $x$ of degree $1$ in $H$ with neighbour $y$, where not both labels are $2$.} We remove $x$ and $y$, and $\tau$ decreases by at most $1$.
+\begin{itemize}[leftmargin=1.6em]
+\item Let $k_y=2$. Then $k_x\ne2$ and the norm of the block is at least $2+\kappa$. The vertex $y$ has at most one neighbour other than $x$, so the edges at $y$ have total weight at most $-\varepsilon+2\varepsilon$. The vertices have weights at most $\kappa$ and $-\varepsilon$. So $W$ decreases by at most $\kappa$.
+\item Let $k_y\ne2$. Then no edge at $y$ has positive weight. If one of the labels $k_x,k_y$ is $1$, then the other is not. The norm of the block is at least $2+\kappa$, and $W$ decreases by at most $\kappa$. If neither label is $1$, the norm is at least $2$ and $W$ decreases by at most $0$.
+\end{itemize}
+
+\emph{A vertex $x$ of degree $1$ in $H$ with neighbour $y$, where both labels are $2$.} Then $y$ has at most one other neighbour. If it has none, or if it has another neighbour $z$ with $k_z\ne2$, we remove $x$ and $y$. Then $W$ decreases by at most $-2\varepsilon+2\varepsilon=0$, and the norm of the block is at least $2$. Now let $z$ be another neighbour of $y$, with
+$k_z=2$. It has at most one further neighbour $w$.
+\begin{itemize}[leftmargin=1.6em]
+\item If there is no $w$, we remove $x,y,z$. Then $W$ decreases by $-3\varepsilon+4\varepsilon=\varepsilon$, and $\tau$ by at most $1$. The block is $-A(P_3)$, with norm $2\sqrt2>2+\varepsilon$.
+\item If $k_w=2$, we remove $x,y,z,w$. The vertex $w$ has at most one further neighbour, so $W$ decreases by at most $-4\varepsilon+6\varepsilon+2\varepsilon=4\varepsilon<0.1$. As $y$ and $w$ cover all edges that disappear, $\tau$ decreases by at most $2$. The block is $-A(P_4)$, with norm $2\sqrt5>4.4$.
+\item If $k_w\ne2$, we remove $x,y,z,w$ and use the blocks $\{x,y\}$ and $\{z,w\}$, which have norms at least $2$ and $2+\kappa$. Again $\tau$ decreases by at most $2$. The edges at $w$ other than $zw$ have weight at most $0$, so $W$ decreases by at most $-3\varepsilon+4\varepsilon-\varepsilon+\kappa=\kappa$.
+\end{itemize}
+A nonempty forest has a vertex of degree at most $1$, so this proves \eqref{eq:classes:forest}.
+
+\emph{The weight of $T$.} For $k=2$ let $\chi(k)=1$, and $\chi(k)=-2$ for the other $k$. The weight of an edge with labels $k$ and $l$ is at least $\varepsilon\chi(k)+\varepsilon\chi(l)$. We give these two terms to the two ends of the edge. Then $W(T)$ is at least the sum over the vertices $v$ of
+\[
+ \kappa-2\varepsilon=8\varepsilon\ \text{ if }d_v=1,\qquad-\varepsilon+2\varepsilon=\varepsilon\ \text{ if }d_v=2,\qquad-2d_v\varepsilon\ \text{ if }d_v\ge3 .
+\]
+In each case this is at least $\varepsilon\bigl(1-7(d_v-2)\bigr)$. Since $\sum_v(d_v-2)=-2$, we get $W(T)\ge\varepsilon(n+14)$, and \eqref{eq:classes:forest} for $H=T$ proves the lemma.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:classes}~(e)]
+Let $c$ be the average degree of $G$. Then $c=2+\frac{2(g-1)}n$, and $\nuc{(c-2)I}=2(g-1)$. Let $T$ be a spanning tree of $G$. The matrix $L_G-L_T$ is the sum of the Laplacians of the $g$ other edges, so it is PSD with trace $2g$. By the triangle inequality
+\[
+ \LE(G)=\nuc{L_G-cI}\ge\nuc{L_T-2I}-2g-2(g-1)=\nuc{L_T-2I}-4g+2 .
+\]
+If we add one end of each of the $g$ other edges to a vertex cover of $T$, we get a vertex cover of $G$. Hence $\tau(T)\ge\tau(G)-g$. As $n\ge255$, Lemma~\ref{lem:classes:tree} applies and gives
+\[
+ \LE(G)\ge2\tau(G)+\varepsilon(n+14)-6g+2 .
+\]
+Now $255\,\varepsilon>6$, so $\varepsilon n>6g$ and $\LE(G)>2\tau(G)$. [\lean{lapEnergy\_gt\_two\_tau\_of\_sparse}]
+\end{proof}
+
+\subsection{The chordal example}
+Let $H$ be the graph that we get from the path on five vertices when we replace its vertices by cliques of sizes $900$, $1140$, $13$, $1140$ and $900$ and join consecutive cliques completely. Let $G$ be the disjoint union of $500$ copies of $H$ and $48139$ copies of $K_{2000}$. We show that $G$ is chordal with average degree $2000$ and $\tau(G)=98274861$, and that
+\[
+ 2\tau(G)-966.3<\LE(G)<2\tau(G)-966 .
+\]
+
+\emph{$G$ is chordal.} If we assign the interval $[i,i+1]$ to all vertices of the $i$th clique of $H$, then two vertices are adjacent if and only if their intervals intersect. So $H$ is an interval graph, and interval graphs are chordal. Complete graphs are chordal too.
+
+\emph{Vertex cover number and average degree.} $H$ has $4093$ vertices. Its independence number is $3$, because one vertex from each of the first, third and fifth cliques form an independent set, and because the first two cliques, the third, and the last two are three cliques that cover $H$. So $\tau(H)=4090$ and
+\[
+ \tau(G)=500\cdot4090+48139\cdot1999=98274861 .
+\]
+In $H$ there are $1800$ vertices of degree $2039$, $2280$ of degree $2052$ and $13$ of degree $2292$. Therefore
+\[
+ g(H,2000)=1800\cdot39+2280\cdot52+13\cdot292=192556,\qquad g(K_{2000},2000)=-2000 .
+\]
+As $500\cdot192556=48139\cdot2000$, we have $g(G,2000)=0$, so the average degree of $G$ is $2000$. The trace of $L-2000I$ is zero, and hence $\LE(G)=2N(G,2000)$, with $N(\cdot,c)=\tr(cI-L)^+$ as in the proof of (c).
+
+\emph{Eigenvalues of $H$.} A vector that is supported on one clique and has sum $0$ is an eigenvector of $L_H$, with eigenvalue $2040$, $2053$ or $2293$. The other eigenvectors can be chosen constant on the cliques. We describe them by their five values, and we may assume that they are antisymmetric or symmetric. For the antisymmetric vectors $(x_1,x_2,0,-x_2,-x_1)$ and the symmetric vectors
+$(x_1,x_2,x_3,x_2,x_1)$ the matrix $L_H$ acts as
+\[
+ \begin{pmatrix}1140&-1140\\-900&913\end{pmatrix}\qquad\text{and}\qquad\begin{pmatrix}1140&-1140&0\\-900&913&-13\\0&-2280&2280\end{pmatrix}.
+\]
+The first matrix has the characteristic polynomial $f(x)=x^2-2053x+14820$. The second has the eigenvalue $0$, trace $4333$ and sum of principal $2\times2$ minors $4666020$, so its other two eigenvalues are the roots of $x^2-4333x+4666020$. At $x=2000$ this polynomial has the value $20>0$, and $2000<\frac{4333}2$, so both of these roots are larger than $2000$.
+
+We have $f(7.244)=0.543536>0$ and $f(7.2443)=-0.0680\ldots<0$. So the smaller root $\lambda$ of $f$ satisfies $7.244<\lambda<7.2443$, and the larger one is $2053-\lambda>2000$. Thus $0$ and $\lambda$ are the only eigenvalues of $L_H$ below $2000$, and $N(H,2000)=4000-\lambda$. Also $N(K_{2000},2000)=2000$. It follows that
+\begin{align*}
+ \tfrac12\LE(G)-\tau(G)&=500\,(4000-\lambda-4090)+48139\,(2000-1999)\\
+ &=3139-500\lambda ,
+\end{align*}
+and this lies between $-483.15$ and $-483$. Lean proves the upper bound. [\lean{chordal\_example}]

@@ -1,0 +1,6 @@
+# Python packages used by the scripts and checkers
+numpy
+sympy
+networkx
+matplotlib
+scipy

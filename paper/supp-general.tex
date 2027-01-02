@@ -1,0 +1,638 @@
+% Sections: Theorems thm:bounded, thm:fractional, thm:universal, thm:small.  Needs app-tools.tex and, the macro \lean.
+\section{Graphs of bounded average degree}\label{app:bounded}
+We prove Theorem~\ref{thm:bounded}. We use the notation and the facts \ref{fact:minors} to \ref{fact:bern} of Section~\ref{app:tools}. For $n\in\{3,4,5,6\}$ let
+\[
+  a=\frac{2n}{3n-2},\qquad b=\frac{2(n-1)}{3n-2},
+\]
+and let $c_3=3.59$, $c_4=4.77$, $c_5=5.86$ and $c_6=6.90$. Then $2a=\frac{4n}{3n-2}$ is the constant $\lambda$ in the theorem for average degree at most $c_n$. We shall use that
+\begin{equation}\label{eq:general:ab}
+ a+2b=2,\qquad 1-b=\tfrac a2,\qquad \tfrac ab=\tfrac n{n-1},\qquad \tfrac12\le b<a<1 .
+\end{equation}
+
+\begin{proposition}\label{prop:general:bounded}
+Let $n\in\{3,4,5,6\}$ and $c=c_n$. If $H$ is a graph and $P=\operatorname{diag}(p_u)$ satisfies $p_u\ge d_u-c$ for every vertex $u$, then $\Phi(H,P)\ge a\,\tau(H)+b\tr P$.
+\end{proposition}
+This implies the theorem. Let $G$ have average degree $c'\le c$. For $P=D-c'I$ we have $p_u=d_u-c'\ge d_u-c$ and $\tr P=0$, and \eqref{eq:common:energy} gives $\LE(G)=2\Phi(G,P)\ge2a\,\tau(G)$.
+
+The class of pairs $(H,P)$ with $p_u\ge d_u-c$ is closed under deleting vertices, because the degrees can only become smaller. So we can use induction on the number of vertices as in Section~\ref{sec:common:scheme}. The empty graph is trivial.
+
+\subsection{The induction}
+Let $(H,P)$ be in the class, and suppose that the proposition holds for graphs with fewer vertices. By Lemma~\ref{lem:common:reduce} we may assume that no vertex is isolated and that $\gamma_u<a$ for every $u$.
+
+Suppose that some vertex $v$ has degree $1$, and let $u$ be its neighbour. We write $t=t_{uv}$. By \ref{fact:minors} and $b\ge\frac12$,
+\[
+ \gamma_u+\gamma_v=(1-b)(\mu_u+\mu_v)+b(\nu_u+\nu_v)\ge2(1-b)|t|+2b|1-t|\ge2(1-b)\bigl(|t|+|1-t|\bigr)\ge2(1-b)=a .
+\]
+The vertex $u$ covers all edges at $u$ and at $v$, so $\tau(H)\le\tau(H-\{u,v\})+1$. By \ref{fact:min} and induction
+\[
+ \Phi(H,P)\ge\mu_u+\mu_v+a\bigl(\tau(H)-1\bigr)+b(\tr P-p_u-p_v)=a\,\tau(H)+b\tr P+\gamma_u+\gamma_v-a ,
+\]
+and the proposition holds for $(H,P)$.
+
+From now on all degrees are at least $2$ and $\gamma_u<a$ for all $u$. Since $\gamma_u=m_u+h(p_u)$, this means that
+\begin{equation}\label{eq:general:states}
+\begin{aligned}
+ &0\le p_u<2\quad\text{and}\quad m_u<a-(1-b)p_u,&&\text{or}\\
+ &-\tfrac ab<p_u\le0\quad\text{and}\quad m_u<a-b|p_u| .
+\end{aligned}
+\end{equation}
+It is enough to show that $\sum_vT_v\ge0$.
+
+\subsection{One more inequality at a vertex}
+Besides \ref{fact:K} to \ref{fact:Rp} and \ref{fact:S3} we use an inequality that contains the degrees of the neighbours.
+\begin{lemma}\label{lem:general:Q}
+For every vertex $u$ with $d_u\ge1$,
+\[
+ \sum_{v\sim u}\Bigl[\mu_v+\frac{d_v-1-p_v}{d_u}-\frac{(1-t_{uv})^2}{\delta_u}\Bigr]\ge0 .
+\]
+\end{lemma}
+\begin{proof}
+Let $B$, $d$, $J$, $\rho$, $\sigma^2$ and $e(B)$ be as in the proof of \ref{fact:R}, and exchange the roles of $M$ and $N$. We write $\tr M[B]$ as the sum of $\tr((I-\frac1dJ)M[B])$ and $\tr(\frac1dJM[B])$. By Lemma~\ref{lem:cs} the first term is at least $\sigma^2/\delta_u$. By
+\eqref{eq:common:J} and Lemma~\ref{lem:cs} the second term is at least $d(1-\rho)^2/\delta_u+\frac1d\bigl(\sum_Bp_v-2e(B)\bigr)$. Every $v\in B$ has the neighbour $u$ outside $B$, so $2e(B)\le\sum_B(d_v-1)$. Hence
+\[
+ \sum_{v\sim u}\mu_v\ge\frac{\sigma^2+d(1-\rho)^2}{\delta_u}+\frac1d\sum_{v\sim u}(p_v-d_v+1),
+\]
+and $\sigma^2+d(1-\rho)^2=\sum_{v\sim u}(1-t_{uv})^2$.
+\end{proof}
+
+\subsection{The edge inequality}\label{sec:general:bEI}
+Let $\kappa_u\in[0,1]$ and $\lambda_u,q_u,r_u\ge0$ be functions of the state $(d_u,p_u,m_u)$ of a vertex, with $r_u=0$ if $p_u>0$. For $n=3$ let $w_u$ be another function of the state, and let $K_{uv}=\theta w_uw_v$ with $\theta=\frac{253}{1000}$. For
+$n=4,5,6$ let $K=0$. In both cases $K$ is PSD. For an edge $uv$ with $t=t_{uv}$ let
+\begin{align*}
+ e(u;v)={}&\Bigl(1+\frac1{d_u}\Bigr)\gamma_u-a+\kappa_u\Bigl[\frac{t(1-t)}{\delta_u}-\frac{m_u}{d_u}\Bigr]
+ -\lambda_u\Bigl[\nu_v+\frac{p_v}{d_u}-\frac{t^2}{\delta_u}\Bigr]\\
+ &-q_u\Bigl[\mu_v+\frac{d_v-1-p_v}{d_u}-\frac{(1-t)^2}{\delta_u}\Bigr]
+ -r_u\Bigl[m_u\Bigl(\nu_v+\frac{p_v}{d_u}\Bigr)-\frac{m_ut^2}{\delta_u}-\frac{|p_u|}{\delta_u}\bigl(t-\tfrac14\bigr)\Bigr]\\
+ &-K_{uu}\Bigl[\frac{\mu_up_u(\mu_u+\nu_u)}{d_u}+\nu_ut(1-t)\Bigr],\\
+ E(u,v)={}&e(u;v)+e(v;u)+2K_{uv}t^3 .
+\end{align*}
+The bracket after $r_u$ is the summand of \ref{fact:Rp} for $s=\frac12$. We add $E(u,v)$ over all edges. By \eqref{eq:common:edges}, \ref{fact:R}, Lemma~\ref{lem:general:Q}, \ref{fact:Rp} and \ref{fact:S3},
+\[
+ \sum_vT_v\ge\sum_{uv}E(u,v) .
+\]
+The proposition therefore follows from the following statement.
+
+\begin{lemma}[edge inequality]\label{lem:general:bEI}
+There are multipliers as above such that $E(u,v)\ge0$ for all integers $d_u,d_v\ge2$ and all real numbers $p_u,p_v,t$ and $m_u,m_v\ge0$ that satisfy $p\ge d-c$, $\delta>0$ and $\gamma<a$ at both ends, and
+\begin{equation}\label{eq:general:minors}
+ \mu_u\mu_v-t^2\ge0,\qquad \nu_u\nu_v-(1-t)^2\ge0 .
+\end{equation}
+\end{lemma}
+We have $\delta_u>0$ for the vertices of $H$ by \ref{fact:delete}. The conditions of the lemma imply bounds for $t$. We have $\mu=\gamma+bp<a+2b=2$ if $p\ge0$, and $\mu=m<a<2$ if $p\le0$. In the same way $\nu=m<a$ if $p\ge0$, and
+$\nu=\gamma+(1-b)|p|<a+(1-b)\frac ab=\frac ab$ if $p\le0$. By \eqref{eq:general:minors} $|t|<2$ and $|1-t|<\frac ab=\frac n{n-1}$, and therefore $-\frac1{n-1}<t<2$.
+
+\paragraph{Only extreme degrees matter.} Suppose that the multipliers are the same for all degrees between $d_1$ and $d_2$. We fix $p_u,m_u,p_v,m_v,t$ and $d_v$ and consider $E(u,v)$ as a function of $d_u$. In $e(u;v)$ the degree $d_u$ occurs only through $1/d_u$. In $e(v;u)$ it occurs only in the term
+$-q_v(d_u-1-p_u)/d_v$. So Lemma~\ref{lem:common:ends} applies with $\omega=q_v/d_v$, and the minimum over $d_1\le d_u\le d_2$ is attained at $d_1$ or $d_2$. The conditions $\gamma<a$ and \eqref{eq:general:minors} do not contain the degrees, and instead of $p_u\ge d_u-c$ we shall use one range of $p_u$ for all degrees between $d_1$ and $d_2$. After $d_u$ has been replaced by an extreme value, we do the same for $d_v$. It is thus enough to prove $E\ge0$ for the
+extreme degrees.
+
+\subsection{Two ends of clique type}
+For $P=-I$ and $H=K_n$ we have $p_u=-1$, $m_u=0$ and $t_{uv}=0$, and $E(u,v)=0$ if $\kappa=1$ and the other multipliers are $0$. Since there is equality in this case, we treat it by hand. We state the argument in a form that will also serve for Theorems~\ref{thm:universal} and~\ref{thm:small}.
+\begin{lemma}\label{lem:general:hand}
+Let $\frac12\le a\le1$. Let $m,m',k,k'\ge0$ be such that $\nu=m+k$ and $\nu'=m'+k'$ are positive, and let $t$ be a real number with $|t|\le1$, $t^2\le mm'$ and $(1-t)^2\le\nu\nu'$. Then
+\[
+ (m+ak-a)+(m'+ak'-a)+t(1-t)\Bigl(\frac1\nu+\frac1{\nu'}\Bigr)\ge0 .
+\]
+\end{lemma}
+\begin{proof}
+Let $X=m+m'$ and $S=\nu+\nu'=X+k+k'$. The left side is
+\[
+ \mathcal E=(1-a)X+aS-2a+t(1-t)\,\frac S{\nu\nu'} .
+\]
+We have $X\ge2\sqrt{mm'}\ge2|t|$ and $S\ge2\sqrt{\nu\nu'}\ge2|1-t|$.
+
+Let $t=-T\le0$. Then $t(1-t)=-T(1+T)$ and $\nu\nu'\ge(1+T)^2$, so
+\[
+ \mathcal E\ge(1-a)X-2a+S\Bigl(a-\frac T{1+T}\Bigr).
+\]
+Since $T\le1$, we have $\frac T{1+T}\le\frac12\le a$. Hence $\mathcal E\ge2(1-a)T-2a+2(1+T)a-2T=0$.
+
+Let $0\le t\le1$. Then $\nu\nu'\le S^2/4$, and so $\mathcal E\ge2(1-a)t-2a+f(S)$ with $f(S)=aS+4t(1-t)/S$. The function $f$ is increasing where $S^2\ge4t(1-t)/a$.
+\begin{itemize}[leftmargin=1.6em]
+\item If $t\le\frac a{1+a}$, then $t\le a(1-t)$ and $4t(1-t)/a\le4(1-t)^2\le S^2$. So $f(S)\ge f(2(1-t))=2a(1-t)+2t$ and $\mathcal E\ge4(1-a)t\ge0$.
+\item If $t\ge\frac1{1+a}$, then $1-t\le at$ and $4t(1-t)/a\le4t^2\le X^2\le S^2$. So $f(S)\ge f(2t)=2at+2(1-t)$ and $\mathcal E\ge2(1-a)\ge0$.
+\item If $\frac a{1+a}\le t\le\frac1{1+a}$, then $f(S)\ge4\sqrt{at(1-t)}$ by the inequality of the arithmetic and geometric means, and $\mathcal E\ge g(t):=2(1-a)t-2a+4\sqrt{at(1-t)}$. The function $g$ is concave, and its values at the two ends are
+$g(\frac a{1+a})=\frac{4a(1-a)}{1+a}\ge0$ and $g(\frac1{1+a})=2(1-a)\ge0$. Hence $g\ge0$ between them.\qedhere
+\end{itemize}
+\end{proof}
+
+Now let both ends satisfy $p\le0$ and $2\le d\le n-1$, and let $\kappa=1$, $\lambda=q=r=0$ and $K_{uu}=K_{vv}=0$. Then $K_{uv}=0$ as well. Since $p\le0$, we have $\gamma=m+b|p|$ and $\delta=\nu=m+|p|$. Also
+$(1+\frac1d)b\ge\frac n{n-1}b=a$ by \eqref{eq:general:ab}, so
+\[
+ e(u;v)=m_u+\Bigl(1+\frac1{d_u}\Bigr)b|p_u|-a+\frac{t(1-t)}{\nu_u}\ge m_u+a|p_u|-a+\frac{t(1-t)}{\nu_u} .
+\]
+The conditions of Lemma~\ref{lem:general:bEI} give $|t|\le\sqrt{m_um_v}<a<1$. Lemma~\ref{lem:general:hand} with $k=|p_u|$ and $k'=|p_v|$ shows that $E(u,v)\ge0$.
+
+\subsection{The certificate}\label{sec:general:bcert}
+For the remaining pairs of states we use certificates as described in Section~\ref{sec:common:scheme}. They are in the folder \texttt{bounded-degree/certificates} of the repository. The names are \texttt{n3\_c3.59}, \texttt{n4\_c4.77}, \texttt{n5\_c5.86} and \texttt{n6\_c6.9}, each with a file
+\texttt{.txt} for the multipliers and a file \texttt{.tree} for the boxes.
+
+\paragraph{Cells.} A cell consists of the states with $d_1\le d\le d_2$, $p_1\le p\le p_2$ and $m_1\le m\le m_2$. In a cell
+\[
+ \kappa=k_0+k_1p,\quad \lambda=l_0+l_1p+l_2m,\quad q=q_0+q_1p+q_2m,\quad r=r_0+r_1p,
+\]
+with rational coefficients, and for $n=3$ the number $w$ is constant. If a state lies in several cells, we use the first one in the file, so that the multipliers are functions of the state. The following conditions are checked.
+\begin{itemize}[leftmargin=1.6em]
+\item For every integer $d\ge2$ with $d-c<2$, the cells with $d_1\le d\le d_2$ form adjacent strips in the variable $p$ that cover the interval from $\max(d-c,-\frac ab)$ to $2$. No strip contains $0$ in its interior. In each strip the intervals for $m$ are adjacent, start at $0$, and end at or above the
+largest value of $a-h(p)$ in the strip. By \eqref{eq:general:states} and $p\ge d-c$ every state that occurs in Lemma~\ref{lem:general:bEI} lies in a cell.
+\item At the corners of each cell $0\le\kappa\le1$ and $\lambda,q,r\ge0$. As these functions are affine, the same is true in the cell. If $p_1\ge0$, then $r=0$ in the cell.
+\item Some cells are marked as settled by hand. In these $p_2\le0$, $d_2\le n-1$, $\kappa=1$ and $\lambda=q=r=w=0$.
+\end{itemize}
+
+\paragraph{Boxes.} Consider two cells, not both of them settled by hand, and one of the values $d_1,d_2$ for the degree at each end. Then the variables $(p_u,m_u,p_v,m_v,t)$ lie in the box that is the product of the ranges of $p$ and $m$ in the two cells and of the interval $[-\frac1{n-1},2]$ for $t$. Pairs that differ only by exchanging $u$ and $v$ are
+counted once. At a leaf there are six numbers $y_1,\dots,y_6\ge0$, which are multiples of $\frac1{4096}$, and the polynomial is
+\begin{multline*}
+ F=\delta_u\delta_vE(u,v)-(y_1+y_5\delta_u\delta_v)(\mu_u\mu_v-t^2)-(y_2+y_6\delta_u\delta_v)\bigl(\nu_u\nu_v-(1-t)^2\bigr)\\
+ -y_3(a-\gamma_u)-y_4(a-\gamma_v) .
+\end{multline*}
+In a cell $p$ does not change its sign, so $\mu,\nu,\delta$ and $\gamma$ are affine functions of $(p,m)$, and $F$ is a polynomial.
+
+If $K=0$, the degree of $F$ is at most $2$ in each of the five variables. To see this, note that every term of $F$ is a product of a factor that depends on the state of $u$, a factor that depends on the state of $v$, and one of $1,t,t^2,t(1-t),(1-t)^2$. The factors for $u$ that have degree $2$ in one of the variables are
+$\delta_u\gamma_u$, $\lambda_u\delta_u$, $q_u\delta_u$, $\mu_u\delta_u$, $\nu_u\delta_u$, $p_u\delta_u$, $r_u|p_u|$, $\kappa_um_u\delta_u$ and $r_um_u\delta_u$, and none of them has a higher degree in $p_u$ or in $m_u$. For instance $\kappa_um_u\delta_u$ contains $p_um_u(m_u+|p_u|)$. So there are
+$3^5=243$ Bernstein coefficients. For $n=3$ the additional terms contain $\delta_u\mu_up_u(\mu_u+\nu_u)$ and $t^3$, and the degrees are at most $(4,3,4,3,3)$ in $(p_u,m_u,p_v,m_v,t)$. This gives $1600$ coefficients.
+
+A leaf is accepted if all these coefficients are at least $0$. Then $F\ge0$ on the box. At a point of the box that satisfies the conditions of Lemma~\ref{lem:general:bEI}, this gives $\delta_u\delta_vE(u,v)\ge0$, and hence $E(u,v)\ge0$. Table~\ref{tab:general:bounded} shows the size of the certificates. The number of pairs is
+the number of pairs of cells together with the choice of the degrees.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}cccccccc@{}}
+\toprule
+$n$ & $c$ & $2a$ & inequalities used & cells & pairs & leaves & coefficients per leaf\\
+\midrule
+$3$ & $3.59$ & $\frac{12}7$ & $\kappa,\lambda,q,K$ & $8$ & $119$ & $656$ & $1600$\\
+$4$ & $4.77$ & $\frac85$ & $\kappa,\lambda,q,r$ & $8$ & $133$ & $840$ & $243$\\
+$5$ & $5.86$ & $\frac{20}{13}$ & $\kappa,\lambda,q,r$ & $9$ & $168$ & $922$ & $243$\\
+$6$ & $6.90$ & $\frac32$ & $\kappa,\lambda,q$ & $8$ & $133$ & $529$ & $243$\\
+\bottomrule
+\end{tabular}
+\caption{The certificates for Theorem~\ref{thm:bounded}. The fourth column lists the multipliers that are not identically zero.}
+\label{tab:general:bounded}
+\end{table}
+
+The program \texttt{bounded-degree/check.py} checks all these conditions in exact rational arithmetic and accepts the four certificates. This proves Lemma~\ref{lem:general:bEI}, Proposition~\ref{prop:general:bounded} and Theorem~\ref{thm:bounded}. In Lean the theorem for $n=3$ is
+\lean{lapEnergy\_ge\_meanDegree\_3}, and the names for $n=4,5,6$ differ only in the last number.\hfill\qedsymbol
+
+% ---------------------------------------------------------------------------------------------------------------------------
+\section{Average degrees that are not close to an integer}\label{app:fractional}
+We prove Theorem~\ref{thm:fractional} and the two statements with the constants $\frac{41}{25}$ and $\frac32$ after it. The scheme is that of Section~\ref{app:bounded}, but the class of weights is different: we do not compare $p_u$ with the degree, and we use only that all $p_u$ have the same
+fractional part.
+
+Table~\ref{tab:general:frac} lists $15$ intervals, each with a constant $a$ and a constant $b$.
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}cccc@{\qquad\qquad}cccc@{}}
+\toprule
+$a$ & interval & $b$ & leaves & $a$ & interval & $b$ & leaves\\
+\midrule
+$\frac45$ & $[\frac9{32},\frac{10}{32}]$ & $0.625$ & $6569$ & $\frac{41}{50}$ & $[\frac{11}{32},\frac{12}{32}]$ & $0.611$ & $7624$\\[2pt]
+$\frac45$ & $[\frac{10}{32},\frac{11}{32}]$ & $0.622$ & $6638$ & $\frac{41}{50}$ & $[\frac{12}{32},\frac{13}{32}]$ & $0.597$ & $7423$\\[2pt]
+$\frac45$ & $[\frac{11}{32},\frac{12}{32}]$ & $0.596$ & $6401$ & $\frac34$ & $[\frac{16}{32},\frac{17}{32}]$ & $0.610$ & $6410$\\[2pt]
+$\frac45$ & $[\frac{12}{32},\frac{13}{32}]$ & $0.594$ & $6827$ & $\frac34$ & $[\frac{17}{32},\frac{18}{32}]$ & $0.610$ & $6417$\\[2pt]
+$\frac45$ & $[\frac{13}{32},\frac{14}{32}]$ & $0.599$ & $6842$ & $\frac34$ & $[\frac{18}{32},\frac{19}{32}]$ & $0.610$ & $6480$\\[2pt]
+$\frac45$ & $[\frac{14}{32},\frac{15}{32}]$ & $0.600$ & $7166$ & $\frac34$ & $[\frac{19}{32},\frac{20}{32}]$ & $0.640$ & $6756$\\[2pt]
+$\frac45$ & $[\frac{15}{32},\frac{16}{32}]$ & $0.612$ & $7506$ & $\frac34$ & $[\frac{20}{32},\frac{21}{32}]$ & $0.639$ & $6833$\\[2pt]
+ & & & & $\frac34$ & $[\frac{21}{32},\frac{43}{64}]$ & $0.640$ & $6347$\\
+\bottomrule
+\end{tabular}
+\caption{The intervals for $\varphi$ in Proposition~\ref{prop:general:frac}, with the constants and the number of leaves of the certificates. The numbers of leaves add up to $47949$ for $a=\frac45$ and to $54290$ for the other two values of~$a$.}
+\label{tab:general:frac}
+\end{table}
+
+\begin{proposition}\label{prop:general:frac}
+Let $a$ and $b$ be the constants of one of the intervals in Table~\ref{tab:general:frac}, and let $\varphi$ be a real number in this interval. If $H$ is a graph and all $p_u$ lie in $\mathbb Z-\varphi$, then $\Phi(H,P)\ge a\,\tau(H)+b\tr P$.
+\end{proposition}
+
+We first show that this implies the three statements. Let $G$ have average degree $c$ with fractional part $f$. The diagonal entries of $P=D-cI$ lie in $\mathbb Z-f$. If $f$ lies in an interval of the table with the constant $a$, then \eqref{eq:common:energy} gives $\LE(G)=2\Phi(G,P)\ge2a\,\tau(G)$. The intervals are closed and
+consecutive ones have a common end point. For $a=\frac45$ they cover $[\frac9{32},\frac12]$, and we get $\LE(G)\ge\frac85\tau(G)$. For $a=\frac{41}{50}$ they cover $[\frac{11}{32},\frac{13}{32}]$, and we get $\LE(G)\ge\frac{41}{25}\tau(G)$. For $a=\frac34$ they cover $[\frac12,\frac{43}{64}]$. Together with the case
+$a=\frac45$ this gives $\LE(G)\ge\frac32\tau(G)$ for $\frac9{32}\le f\le\frac{43}{64}$.
+
+For the signless Laplacian energy we take $P=cI-D$. Its diagonal entries lie in $\mathbb Z+f=\mathbb Z-(1-f)$. If $\frac12\le f\le\frac{23}{32}$, then $1-f\in[\frac9{32},\frac12]$, and the proposition with $\varphi=1-f$ and $a=\frac45$ gives $\QE(G)\ge\frac85\tau(G)$.
+
+\subsection{The induction}
+We fix one of the intervals, a number $\varphi$ in it, and the constants $a$ and $b$, and we use induction on the number of vertices. The condition $p_u\in\mathbb Z-\varphi$ concerns only the numbers $p_u$, which do not change when vertices are deleted. So the class is closed under deleting vertices, with the same $\varphi$ and $b$. This is why we need
+neither a condition on the degrees nor a penalty for lost edges. We write $p_u=k_u-\varphi$ with an integer $k_u$.
+
+By Lemma~\ref{lem:common:reduce} we may assume that no vertex is isolated and that $\gamma_u<a$ for all $u$. We have $\gamma_u\ge h(p_u)$ with $h$ as in \eqref{eq:common:gamma}. If $k_u\le-1$, then $\gamma_u\ge b(1+\varphi)$, and if $k_u\ge3$, then $\gamma_u\ge(1-b)(3-\varphi)$. For all intervals of the table
+\begin{equation}\label{eq:general:fC1}
+ b(1+\varphi)\ge a\qquad\text{and}\qquad(1-b)(3-\varphi)\ge a .
+\end{equation}
+It is enough to check this at the end points. The smallest value of $b(1+\varphi)$ is $0.8007\ldots$ for $a=\frac45$, $0.8208\ldots$ for $a=\frac{41}{50}$ and $0.915$ for $a=\frac34$. Hence $k_u\in\{0,1,2\}$ for every vertex $u$.
+
+\paragraph{Vertices of degree one.} Let $v$ have degree $1$, let $u$ be its neighbour, and let $S=p_u+p_v$. The degree of $u$ may also be $1$. By \ref{fact:min} $\mu_u+\mu_v\ge\Phi(H[\{u,v\}],P)$. The matrix on the right has the eigenvalues $\frac S2\pm\sqrt{1+\frac14(p_u-p_v)^2}$, so that
+\[
+ \mu_u+\mu_v\ge S\qquad\text{and}\qquad\mu_u+\mu_v\ge\frac S2+\sqrt{1+\tfrac14(p_u-p_v)^2} .
+\]
+We claim that $\mu_u+\mu_v\ge a+bS$. Let $k=k_u+k_v$, so that $S=k-2\varphi$ and $0\le k\le4$. In the table $b>\frac12$.
+\begin{itemize}[leftmargin=1.6em]
+\item If $k\le2$, we use the second bound with the square root replaced by $1$. We need $(b-\frac12)S\le1-a$, and $(b-\frac12)S\le\max\{0,(b-\frac12)(2-2\varphi)\}$. For $a=\frac45$ we have $b\le\frac58$ and $\varphi\ge\frac9{32}$, and the right side is at most $\frac{23}{128}<\frac15$. For $a=\frac{41}{50}$ we have
+$b\le0.611$ and $\varphi\ge\frac{11}{32}$, and it is less than $0.146<0.18$. For $a=\frac34$ we have $b\le0.64$ and $\varphi\ge\frac12$, and it is at most $0.14<0.25$.
+\item If $k=3$, then $|p_u-p_v|=1$ and the square root is $\sqrt{5/4}>1.118$. We need $(b-\frac12)(3-2\varphi)\le1.118-a$. With the same bounds for $b$ and $\varphi$ the left side is less than $0.305$, $0.257$ and $0.281$ for $a=\frac45,\frac{41}{50},\frac34$, and the right side is $0.318$, $0.298$ and $0.368$.
+\item If $k=4$, we use the first bound. We need $(1-b)(4-2\varphi)\ge a$. For $a=\frac45$ the left side is at least $\frac38\cdot3$, for $a=\frac{41}{50}$ it is at least $0.389\cdot3.18$, and for $a=\frac34$ it is at least $0.36\cdot2.65$. These numbers are larger than $a$.
+\end{itemize}
+The vertex $u$ covers all edges at $u$ and $v$, so $\tau(H)\le\tau(H-\{u,v\})+1$. By \ref{fact:min} and induction
+\[
+ \Phi(H,P)\ge\mu_u+\mu_v+a\bigl(\tau(H)-1\bigr)+b(\tr P-S)\ge a\,\tau(H)+b\tr P .
+\]
+
+From now on all degrees are at least $2$, and it is enough to show that $\sum_vT_v\ge0$.
+
+\subsection{The edge inequality}
+The state of a vertex $u$ consists of $k_u\in\{0,1,2\}$, of $m_u$, and of the class of its degree, which is $0$ if $d_u=2$ and $1$ if $d_u\ge3$. Let $s_1,\dots,s_4=0,\frac3{20},\frac3{10},\frac12$. Let $\kappa_u\in[0,1]$, $\lambda_u\ge0$ and $r_{u,1},\dots,r_{u,4}\ge0$ be functions of the state, where $r_{u,i}=0$ unless $k_u=0$. Let
+$w_{u,1},\dots,w_{u,R}$ be real functions of the state and
+\[
+ K_{uv}=\sum_{g=1}^Rw_{u,g}w_{v,g} .
+\]
+This matrix is PSD, because it is a Gram matrix. For an edge $uv$ with $t=t_{uv}$ let
+\begin{align*}
+ e(u;v)={}&\Bigl(1+\frac1{d_u}\Bigr)\gamma_u-a+\kappa_u\Bigl[\frac{t(1-t)}{\delta_u}-\frac{m_u}{d_u}\Bigr]-\lambda_u\Bigl[\nu_v+\frac{p_v}{d_u}-\frac{t^2}{\delta_u}\Bigr]\\
+ &-\sum_{i=1}^4r_{u,i}\Bigl[m_u\Bigl(\nu_v+\frac{p_v}{d_u}\Bigr)-\frac{m_ut^2}{\delta_u}-\frac{|p_u|}{\delta_u}\bigl(2s_it-s_i^2\bigr)\Bigr]\\
+ &-K_{uu}\Bigl[\frac{\mu_up_u(\mu_u+\nu_u)}{d_u}+\nu_ut(1-t)\Bigr],\\
+ E(u,v)={}&e(u;v)+e(v;u)+2K_{uv}t^3 .
+\end{align*}
+If $k_u=0$, then $p_u=-\varphi<0$, so \ref{fact:Rp} can be used. By \eqref{eq:common:edges}, \ref{fact:R}, \ref{fact:Rp} and \ref{fact:S3}, $\sum_vT_v\ge\sum_{uv}E(u,v)$. So the proposition follows from the following lemma.
+\begin{lemma}[edge inequality]\label{lem:general:fEI}
+For each interval of Table~\ref{tab:general:frac} there are multipliers as above such that $E(u,v)\ge0$ for all $\varphi$ in the interval, all $k_u,k_v\in\{0,1,2\}$, all degrees at least $2$, all $m_u,m_v\ge0$ with $\gamma_u,\gamma_v\le a$, and all real $t$ with $\mu_u\mu_v\ge t^2$ and $\nu_u\nu_v\ge(1-t)^2$.
+\end{lemma}
+Under these conditions $\delta_u\ge|p_u|>0$, because $0<\varphi<1$. Also $\mu_u=\gamma_u+bp_u\le a+b(2-\varphi)\le2$ if $k_u\ge1$, where the last inequality holds for all intervals of the table, and $\mu_u=m_u\le a$ if $k_u=0$. Therefore $|t|\le2$.
+
+\paragraph{The degrees.} With the multipliers fixed, $E(u,v)$ is an affine function of $1/d_u$ for fixed $1/d_v$, and an affine function of $1/d_v$ for fixed $1/d_u$. In class $0$ we have $1/d=\frac12$, and in class $1$ we have $0<1/d\le\frac13$. So it is enough to prove $E(u,v)\ge0$ when $1/d_u$ and $1/d_v$ are replaced by numbers from
+$\{\frac12\}$ for class $0$ and from $\{\frac13,0\}$ for class $1$. There is no upper bound for the degrees.
+
+\subsection{The certificate}
+For each interval there is one certificate. The certificates for $a=\frac45$ are in the folder \texttt{lean/Strips} of the repository, and those for the other two constants are in \texttt{lean/FracC}. The files whose names begin with \texttt{D} contain the cells and the multipliers, and those whose names begin with \texttt{R} contain the trees.
+
+\paragraph{Cells.} For each $k\in\{0,1,2\}$ and each class of degrees there are $8$ cells, which are intervals for $m$. In a cell $\kappa$, $\lambda$, $r_1,\dots,r_4$ and $w_1,\dots,w_R$ are affine functions of $m$ with coefficients that are multiples of $\frac1{1024}$. The number $R$ is between $6$ and $19$. If a state lies in two cells, we choose one of them for the vertex
+and use it for all its edges. The following conditions are checked: the cells for each $k$ and each class cover the interval from $0$ to the largest value of $a-h(k-\varphi)$ for $\varphi$ in the given interval, and at the ends of every cell $0\le\kappa\le1$ and $\lambda,r_i\ge0$.
+
+\paragraph{Boxes.} A cell together with a value of $1/d$ gives $3\cdot8\cdot(1+2)=72$ cases for one end, and hence $\frac12\cdot72\cdot73=2628$ unordered pairs. For each pair the variables $(\varphi,m_u,m_v,t)$ lie in the box that is the product of the interval for $\varphi$, the two cells, and $[-2,2]$. At a leaf there are four numbers $y_1,\dots,y_4\ge0$, which are
+multiples of $\frac1{1024}$, and the polynomial is
+\[
+ F=\delta_u\delta_vE(u,v)-y_1(\mu_u\mu_v-t^2)-y_2\bigl(\nu_u\nu_v-(1-t)^2\bigr)-y_3(a-\gamma_u)-y_4(a-\gamma_v) .
+\]
+For fixed $k$ the numbers $\mu,\nu,\delta$ and $\gamma$ are affine in $\varphi$ and in $m$. The degree of $F$ is at most $5$ in each of $\varphi$, $m_u$ and $m_v$, and at most $3$ in $t$. The largest degrees come from the term $\delta_u\delta_vK_{uu}\mu_up_u(\mu_u+\nu_u)$. Here $K_{uu}$ has degree $2$ in $m_u$, each of $\delta_u$, $\mu_u$ and $\mu_u+\nu_u$ has degree $1$ in $m_u$,
+and the five factors $\delta_u,\delta_v,\mu_u,p_u,\mu_u+\nu_u$ have degree at most $1$ in $\varphi$. So there are $6^3\cdot4=864$ Bernstein coefficients.
+
+A leaf is accepted if all of them are at least $0$. Then $E(u,v)\ge0$ at all points of the box that satisfy the conditions of Lemma~\ref{lem:general:fEI}, because $\delta_u\delta_v>0$. The numbers of leaves are given in Table~\ref{tab:general:frac}. All of them are accepted in exact arithmetic by Lean. This proves the lemma and
+Proposition~\ref{prop:general:frac}. The Lean theorems are \lean{lapEnergy\_ge\_of\_fract}
+and \lean{signlessEnergy\_ge\_of\_fract} for the constant $\frac85$, and \lean{lapEnergy\_ge\_41\_25\_of\_fract} and
+\lean{lapEnergy\_ge\_3\_2\_of\_fract} for the other two.\hfill\qedsymbol
+
+The multipliers in these files are rounded. The multipliers before rounding are in the folders \texttt{certificates} and \texttt{certificates-other-constants} of \texttt{fractional-part}. For these there are no stored trees, and the program \texttt{fractional-part/check.py} finds a division into boxes itself and proves the same lemma in exact integer arithmetic.
+
+% ---------------------------------------------------------------------------------------------------------------------------
+\section{The bound for all graphs}\label{app:universal}
+We prove Theorem~\ref{thm:universal}. We use the class $p_u\ge d_u-c$ of Section~\ref{app:bounded} again, now for arbitrarily large $c$, and we subtract a penalty for each edge that has been lost in earlier steps. We first describe the effect of such a penalty in a general form, which we use
+again in Section~\ref{app:small}.
+
+\subsection{Penalties for lost edges}\label{sec:general:lost}
+Suppose that every vertex $u$ has a weight $p_u$, a real number $D_u$ and a number $\beta_u\ge0$, and that $d_u\le D_u$. We think of $D_u$ as the degree that the vertex had at the beginning. If vertices are deleted, the numbers $p_u$, $D_u$ and $\beta_u$ of the remaining vertices do not change, and the condition $d_u\le D_u$ continues to
+hold. For constants $a,b\in(0,1)$ we consider the inequality
+\begin{equation}\label{eq:general:S}
+ \Phi(H,P)\ge a\,\tau(H)+b\tr P-\sum_u\beta_u(D_u-d_u).
+\end{equation}
+Let $\gamma_u$ be as in \eqref{eq:common:gamma} and
+\[
+ \hat\gamma_u=\gamma_u+\beta_u(D_u-d_u)\ge\gamma_u\ge0 .
+\]
+\begin{lemma}\label{lem:general:lost}
+Suppose that \eqref{eq:general:S} holds for $H-W$ for every non-empty set $W$ of vertices of $H$, and let $\Theta$ be the left side of \eqref{eq:general:S} minus the right side, for $H$.
+\begin{enumerate}[leftmargin=1.8em,label=(\roman*)]
+\item Let $W$ be a non-empty set of vertices and let $x$ be a real number with $\Phi(H,P)\ge\sum_W\mu_u+\Phi(H-W,P)+x$. Then
+\[
+ \Theta\ge\sum_{u\in W}\hat\gamma_u+x-a\bigl(\tau(H)-\tau(H-W)\bigr)-\sum_{w\notin W}\beta_w|\Gamma(w)\cap W| .
+\]
+\item If $H$ has an isolated vertex, then $\Theta\ge0$.
+\item If $\beta_u\le\bar\beta$ for all $u$, and $\hat\gamma_x\ge a+d_x\bar\beta$ for some vertex $x$, then $\Theta\ge0$.
+\item If $v$ is not isolated, then
+\[
+ \Theta\ge T_v:=\sum_{u\in\bar\Gamma(v)}\hat\gamma_u+\frac{|\xi_v|^2}{\delta_v}-a\,d_v-\sum_{w\notin\bar\Gamma(v)}\beta_w|\Gamma(w)\cap\Gamma(v)| .
+\]
+\item If no vertex is isolated, then
+\[
+ \sum_vT_v\ge\sum_u\Bigl[(d_u+1)\hat\gamma_u-a\,d_u+\frac{|\xi_u|^2}{\delta_u}-(d_u-1)\sum_{v\sim u}\beta_v\Bigr].
+\]
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(i) When $W$ is deleted, the degree of a remaining vertex $w$ falls by $|\Gamma(w)\cap W|$. So the right side of \eqref{eq:general:S} for $H$ minus the right side for $H-W$ is
+\[
+ a\bigl(\tau(H)-\tau(H-W)\bigr)+\sum_{u\in W}\bigl(bp_u-\beta_u(D_u-d_u)\bigr)+\sum_{w\notin W}\beta_w|\Gamma(w)\cap W| .
+\]
+We subtract this from $\Phi(H,P)-\Phi(H-W,P)\ge\sum_W\mu_u+x$ and use $\mu_u-bp_u=\gamma_u$.
+
+For (ii) and (iii) let $W=\{x\}$. By \ref{fact:min} we can apply (i) with the number $x$ there equal to $0$. If $x$ is isolated, then $\tau$ does not change and no edge is lost, so $\Theta\ge\hat\gamma_x\ge0$. In (iii) $\tau$ falls by at most $1$ and $d_x$ edges are lost, so $\Theta\ge\hat\gamma_x-a-d_x\bar\beta\ge0$.
+
+For (iv) let $W=\bar\Gamma(v)$. We use \ref{fact:delete} and $\tau(H)\le\tau(H-W)+d_v$. If $w\notin\bar\Gamma(v)$, then $v\notin\Gamma(w)$ and hence $\Gamma(w)\cap W=\Gamma(w)\cap\Gamma(v)$.
+
+For (v) we add up $T_v$ over all $v$. The first three terms are treated as in \eqref{eq:common:sum}. In the last term we count triples $(v,w,u)$ with $v\ne w$ not adjacent and $u$ a common neighbour. For given $u$ and $w\in\Gamma(u)$ there are at most $d_u-1$ possible $v\in\Gamma(u)$, so the last terms add up to at most
+$\sum_u(d_u-1)\sum_{w\sim u}\beta_w$.
+\end{proof}
+
+As in \eqref{eq:common:edges} it follows that for $0\le\kappa_u\le1$
+\begin{equation}\label{eq:general:e1}
+\begin{gathered}
+ \sum_vT_v\ge\sum_{uv}\bigl(e_1(u;v)+e_1(v;u)\bigr),\\
+ e_1(u;v)=\Bigl(1+\frac1{d_u}\Bigr)\hat\gamma_u-a-(d_u-1)\beta_v+\kappa_u\Bigl[\frac{t_{uv}(1-t_{uv})}{\delta_u}-\frac{m_u}{d_u}\Bigr].
+\end{gathered}
+\end{equation}
+
+\paragraph{Only the ends of a range of degrees matter.} In both applications we subtract from $e_1(u;v)$ multiples of \ref{fact:R}, \ref{fact:Rp}, \ref{fact:Y} and \ref{fact:S3}, in which $d_u$ occurs only through $1/d_u$ and $d_v$ does not occur. Suppose that the multipliers are the same for all $d_u$ with $d_1\le d_u\le d_2$. We fix the numbers $p$, $m$, $D$ and $\beta$ at both ends, $t$, $d_v$,
+and the numbers $z_{uv}$ and $z_{vu}$ that we use in \ref{fact:Y} for this edge. Since
+\[
+ \Bigl(1+\frac1{d_u}\Bigr)\bigl(\gamma_u+\beta_u(D_u-d_u)\bigr)=\frac{\gamma_u+\beta_uD_u}{d_u}+\gamma_u+\beta_uD_u-\beta_u-\beta_ud_u ,
+\]
+the edge function has the form $\alpha/d_u+\alpha'-(\beta_u+\beta_v)d_u$, where $\alpha$ and $\alpha'$ do not depend on $d_u$. By Lemma~\ref{lem:common:ends} its minimum for $d_1\le d_u\le d_2$ is attained at $d_1$ or at $d_2$. We then apply the same argument to $d_v$. Hence it is enough to find, for given values of the other variables, \emph{one} pair
+$(z_{uv},z_{vu})$ for which the edge function is nonnegative at all combinations of the ends of the two ranges, of which there are at most four. We may not choose the pair separately for each combination, because the maximum over $z$ does not have the form in Lemma~\ref{lem:common:ends}. The conditions on the states that we use at the ends of the ranges must
+follow from the conditions for the actual degrees.
+
+\subsection{The inequality with a penalty}
+From now on let
+\[
+ a=\tfrac{14}{19},\qquad c\ge7,\qquad y=\tfrac1c\in(0,\tfrac17],\qquad b=a(1-y),\qquad s=1-7y\in[0,1).
+\]
+Let $B(p)$ be the function that is $0$ for $p\le0$, is $\frac7{50}$ for $p\ge\frac32$, and is affine on $[0,\frac12]$, $[\frac12,1]$ and $[1,\frac32]$ with the values
+\[
+ B(0)=0,\quad B(\tfrac12)=\tfrac2{25},\quad B(1)=\tfrac18,\quad B(\tfrac32)=\tfrac7{50} .
+\]
+Thus $0\le B\le\frac7{50}$.
+\begin{proposition}\label{prop:general:univ}
+Let $c\ge7$ be a real number. If $H$ is a graph and $p_u\ge d_u-c$ for every vertex $u$, then
+\[
+ \Phi(H,P)\ge a\,\tau(H)+b\tr P-sy\sum_uB(p_u)(p_u+c-d_u) .
+\]
+\end{proposition}
+This implies the theorem. Let $G$ have average degree $c'$ and let $P=D-c'I$, so that $\tr P=0$ and $\LE(G)=2\Phi(G,P)$ by \eqref{eq:common:energy}. If $c'\ge7$, we take $c=c'$. Then $p_u+c-d_u=0$ for all $u$ and $\Phi(G,P)\ge a\,\tau(G)$. If $c'<7$, we take $c=7$. Then $p_u+c-d_u=7-c'>0$ and $s=0$, and
+again $\Phi(G,P)\ge a\,\tau(G)$. So $\LE(G)\ge2a\,\tau(G)=\frac{28}{19}\tau(G)$.
+
+The inequality in the proposition is \eqref{eq:general:S} with
+\[
+ D_u=p_u+c,\qquad \beta_u=sy\,B(p_u),\qquad \bar\beta=\tfrac7{50}sy .
+\]
+We prove it by induction on the number of vertices for fixed $c$. The empty graph is trivial. It is convenient to put $\varepsilon_u=y(D_u-d_u)=1+p_uy-d_uy\ge0$, so that
+\[
+ \hat\gamma_u=\gamma_u+s\varepsilon_uB(p_u).
+\]
+
+\subsection{Small components and bounds for the states}
+By Lemma~\ref{lem:general:lost} (ii) and (iii) we may assume that no vertex is isolated and that
+\begin{equation}\label{eq:general:peel}
+ \hat\gamma_u\le a+\tfrac7{50}s\,d_uy\qquad\text{for every vertex $u$.}
+\end{equation}
+
+\paragraph{Components with one edge.}
+\begin{lemma}\label{lem:general:K2}
+Proposition~\ref{prop:general:univ} holds for $H=K_2$ and all real weights $p$ and $q$ at its two vertices. The assumption on the degrees is not needed.
+\end{lemma}
+\begin{proof}
+Let $S=p+q$ and $\Phi=\Phi(K_2,\operatorname{diag}(p,q))$. Let $A_1=B(p)(1+(p-1)y)$ and $A_2=B(q)(1+(q-1)y)$. We must show that
+\[
+ a+a(1-y)S-(1-7y)(A_1+A_2)\le\Phi .
+\]
+The left side equals
+\[
+ (1-7y)\bigl[a+aS-(A_1+A_2)\bigr]+7y\bigl[a+\tfrac{12}{19}S\bigr],
+\]
+because $\frac{6a}7=\frac{12}{19}$. So it is enough to show that both brackets are at most $\Phi$.
+
+The matrix $\operatorname{diag}(p,q)-A$ has the eigenvalues $\frac S2\pm\sqrt{1+\frac14(p-q)^2}$, and $\sqrt{1+x^2}\ge\frac8{17}|x|+\frac{15}{17}$ by the Cauchy--Schwarz inequality. Therefore $\Phi$ is at least each of
+\[
+ S,\qquad \tfrac S2+1,\qquad \tfrac S2+\tfrac4{17}|p-q|+\tfrac{15}{17} .
+\]
+
+\emph{The second bracket.} Since $\frac{12}{19}=1-\frac a2$, we have $S-a-\frac{12}{19}S=a(\frac S2-1)\ge0$ if $S\ge2$, and $\frac S2+1-a-\frac{12}{19}S=(1-a)(1-\frac S2)\ge0$ if $S\le2$.
+
+\emph{The first bracket.} We first show that $A_1\ge\ell(p)$, where $\ell(p)=0$ for $p\le0$, $\ell(p)=\frac3{25}p$ for $0\le p\le\frac{25}{24}$, and $\ell(p)=\frac18$ for $p\ge\frac{25}{24}$. For $p\le0$ both sides are $0$. For $p\ge1$ the factor $1+(p-1)y$ is at least $1$, and $B(p)\ge\frac18\ge\ell(p)$. For $0\le p\le1$ this factor is at
+least $\frac{6+p}7$. If $p\le\frac12$, then $B(p)=\frac4{25}p$ and $\frac4{25}p\cdot\frac67\ge\frac3{25}p$. If $\frac12\le p\le1$, then $B(p)=\frac{7+18p}{200}$, and $(7+18p)(6+p)-168p=18p^2-53p+42>0$ because the discriminant is negative. In the same way $A_2\ge\ell(q)$. It remains to show that
+\begin{equation}\label{eq:general:K2}
+ \Phi+\ell(p)+\ell(q)\ge\tfrac{14}{19}(1+S) .
+\end{equation}
+If $S\ge\frac{14}5$ this follows from $\Phi\ge S$, and if $S\le\frac{10}9$ it follows from $\Phi\ge\frac S2+1$. Let $\frac{10}9<S<\frac{14}5$ and $p\le q$.
+\begin{itemize}[leftmargin=1.6em]
+\item Let $p\le0$. Then $q\ge S>\frac{25}{24}$ and $\ell(q)=\frac18$, and $|p-q|\ge S$. By the third bound for $\Phi$, the left side of \eqref{eq:general:K2} minus the right side is at least $\frac{15}{17}+\frac18-\frac{14}{19}+(\frac{25}{34}-\frac{14}{19})S>0.27-0.002\,S>0$.
+\item Let $0\le p\le q\le\frac{25}{24}$. Then $S\le\frac{25}{12}$ and $\ell(p)+\ell(q)=\frac3{25}S$. By the second bound the difference is at least $\frac5{19}-\frac{111}{950}S>0$.
+\item Let $0\le p\le\frac{25}{24}\le q$. Then $\ell(p)+\ell(q)=\frac3{25}p+\frac18$. If $p\ge\frac57$ and $S\le2$, the second bound shows that the difference is at least $1+\frac18+\frac3{35}-\frac{14}{19}-\frac9{38}\cdot2>0$. If $p\ge\frac57$ and $S\ge2$, the first bound shows that it is at least
+$\frac5{19}\cdot2+\frac18+\frac3{35}-\frac{14}{19}>0$. If $p\le\frac57$, we use the third bound and $|p-q|=S-2p$. The difference is at least
+\[
+ \tfrac{15}{17}+\tfrac18-\tfrac{14}{19}+\bigl(\tfrac{25}{34}-\tfrac{14}{19}\bigr)S-\bigl(\tfrac8{17}-\tfrac3{25}\bigr)p>0.27-0.005-0.251>0 .
+\]
+\item Let $p,q\ge\frac{25}{24}$. Then $S\ge\frac{25}{12}$ and $\ell(p)+\ell(q)=\frac14$. By the first bound the difference is at least $\frac5{19}\cdot\frac{25}{12}+\frac14-\frac{14}{19}>0$.\qedhere
+\end{itemize}
+\end{proof}
+Both sides of the inequality in Proposition~\ref{prop:general:univ} are additive over the components of $H$. If one component is a $K_2$, we therefore apply Lemma~\ref{lem:general:K2} to it and the induction hypothesis to the rest. From now on no component of $H$ is a $K_2$. So no edge has two ends of degree $1$.
+
+\paragraph{Vertices of degree one.} Let $u$ have degree $1$ and let $v$ be its neighbour. By \ref{fact:K} $|\xi_u|^2=t(1-t)-\mu_u\nu_u$ with $t=t_{uv}$, and $\mu_u\nu_u/\delta_u=m_u$. In $T_u$ the sum over lost edges contains each $w\in\Gamma(v)\setminus\{u\}$ at most once, with a coefficient of at most $\bar\beta$. Hence
+\begin{equation}\label{eq:general:leaf}
+ T_u\ge\hat\gamma_u+\hat\gamma_v-a+\frac{t(1-t)}{\delta_u}-m_u-\tfrac7{50}s(d_v-1)y .
+\end{equation}
+If the right side is nonnegative for some vertex $u$ of degree $1$, then Lemma~\ref{lem:general:lost}~(iv) completes the induction step. So we may assume that it is at most $0$ for all such $u$. It remains to show that $\sum_vT_v\ge0$ under these assumptions.
+
+\paragraph{Bounds for the states.} Since $\varepsilon_u\ge0$, we have $d_uy\le1+p_uy$, and \eqref{eq:general:peel} gives
+\begin{equation}\label{eq:general:G}
+ \gamma_u\le\hat\gamma_u\le a+\tfrac7{50}s(1+p_uy) .
+\end{equation}
+Let $a_1=a+\frac7{50}=\frac{833}{950}$. We claim that
+\begin{align}
+ &\text{if }p_u\ge0,&&m_u\le a_1-(1-a)p_u\quad\text{and}\quad p_u\le\tfrac{833}{250},\label{eq:general:r1}\\
+ &\text{if }p_u\le0,&&m_u\le a_1-a|p_u|\quad\text{and}\quad|p_u|\le\tfrac{119}{100}.\label{eq:general:r2}
+\end{align}
+Let $p_u\ge0$. Then $\gamma_u=m_u+(1-b)p_u$, and \eqref{eq:general:G} gives $m_u+p_u(1-b-\frac7{50}sy)\le a+\frac7{50}s\le a_1$. Here $1-b-\frac7{50}sy=1-a+y(a-\frac7{50}s)\ge1-a$. This proves the first inequality in \eqref{eq:general:r1}, and the second follows because $a_1/(1-a)=\frac{833}{250}$.
+
+Let $p_u\le0$. Then $\gamma_u=m_u+b|p_u|\le a+\frac7{50}s$. The function $\frac{119}{100}b-a-\frac7{50}s$ is affine in $y$. It is $0$ for $y=0$ and positive for $y=\frac17$, so it is nonnegative, and $|p_u|\le\frac{119}{100}$. Moreover
+\[
+ m_u\le a+\tfrac7{50}(1-7y)-a(1-y)|p_u|=a_1-a|p_u|+y\bigl(a|p_u|-\tfrac{49}{50}\bigr),
+\]
+and $a|p_u|\le\frac{14}{19}\cdot\frac{119}{100}=\frac{833}{950}<\frac{49}{50}$. This proves \eqref{eq:general:r2}.
+
+\paragraph{The range of $t$.} If $p\ge0$, then $\mu=m+p\le a_1+ap\le a_1+\frac{833}{250}a=\frac{833}{250}$ and $\nu=m\le a_1<1$. If $p\le0$, then $\mu=m\le a_1$ and $\nu=m+|p|\le a_1+(1-a)\frac{119}{100}=\frac{119}{100}<\frac32$. By \ref{fact:minors} $|1-t|\le\frac32$ for every edge, so $t\ge-\frac12$. If $p_u,p_v\ge0$, then
+$|1-t|\le1$ and $t\le2$. Otherwise $t^2\le\frac{833}{250}a_1<4$. So always
+\begin{equation}\label{eq:general:t}
+ -\tfrac12\le t\le2 .
+\end{equation}
+
+\subsection{The edge inequality}\label{sec:general:uEI}
+We divide the degrees into three classes. Class $0$ is $d=1$, class $1$ is $2\le d\le6$, and class $2$ is $7\le d\le c+p$. For a vertex in class $2$ the upper end $c+p_u$ is a real number which depends on the state. Let $\kappa_u\in[0,1]$, $\zeta_u\ge0$ and $w_u\ge0$ be functions of the class and of $(p_u,m_u)$. We use \ref{fact:Y}
+with the multiplier $\zeta_u$, and \ref{fact:S3} with the matrix $K_{uv}=w_uw_v$. For an edge $uv$ with $t=t_{uv}$ and for numbers $z_u,z_v\ge0$, which may be different for every edge, let
+\begin{align*}
+ e(u;v)={}&\Bigl(1+\frac1{d_u}\Bigr)\hat\gamma_u-a-sy(d_u-1)B(p_v)+\kappa_u\Bigl[\frac{t(1-t)}{\delta_u}-\frac{m_u}{d_u}\Bigr]\\
+ &-\zeta_u\Bigl[\mu_u-2z_ut+z_u^2\Bigl(\nu_v+\frac{p_v}{d_u}\Bigr)\Bigr]-w_u^2\Bigl[\frac{\mu_up_u(\mu_u+\nu_u)}{d_u}+\nu_ut(1-t)\Bigr],\\
+ E(u,v)={}&e(u;v)+e(v;u)+2w_uw_vt^3 .
+\end{align*}
+By \eqref{eq:general:e1}, \ref{fact:Y} and \ref{fact:S3} we have $\sum_vT_v\ge\sum_{uv}E(u,v)$ for every choice of the numbers $z$. So Proposition~\ref{prop:general:univ} follows from the following lemma.
+\begin{lemma}[edge inequality]\label{lem:general:uEI}
+There are functions $\kappa$, $\zeta$ and $w$ as above such that, under the assumptions of the preceding subsection, for every edge $uv$ there are $z_u,z_v\ge0$ with $E(u,v)\ge0$.
+\end{lemma}
+
+\paragraph{The ends of the classes.} By the remark after \eqref{eq:general:e1} it is enough to find one pair $(z_u,z_v)$ that works for all combinations of the ends of the two classes. For class $0$ the only end is $1$, for class $1$ the ends are $2$ and $6$, and for class $2$ they are $7$ and $c+p_u$. If $c+p_u<6$, we still use the upper end $6$ for class~$1$, and then
+we evaluate the formula for $E$ there.
+
+We need conditions that hold for every degree in the class and do not depend on it. Let $l_u$ be the lower end and $\bar d_u$ the upper end of the class of $u$, so that $\bar d_uy$ is $y$, $6y$ or $1+p_uy$, and let
+\[
+ \bar\gamma_u=\gamma_u+s(1+p_uy-\bar d_uy)B(p_u) .
+\]
+Then the following numbers are nonnegative:
+\begin{align*}
+ \mathrm{Peel}_u&=a+\tfrac7{50}s\,\bar d_uy-\bar\gamma_u,\\
+ \mathrm{Low}_u&=1+p_uy-l_uy,
+\end{align*}
+and, if $u$ has degree $1$ and $v$ is its neighbour, also
+\begin{align*}
+ \mathrm{Leaf}_u&=a+\tfrac7{50}s(\bar d_vy-y)+m_u-\bar\gamma_u-\bar\gamma_v-\frac{t(1-t)}{\delta_u}\\
+ \text{and}\quad&\ t(1-t)-\mu_u\nu_u .
+\end{align*}
+For $\mathrm{Peel}_u$ this follows from \eqref{eq:general:peel}: if we replace $d_u$ by $\bar d_u\ge d_u$, then $\hat\gamma_u$ does not increase, since $B\ge0$, and the right side does not decrease. For $\mathrm{Leaf}_u$ we use the assumption on the right side of \eqref{eq:general:leaf} in the same way. The inequality $\mathrm{Low}_u\ge0$ follows from
+$l_u\le d_u\le c+p_u$, and the last number is $|\xi_u|^2$.
+
+\paragraph{Two ends of clique type.} Let $p_u,p_v\le0$, and let $\kappa=1$ and $\zeta=w=0$ at both ends. We show that $E(u,v)\ge0$ for the actual degrees, so that no argument about the ends of the classes is needed for such pairs. We have $B(p_u)=B(p_v)=0$ and $\delta_u=\nu_u$. With $k=|p_u|$,
+\[
+ e(u;v)=m_u+\Bigl(1+\frac1{d_u}\Bigr)a(1-y)k-a+\frac{t(1-t)}{\nu_u} .
+\]
+From $d_u\le c-k$ we get $d_uy\le1-ky$ and so $\frac1{d_u}\ge\frac y{1-ky}$, where $1-ky>0$ by \eqref{eq:general:r2}. Let $a'=a\bigl(1+\frac{y^2}{1-y}\bigr)$. Then
+\[
+ \Bigl(1+\frac y{1-ky}\Bigr)a(1-y)k-a-(a'k-a')=\frac{ay^2(1-k)^2}{(1-y)(1-ky)}\ge0 ,
+\]
+and hence $e(u;v)\ge m_u+a'k-a'+t(1-t)/\nu_u$. Since $0<y\le\frac17$, we have $\frac12<a\le a'\le a(1+\frac1{42})=\frac{43}{57}<1$. Also $|t|\le\sqrt{m_um_v}\le a_1<1$ by \eqref{eq:general:r2}. Now Lemma~\ref{lem:general:hand}, with $a'$ in place of $a$, gives $E(u,v)\ge0$. For $c=n$, $H=K_n$ and $P=-I$ there is equality.
+
+\subsection{The certificate}\label{sec:general:ucert}
+The certificate consists of the files \texttt{multipliers.txt} and \texttt{boxes.tree} in the folder \texttt{all-graphs} of the repository.
+
+\paragraph{Cells.} There are $36$ cells. A cell is given by a class of degrees, an interval for $p$ and an interval $[0,\bar m]$ for $m$. In a cell $\kappa$ and $w$ are constant and $\zeta=\zeta_0+\zeta_1p+\zeta_2m$, with rational numbers. If a state lies on the border of several cells, we choose one of them for the vertex and use it for all its edges. The following conditions are checked.
+\begin{itemize}[leftmargin=1.6em]
+\item For each class the intervals for $p$ are adjacent and cover $[-\frac65,\frac{833}{250}]$, and $0$ is not in the interior of any of them. An interval with positive numbers lies in one of the intervals on which $B$ is affine. The number $\bar m$ is at least the largest value of the bound for $m$ in \eqref{eq:general:r1} or \eqref{eq:general:r2} on the interval. So the cells contain all
+states that occur.
+\item $0\le\kappa\le1$ and $w\ge0$, and $\zeta\ge0$ at the four corners of the rectangle for $(p,m)$. In class $0$ we have $\zeta=0$.
+\item Two cells are marked as settled by hand, namely those with $-\frac65\le p\le-\frac9{10}$ in classes $1$ and $2$. There $\kappa=1$ and $\zeta=w=0$.
+\end{itemize}
+
+\paragraph{Boxes.} We need one tree for each unordered pair of cells, except for the $3$ pairs of cells that are both settled by hand and the $21$ pairs of cells that both have class $0$. So there are $\frac12\cdot36\cdot37-3-21=642$ trees. If exactly one of the two cells has class $0$, we call its vertex $u$. The variables are
+$(p_u,m_u,p_v,m_v,t,y)$, and the box at the root of the tree is the product of the ranges of the two cells, $[-\frac12,2]$ for $t$ and $[0,\frac17]$ for $y$. So the certificate covers all $c\ge7$.
+
+A leaf contains one pair $z_u,z_v\ge0$ of multiples of $\frac1{64}$. For each combination of the ends of the classes it also contains numbers $Y_0,\dots,Y_7\ge0$, and $Y_8,Y_9\ge0$ if $u$ has class $0$, all of them multiples of $\frac1{4096}$. At the upper end of class $2$ let $E_u=1+p_uy$, so that
+$1/d_u=y/E_u$, and at the other ends let $E_u=1$. For each combination we consider the polynomial
+\begin{align*}
+ F={}&\delta_u\delta_vE_uE_v\,E(u,v)-(Y_0+Y_2\delta_u\delta_v)(\mu_u\mu_v-t^2)-(Y_1+Y_3\delta_u\delta_v)\bigl(\nu_u\nu_v-(1-t)^2\bigr)\\
+ &-Y_4\mathrm{Peel}_u-Y_5\mathrm{Peel}_v-Y_6\mathrm{Low}_u-Y_7\mathrm{Low}_v\\
+ &-Y_8\bigl(t(1-t)-\mu_u\nu_u\bigr)-Y_9\delta_u\mathrm{Leaf}_u ,
+\end{align*}
+where the last line is present only if $u$ has class $0$.
+
+\paragraph{Degrees.} In a cell $\mu,\nu$ and $\delta$ are affine in $(p,m)$, and $B(p)$ is affine in $p$. The degree of $F$ is at most $4$ in $p_u$ and $3$ in $m_u$. If $w=\zeta=0$ in the cell of $u$, it is at most $3$ in $p_u$ and $2$ in $m_u$. The same holds for $v$. The degree in $t$ is at most $3$, and at most $2$ if $w_uw_v=0$. The degree in $y$ is at most $2$ plus the
+number of ends at which $d=c+p$. We give the terms that are responsible for this. In $(p_u,m_u)$ the terms $\zeta_u\mu_u\delta_uE_u$ and $\mu_up_u(\mu_u+\nu_u)\delta_u$ have degrees at most $(4,3)$. The terms $\nu_u\delta_uE_u$, $\delta_u\gamma_uE_u$ and $\delta_u\mathrm{Leaf}_u$ have degrees at most $(3,2)$, and $\delta_u\varepsilon_uB(p_u)$ and
+$z_v^2\zeta_vp_u\delta_uE_u$ have degrees at most $(3,1)$. As to $y$, an end $u$ with $d_u=c+p_u$ gives the terms $(E_u+y)\gamma_uE_v$ and $s(1+p_uy-y)B(p_v)E_uE_v$, and another end gives $s\varepsilon_uB(p_u)E_v$ and $s(d_u-1)yB(p_v)E_v$. The number of Bernstein coefficients for these degrees is between $1296$ and $8000$.
+
+\paragraph{Conclusion.} A leaf is accepted if for every combination all Bernstein coefficients of $F$ are at least $0$. Then $F\ge0$ on the box. At a point that satisfies our assumptions, all the numbers that are multiplied by the $Y_i$ are nonnegative and $\delta_u,\delta_v>0$. Also $E_u>0$, because $1+p_uy\ge1-\frac65\cdot\frac17>0$. So $E(u,v)\ge0$ at all combinations of
+the ends, with the same pair $(z_u,z_v)$, and Lemma~\ref{lem:general:uEI} follows.
+
+There are $7658$ leaves and $29858$ polynomials $F$. The program \texttt{all-graphs/check.py} checks all conditions in exact integer arithmetic and accepts the certificate, and so does the separate program \texttt{all-graphs/check\_independent.cpp}. This proves Proposition~\ref{prop:general:univ} and Theorem~\ref{thm:universal}. In Lean the proposition is \lean{univS}. It has the hypothesis that the certificate is accepted, which is proved as \lean{allOk}. The theorem is \lean{lapEnergy\_ge\_universal}.\hfill\qedsymbol
+
+% ---------------------------------------------------------------------------------------------------------------------------
+\section{Small average degree}\label{app:small}
+We prove Theorem~\ref{thm:small}. Throughout this section $a=\frac45$. For average degree at most $4.77$ the theorem is a case of Theorem~\ref{thm:bounded}. We cover the remaining part of the first range by the interval $[4.76,5.9]$. We divide this interval and the five intervals of the theorem into $90$ smaller intervals, and for each of them we prove an inequality with a penalty for lost edges. We use the
+general form of Section~\ref{sec:general:lost}. Here the size of the penalty is chosen separately for each degree that a vertex can have at the beginning.
+
+\subsection{The inequality with a penalty}\label{sec:general:sS}
+We call an interval $[c_0,c_1]$ with $c_0<c_1$ a \emph{slice} if no integer lies strictly between $c_0$ and $c_1$. Then $[c_0,c_1]\subseteq[n,n+1]$ for the integer $n=\lfloor c_0\rfloor$. For each slice we choose the following rational constants: a number $b\in(0,1)$, a number $\beta(j)\ge0$ for every integer $j$, and a number
+$\bar\beta\ge\max_j\beta(j)$. Outside a finite set $J$ of consecutive positive integers we take $\beta(j)=0$.
+\begin{proposition}\label{prop:general:small}
+For each of the $90$ slices there are such constants with the following property. Let $c$ be a real number in the slice, let $H$ be a graph, let $j_u$ be an integer with $j_u\ge d_u$ for every vertex $u$, and let $p_u=j_u-c$. Then
+\[
+ \Phi(H,P)\ge a\,\tau(H)+b\tr P-\sum_u\beta(j_u)(j_u-d_u) .
+\]
+\end{proposition}
+If the average degree $c$ of $G$ lies in a slice, we apply the proposition with $j_u=d_u$. Then $P=D-cI$, $\tr P=0$ and all penalties are $0$, and \eqref{eq:common:energy} gives $\LE(G)=2\Phi(G,P)\ge\frac85\tau(G)$. The slices are closed, and their union is
+\[
+ [4.76,5.9]\cup[6.04,6.82]\cup[7.07,7.77]\cup[8.09,8.74]\cup[9.1,9.71]\cup[10.11,10.68] .
+\]
+The numbers of slices in the six parts are $11$, $8$, $11$, $12$, $21$ and $27$. So the proposition implies the theorem.
+
+We explain why a penalty is needed near an integer. Let $c=5$ and suppose that the inequality holds with $\beta=0$. For $H=K_5$ and $j_u=4$ we have $P=-I$ and $\Phi(H,P)=0$, which gives $0\ge4a-5b$ and so $b\ge\frac{16}{25}$. For $H=K_2$ and $j_u=6$ we have $P=I$ and $\Phi(H,P)=2$, which gives $2\ge a+2b$ and so $b\le\frac35$. This is a contradiction. In the
+second case $j_u-d_u=5$, and the penalty makes the inequality weaker.
+
+The inequality in the proposition is \eqref{eq:general:S} with $D_u=j_u$ and $\beta_u=\beta(j_u)$. We prove it by induction on the number of vertices for fixed $c$. The empty graph is trivial. By Lemma~\ref{lem:general:lost} (ii) and (iii) we may assume that no vertex is isolated and that
+$\hat\gamma_u<a+d_u\bar\beta$ for every $u$, which means that
+\begin{equation}\label{eq:general:speel}
+ \gamma_u<a+d_u\bar\beta-(j_u-d_u)\beta(j_u) .
+\end{equation}
+The right side does not decrease if we replace $d_u$ by a larger number that is at most $j_u$. In particular
+\begin{equation}\label{eq:general:sj}
+ \gamma_u<a+j_u\bar\beta .
+\end{equation}
+
+\paragraph{Only the integers in $J$ occur.} For each slice we check that $J$ contains $n$ and $n+1$. So $j\ge n+1\ge c$ for every integer $j$ above $J$, and $j\le n\le c$ for every integer $j$ below $J$. Let $j^+$ be the first integer above $J$ and $j^-$ the last integer below $J$. We also check that
+\[
+ (1-b)(j^+-c)\ge a+j^+\bar\beta,\qquad 1-b\ge\bar\beta,\qquad b(c-j^-)\ge a+j^-\bar\beta
+\]
+at both ends of the slice, where the last condition is needed only if $j^-\ge1$, because $j_u\ge d_u\ge1$. If $j_u$ were above $J$, then the first two conditions would give $\gamma_u\ge h(p_u)=(1-b)(j_u-c)\ge a+j_u\bar\beta$, in contradiction to \eqref{eq:general:sj}. If $j_u$ were below $J$, then the third condition would give $\gamma_u\ge b(c-j_u)\ge a+j_u\bar\beta$, which is again a contradiction. Hence
+$j_u\in J$ for all $u$.
+
+It remains to show that $\sum_vT_v\ge0$, with $T_v$ as in Lemma~\ref{lem:general:lost}~(iv). Vertices of degree $1$ and components $K_2$ need no separate treatment here.
+
+\subsection{The edge inequality}
+The state of a vertex is $(j_u,d_u,m_u)$. Let $\kappa_u\in[0,1]$ and $\lambda_u,r_u,\zeta_u\ge0$ be functions of the state, where $r_u=0$ if $j_u>n$. Let $K$ be a PSD matrix with rows and columns indexed by $J$. We put $K_{uv}=K_{j_uj_v}$, and the matrix on the vertices of $H$ that we obtain in this way is PSD as well. For an edge $uv$ with $t=t_{uv}$ and for numbers $z_{uv},z_{vu}\ge0$ let
+\begin{align*}
+ e(u;v)={}&\Bigl(1+\frac1{d_u}\Bigr)\hat\gamma_u-a-(d_u-1)\beta(j_v)+\kappa_u\Bigl[\frac{t(1-t)}{\delta_u}-\frac{m_u}{d_u}\Bigr]
+ -\lambda_u\Bigl[\nu_v+\frac{p_v}{d_u}-\frac{t^2}{\delta_u}\Bigr]\\
+ &-r_u\Bigl[m_u\Bigl(\nu_v+\frac{p_v}{d_u}\Bigr)-\frac{m_ut^2}{\delta_u}-\frac{|p_u|}{\delta_u}\bigl(t-\tfrac14\bigr)\Bigr]
+ -\zeta_u\Bigl[\mu_u-2z_{uv}t+z_{uv}^2\Bigl(\nu_v+\frac{p_v}{d_u}\Bigr)\Bigr]\\
+ &-K_{uu}\Bigl[\frac{\mu_up_u(\mu_u+\nu_u)}{d_u}+\nu_ut(1-t)\Bigr],\\
+ E(u,v)={}&e(u;v)+e(v;u)+2K_{uv}t^3 .
+\end{align*}
+The bracket after $r_u$ is the summand of \ref{fact:Rp} for $s=\frac12$, which may be used because $p_u=j_u-c\le0$ if $j_u\le n$. By \eqref{eq:general:e1} and the facts \ref{fact:R}, \ref{fact:Rp}, \ref{fact:Y} and \ref{fact:S3} we have $\sum_vT_v\ge\sum_{uv}E(u,v)$ for every choice of the numbers $z$. So
+Proposition~\ref{prop:general:small} follows from the following lemma.
+\begin{lemma}[edge inequality]\label{lem:general:sEI}
+For each slice there are constants and multipliers as above with the following property. Let $c$ be in the slice, let $j_u,j_v\in J$, $1\le d_u\le j_u$, $1\le d_v\le j_v$ and $m_u,m_v\ge0$, and suppose that $\delta>0$ and \eqref{eq:general:speel} hold at both ends. Let $t$ be a real number with $\mu_u\mu_v\ge t^2$ and $\nu_u\nu_v\ge(1-t)^2$. Then there are
+$z_{uv},z_{vu}\ge0$ with $E(u,v)\ge0$.
+\end{lemma}
+
+\paragraph{Ranges of degrees.} Let the multipliers, as functions of $j$ and $m$, be the same for all $d$ with $d_1\le d\le d_2$. By the remark after \eqref{eq:general:e1} it is enough to find one pair $(z_{uv},z_{vu})$ for which $E(u,v)\ge0$ at all combinations of the ends of the two ranges. At both ends we use the condition
+\begin{equation}\label{eq:general:sB}
+ \gamma_u\le\Lambda_u:=a+d_2\bar\beta-(j_u-d_2)\beta(j_u),
+\end{equation}
+which follows from \eqref{eq:general:speel} for every $d_u$ in the range.
+
+\paragraph{The range of $t$.} For every slice we check that
+\begin{equation}\label{eq:general:st}
+ (a+j\bar\beta)^2\le8b(1-b)\qquad\text{for the largest $j\in J$.}
+\end{equation}
+We show that then $-1\le t\le2$. Suppose not. Then $|t(1-t)|>2$, and the product of the two inequalities for $t$ gives $(\mu_u\nu_u)(\mu_v\nu_v)\ge t^2(1-t)^2>4$. So $\mu\nu>2$ at one of the ends. At this end let $g=a+j\bar\beta$, so that $\gamma\le g$. If $p\ge0$, then $m\le g-(1-b)p$ and
+\[
+ \mu\nu=m(m+p)\le\bigl(g-(1-b)p\bigr)(g+bp)\le\frac{g^2}{4b(1-b)}\le2 .
+\]
+The second inequality holds because $b\bigl(g-(1-b)p\bigr)+(1-b)(g+bp)=g$. If $p\le0$, the same argument with $|p|$ in place of $p$ and with $b$ and $1-b$ exchanged gives $\mu\nu\le2$. This is a contradiction.
+
+\paragraph{Two ends of clique type.} For $c=5$ we have seen that $K_5$ with $j_u=4$ requires $b\ge\frac{16}{25}$, and for $b=\frac{16}{25}$ there is equality. In the two slices that contain $5$, which are $[4.98,5]$ and $[5,5.01]$, we take $b=\frac{16}{25}$ and $\beta(4)=0$, and we treat the pairs of vertices with $j=4$ by hand. Suppose that at both ends
+\[
+ p\le0,\quad \beta(j)=0,\quad \kappa=1,\quad \lambda=r=\zeta=0,\quad K_{jj}=0,\quad m\le1,\quad \bigl(1+\tfrac1d\bigr)b\ge a .
+\]
+Then $K_{uv}=0$ as well, because $K$ is PSD, and
+\[
+ e(u;v)=m_u+\Bigl(1+\frac1{d_u}\Bigr)b|p_u|-a+\frac{t(1-t)}{\nu_u}\ge m_u+a|p_u|-a+\frac{t(1-t)}{\nu_u} .
+\]
+Since $|t|\le\sqrt{m_um_v}\le1$, Lemma~\ref{lem:general:hand} shows that $E(u,v)\ge0$. For $b=\frac{16}{25}$ the last condition in the list is $d\le4$, and it holds for all vertices with $j=4$.
+
+\subsection{The certificates}
+For each slice there is a certificate in the folder \texttt{small-average-degree/certificates} of the repository. It consists of a file \texttt{.txt} and a file \texttt{.tree}, and the names contain the two ends of the slice.
+
+\paragraph{Cells.} The first file contains $c_0$, $c_1$, $b$, $\bar\beta$, the list $J$ with the numbers $\beta(j)$, and numbers $\theta_g\ge0$ and $w_g(j)$ with $K_{ij}=\sum_g\theta_gw_g(i)w_g(j)$, so that $K$ is PSD. Then it lists the cells, of which there are between $9$ and $37$. A cell consists of an integer $j\in J$, a range $d_1\le d\le d_2\le j$ and an interval
+$m_1\le m\le m_2$, and in a cell $\kappa,\lambda,r$ and $\zeta$ are affine functions of $m$. If a state lies in two cells, we choose one of them for the vertex and use it for all its edges. Besides the conditions in Section~\ref{sec:general:sS} and \eqref{eq:general:st} the following is checked.
+\begin{itemize}[leftmargin=1.6em]
+\item $0\le\beta(j)\le\bar\beta$ for all $j\in J$.
+\item At both ends of each cell $0\le\kappa\le1$ and $\lambda,r,\zeta\ge0$. If $j>n$, then $r=0$.
+\item For all $j\in J$ and $1\le d\le j$ the cells for $j$ whose range contains $d$ cover the interval from $0$ to the largest value of $a+d\bar\beta-(j-d)\beta(j)-h(j-c)$ for $c$ in the slice. By \eqref{eq:general:speel} they contain all states that occur.
+\item The cells that are marked as settled by hand satisfy the conditions of the preceding paragraph, with $d=d_2$ in the last of them.
+\end{itemize}
+
+\paragraph{Boxes.} For each unordered pair of cells that are not both settled by hand there is a tree. The variables are $(c,m_u,m_v,t)$, and the box at the root is the product of the slice, the two intervals for $m$, and $[-1,2]$. A leaf contains one pair $z_{uv},z_{vu}\ge0$ of multiples of $\frac1{64}$, and for each combination of the ends of the ranges of degrees six
+numbers $y_1,\dots,y_6\ge0$, which are multiples of $\frac1{4096}$. For each combination the polynomial is
+\begin{multline*}
+ F=\delta_u\delta_vE(u,v)-(y_1+y_5\delta_u\delta_v)(\mu_u\mu_v-t^2)-(y_2+y_6\delta_u\delta_v)\bigl(\nu_u\nu_v-(1-t)^2\bigr)\\
+ -y_3(\Lambda_u-\gamma_u)-y_4(\Lambda_v-\gamma_v),
+\end{multline*}
+with $\Lambda_u$ from \eqref{eq:general:sB}. The sign of $p=j-c$ is constant on a slice, so $F$ is a polynomial. Its degree is at most $5$ in $c$ and at most $3$ in each of $m_u$, $m_v$ and $t$. The degree $5$ in $c$ comes from $\delta_u\delta_v\mu_up_u(\mu_u+\nu_u)$, in which every factor is affine in $c$, and the same term has degree $3$ in $m_u$. So
+there are $6\cdot4^3=384$ Bernstein coefficients.
+
+A leaf is accepted if for every combination all these coefficients are at least $0$. Then $E(u,v)\ge0$ at all points of the box that satisfy the conditions of Lemma~\ref{lem:general:sEI}, at all combinations of the ends and with the same pair $(z_{uv},z_{vu})$.
+
+The $90$ certificates have $66322$ leaves and $113699$ polynomials $F$ in total. The program \texttt{check.py} in the folder \texttt{small-average-degree} checks all conditions in exact rational arithmetic and accepts all certificates, and so does the separate program \texttt{check\_independent.py}. This proves Lemma~\ref{lem:general:sEI},
+Proposition~\ref{prop:general:small} and Theorem~\ref{thm:small}.
+
+The Lean theorem is \lean{lapEnergy\_ge\_small\_meanDegree}.\hfill\qedsymbol

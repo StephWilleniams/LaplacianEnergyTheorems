@@ -1,0 +1,68 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{microtype}
+\usepackage{array}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{xr-hyper}
+\usepackage[colorlinks=true]{hyperref}
+% Labels of main.tex.  The file is written by build.sh.
+\externaldocument{main-labels}[main.pdf]
+\definecolor{todoink}{HTML}{1F5FA8}
+\hypersetup{linkcolor=todoink,citecolor=todoink,urlcolor=todoink,filecolor=todoink}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\renewcommand{\thetheorem}{S\arabic{theorem}}
+\renewcommand{\thesection}{S\arabic{section}}
+\renewcommand{\theequation}{S\arabic{equation}}
+\renewcommand{\thetable}{S\arabic{table}}
+
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\LE}{\operatorname{LE}}
+\newcommand{\QE}{\operatorname{QE}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\nuc}[1]{\lVert #1\rVert_{*}}
+\newcommand{\T}{^{\mathsf T}}
+\newcommand{\lean}[1]{\texttt{\small #1}}
+
+\title{Supplement to ``A sharp trace-norm bound for graphs\\ and the Laplacian energy conjecture''}
+\author{Stephen Williams\\
+\small Department of Applied Mathematics, University of California, Merced}
+\date{Working draft, 1 January 2027}
+
+\begin{document}
+\maketitle
+
+\noindent This supplement contains the proofs of the results that the main paper states without proof, and an account of the search for small counterexamples. Section~\ref{app:tools} collects the tools.
+Sections~\ref{app:bounded} to~\ref{app:small} prove Theorems~\ref{thm:bounded}, \ref{thm:fractional}, \ref{thm:universal} and~\ref{thm:small}, Sections~\ref{app:maxdeg} and~\ref{app:classproofs} prove
+Theorems~\ref{thm:maxdeg} and~\ref{thm:classes}, Sections~\ref{app:regular} and~\ref{app:bonus} prove the results mentioned in the open questions, and Section~\ref{app:search} describes the search.
+Numbers with the letter S refer to this supplement, and the others refer to the main paper. The text was first drafted by Claude, an AI model made by Anthropic, as the main paper explains. The computer checks use certificates from the repository of the project, \url{https://github.com/StephWilleniams/LaplacianEnergyTheorems}.
+
+\setcounter{tocdepth}{1}
+\makeatletter
+\begingroup\renewcommand{\numberline}[1]{\hb@xt@2.4em{#1\hfil}}\tableofcontents\endgroup
+\makeatother
+
+\input{supp-tools}
+
+\input{supp-general}
+
+\input{supp-classes}
+
+\input{supp-other}
+
+\begin{thebibliography}{9}
+\bibitem{Balla} I.~Balla, \emph{Equiangular lines via matrix projection}, Adv. Math. \textbf{482} (2025), 110620. Theorem numbers are those of arXiv:2110.15842v5.
+\bibitem{KumarPragada} H.~Kumar and S.~Pragada, \emph{Energy and independence number}, arXiv:2607.19817 (2026).
+\end{thebibliography}
+\end{document}

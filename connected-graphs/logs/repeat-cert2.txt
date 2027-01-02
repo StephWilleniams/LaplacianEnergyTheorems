@@ -1,0 +1,1 @@
+seed 2 parts 100 graphs in parts 38441071: discarded graphs sampled 2000, exact certificates 2000, failures 0, least reached excess 0.0040
