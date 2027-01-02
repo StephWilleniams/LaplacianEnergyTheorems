@@ -83,32 +83,38 @@ formalised in Lean~4.
 Most of the mathematics was produced by AI models under the direction of the author, and we describe that process.
 \end{abstract}
 
-\section{The result in plain language}
-Picture a network of junctions joined by roads, and suppose that every road must have a guard posted at one of its two
-ends. The smallest number of guards that will do is called the \emph{vertex cover number} of the network, written
-$\tau$. It is easy to describe, but for a large network it is very hard to compute.
+\section{The problem and its history}
+In 1931 H\"uckel introduced an approximate quantum theory of flat carbon molecules such as benzene~\cite{Huckel}. The theory reduces a molecule to a graph, with one vertex for each carbon atom and one edge for each bond between two of
+them. The energy levels of the electrons that are shared by the whole molecule are then, in suitable units, the eigenvalues of the adjacency matrix $A$ of the graph. For many of these molecules the total energy of the shared electrons is the sum of the absolute values of the eigenvalues.
+In 1978 Gutman proposed to study this sum for every graph, whether or not the graph describes a molecule, and called it the \emph{energy} of the graph~\cite{GutmanEnergy}. By his own account, nobody else took an interest for about twenty years. The subject then grew quickly, and there are
+now more than $2000$ papers on it~\cite{GutmanSaga}.
 
-The same network has a list of characteristic numbers called its \emph{Laplacian eigenvalues}, one for each junction.
-They are similar to the natural frequencies of a drum, in that they describe how a vibration would spread through the
-network, and a computer can find them quickly. Their average is equal to the average number of roads per
-junction. If we measure how far each eigenvalue is from this average and add up the distances, we get the
-\emph{Laplacian energy}.
+The other quantity in this paper comes from combinatorics. A \emph{vertex cover} is a set of vertices that contains at least one end of every edge, and the \emph{vertex cover number} $\tau$ is the smallest possible size of such a set. If the edges are corridors and we can
+post guards at the junctions, then $\tau$ is the number of guards that we need to watch every corridor. This is one of the $21$ problems that Karp showed to be NP-complete in 1972~\cite{Karp}, and no efficient method is known for large graphs. Eigenvalues, in contrast, can be computed quickly. An inequality between
+the energy and $\tau$ therefore gives information about a quantity that is hard to compute in terms of one that is easy.
 
-This paper asks how small the energy can be when we know the number of guards. A computer-generated conjecture proposed
-that the energy is always at least twice the number of guards. This is false: there is a network with $18$ junctions
-which needs $12$ guards but has an energy of about $23.61$, slightly less than $24$. We prove that the energy is always
-at least $\tfrac43$ times the number of guards, whatever the network. A longer proof, which needs a computer, raises this to
-about $1.47$. The best possible multiplier is not known, but it lies between $1.47$ and $1.6$. The
-difficult networks seem to be those whose average number of roads per junction is close to an integer. If the fractional part of the average is between $.29$ and $.5$, as for
-$7.4$ or $100.3$, we can prove that the multiplier is at least $1.6$. The same is true if the average is at most $5.9$.
+Such an inequality was first proposed with the help of a computer. In the mid-1980s Fajtlowicz wrote a program called Graffiti, which compared numerical properties of graphs and suggested inequalities between them. One of the resulting conjectures says that the energy of a graph is at least $2\tau$~\cite{Fajtlowicz}.
+For about forty years only weaker bounds and special cases were known, until Kumar and Pragada proved the conjecture in July 2026~\cite{KumarPragada}.
 
-To prove the first of these bounds we take the network apart in steps. At each step we choose a junction, post guards on all of its
-neighbours, and then remove the junction and those neighbours. Every road that disappears has a guard at one end, so
-the guards posted along the way are enough for the original network. We then need to show that a quantity
-closely related to the energy falls by enough at each step to account for the guards we have posted. This is not true for
-every junction, but it is true if we choose the junction by a particular rule, because we can then write a lower bound for the amount left over as a sum of squares. Squares are never negative, so the energy has always fallen by enough.
+During this time the idea of energy was extended to other matrices. The most common of these is the Laplacian matrix $L$, which describes how heat, or a random walker, spreads through a network. Its eigenvalues are not negative, and their average is equal to the average
+degree of the graph, which is the average number of edges at a vertex. In 2006 Gutman and Zhou defined the \emph{Laplacian energy} as the sum of the distances of the eigenvalues from this average~\cite{GutmanZhou}. If all vertices have the same degree, it is equal to the ordinary energy. It is then natural to ask whether the Laplacian energy is also at
+least $2\tau$. This question came from a computer as well. Duhamel and Cazenave used programs to
+generate, and then to refute or prove, more than $300{,}000$ conjectures on graphs~\cite{DuhamelCazenave,Cazenave}. In a related experiment with other graph quantities, Cazenave's programs proposed the bound $2\tau$ for the Laplacian energy of connected graphs. It was one of the few statements that his AI systems could
+neither prove nor refute. He found no counterexample among the connected graphs with at most $9$ vertices, in random searches on graphs with up to $30$ vertices, or in certain families with up to $60$ vertices.
 
-\todo{Steve: does this read well to a friend outside maths? Mark anything that loses you.}
+The conjecture is false. In December 2026 Ke~\cite{Ke} and we found counterexamples independently. The smallest connected one that we know has $18$ vertices. It has $\tau=12$, and its Laplacian energy is about $23.61$ instead of the conjectured $24$. This leads to a new
+question: what is the largest constant $\lambda$ such that the Laplacian energy is at least $\lambda\tau$ for every graph?
+
+We do not have a complete answer. We prove by hand that $\lambda\ge\tfrac43$, and a longer proof with a computer calculation raises this to $\tfrac{28}{19}\approx1.47$. An example with $54$ vertices shows that $\lambda\le\tfrac85$, and we conjecture that $\tfrac85$ is the true value. For graphs of large average degree we can say more, because the best constant then tends to exactly
+$\tfrac{12}7\approx1.71$. The difficult graphs seem to be those whose average degree is close to an integer. If the fractional part of the average degree is between about $0.29$ and $0.5$, as for $7.4$ or $100.3$, or if the average degree is at most $5.9$, we can prove the bound with $\tfrac85$.
+
+The proof of the constant $\tfrac43$ takes the graph apart in steps, as the proof of Kumar and Pragada does. At each step we choose a vertex, put all of its neighbours into the cover, and delete the vertex and its neighbours. Every edge that disappears has an end in the cover, so at the end we have a
+vertex cover of the original graph. It remains to show that a quantity closely related to the energy falls by enough at each step to account for the vertices that we have added to the cover. This is not true for every vertex. We choose the vertex by a particular rule, and the amount
+left over is then at least a sum of squares, so it cannot be negative.
+
+Computers have thus been part of this problem from the beginning, since both conjectures came from programs. In our work they did much more. AI models found the counterexample and the proofs, and the proof assistant Lean checked them. Section~\ref{sec:dev} describes how this was done.
+
+\todo{Steve: does this read well to a scientist outside graph theory? Mark anything that loses you.}
 
 \section{Results}\label{sec:results}
 Throughout, $G$ is a finite simple graph with $n$ vertices, $m$ edges, adjacency matrix $A$ and degree matrix $D$.
@@ -869,13 +875,18 @@ energy of graphs in terms of the vertex cover number}, Discrete Math. \textbf{34
 \textbf{74} (2015), 359--366.
 \bibitem{Diestel} R.~Diestel, \emph{Graph Theory}, 5th ed., Graduate Texts in Mathematics \textbf{173}, Springer, Berlin, 2017.
 \bibitem{DixmierZara} S.~Dixmier and F.~Zara, \emph{Etude d'un quadrangle g\'en\'eralis\'e autour de deux de ses points non li\'es}, unpublished (1976).
+\bibitem{DuhamelCazenave} E.~Duhamel and T.~Cazenave, \emph{Spectral graph theory conjecture generation}, AAAI 2026 Workshop AI for Research (2026).
 \bibitem{Fajtlowicz} S.~Fajtlowicz, \emph{On conjectures of Graffiti.~II}, Congr. Numer. \textbf{60} (1987), 189--197.
+\bibitem{GutmanEnergy} I.~Gutman, \emph{The energy of a graph}, Ber. Math.-Statist. Sekt. Forschungsz. Graz \textbf{103} (1978), 1--22.
 \bibitem{GutmanEtAl} I.~Gutman, N.~M.~M.~de Abreu, C.~T.~M.~Vinagre, A.~S.~Bonif\'acio and S.~Radenkovi\'c, \emph{Relation between energy and
 Laplacian energy}, MATCH Commun. Math. Comput. Chem. \textbf{59} (2008), 343--354.
 \bibitem{GutmanLoops} I.~Gutman, I.~Red\v{z}epovi\'c, B.~Furtula and A.~M.~Sahal, \emph{Energy of graphs with self-loops}, MATCH Commun. Math. Comput. Chem. \textbf{87} (2022), 645--652.
+\bibitem{GutmanSaga} I.~Gutman, \emph{The total $\pi$-electron energy saga -- continuation}, Kragujevac J. Sci. \textbf{47} (2025), 55--68.
 \bibitem{GutmanZhou} I.~Gutman and B.~Zhou, \emph{Laplacian energy of a graph}, Linear Algebra Appl. \textbf{414}
 (2006), 29--37.
 \bibitem{HarangiVirag} V.~Harangi and B.~Vir\'ag, \emph{Independence ratio and random eigenvectors in transitive graphs}, Ann. Probab. \textbf{43} (2015), 2810--2840.
+\bibitem{Huckel} E.~H\"uckel, \emph{Quantentheoretische Beitr\"age zum Benzolproblem.~I. Die Elektronenkonfiguration des Benzols und verwandter Verbindungen}, Z. Phys. \textbf{70} (1931), 204--286.
+\bibitem{Karp} R.~M.~Karp, \emph{Reducibility among combinatorial problems}, in: Complexity of Computer Computations, Plenum Press, New York, 1972, 85--103.
 \bibitem{Ke} W.~Ke, \emph{Unbounded and small-order disproofs of the Laplacian and signless Laplacian
 energy--independence number conjectures, formally verified in Lean~4}, preprint (2026),
 \href{https://doi.org/10.5281/zenodo.25621230}{doi:10.5281/zenodo.25621230}.
