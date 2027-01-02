@@ -17,7 +17,8 @@
 - [x] Have the new text of Appendix B read against the Lean files by a separate reviewer (`large-degree/REVIEW-SHORT.md`)
 - [ ] Read the older papers that are cited from records only
 - [ ] Contact Cazenave and Ke
-- [ ] Hexagon: ORCID, TeX source, Lean file as an ancillary file
+- [ ] Steve: check with UC Merced what the footnote about the University should say
+- [ ] Hexagon: TeX source, Lean file as an ancillary file
 
 ## Open mathematics
 - [ ] The exact constant for the Laplacian energy, between 28/19 and 8/5
