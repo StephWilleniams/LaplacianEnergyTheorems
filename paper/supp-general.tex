@@ -1,6 +1,6 @@
-% Appendices: Theorems thm:bounded, thm:fractional, thm:universal, thm:small.  Needs app-tools.tex and, for \lean, limit-proof.tex before it.
+% Sections: Theorems thm:bounded, thm:fractional, thm:universal, thm:small.  Needs app-tools.tex and, the macro \lean.
 \section{Graphs of bounded average degree}\label{app:bounded}
-We prove Theorem~\ref{thm:bounded}. We use the notation and the facts \ref{fact:minors} to \ref{fact:bern} of Appendix~\ref{app:tools}. For $n\in\{3,4,5,6\}$ let
+We prove Theorem~\ref{thm:bounded}. We use the notation and the facts \ref{fact:minors} to \ref{fact:bern} of Section~\ref{app:tools}. For $n\in\{3,4,5,6\}$ let
 \[
   a=\frac{2n}{3n-2},\qquad b=\frac{2(n-1)}{3n-2},
 \]
@@ -174,7 +174,7 @@ The program \texttt{bounded-degree/check.py} checks all these conditions in exac
 
 % ---------------------------------------------------------------------------------------------------------------------------
 \section{Average degrees that are not close to an integer}\label{app:fractional}
-We prove Theorem~\ref{thm:fractional} and the two statements with the constants $\frac{41}{25}$ and $\frac32$ after it. The scheme is that of Appendix~\ref{app:bounded}, but the class of weights is different: we do not compare $p_u$ with the degree, and we use only that all $p_u$ have the same
+We prove Theorem~\ref{thm:fractional} and the two statements with the constants $\frac{41}{25}$ and $\frac32$ after it. The scheme is that of Section~\ref{app:bounded}, but the class of weights is different: we do not compare $p_u$ with the degree, and we use only that all $p_u$ have the same
 fractional part.
 
 Table~\ref{tab:general:frac} lists $15$ intervals, each with a constant $a$ and a constant $b$.
@@ -281,8 +281,8 @@ The multipliers in these files are rounded. The multipliers before rounding are 
 
 % ---------------------------------------------------------------------------------------------------------------------------
 \section{The bound for all graphs}\label{app:universal}
-We prove Theorem~\ref{thm:universal}. We use the class $p_u\ge d_u-c$ of Appendix~\ref{app:bounded} again, now for arbitrarily large $c$, and we subtract a penalty for each edge that has been lost in earlier steps. We first describe the effect of such a penalty in a general form, which we use
-again in Appendix~\ref{app:small}.
+We prove Theorem~\ref{thm:universal}. We use the class $p_u\ge d_u-c$ of Section~\ref{app:bounded} again, now for arbitrarily large $c$, and we subtract a penalty for each edge that has been lost in earlier steps. We first describe the effect of such a penalty in a general form, which we use
+again in Section~\ref{app:small}.
 
 \subsection{Penalties for lost edges}\label{sec:general:lost}
 Suppose that every vertex $u$ has a weight $p_u$, a real number $D_u$ and a number $\beta_u\ge0$, and that $d_u\le D_u$. We think of $D_u$ as the degree that the vertex had at the beginning. If vertices are deleted, the numbers $p_u$, $D_u$ and $\beta_u$ of the remaining vertices do not change, and the condition $d_u\le D_u$ continues to
@@ -526,7 +526,7 @@ There are $7658$ leaves and $29858$ polynomials $F$. The program \texttt{all-gra
 
 % ---------------------------------------------------------------------------------------------------------------------------
 \section{Small average degree}\label{app:small}
-We prove Theorem~\ref{thm:small}. Throughout this appendix $a=\frac45$. For average degree at most $4.77$ the theorem is a case of Theorem~\ref{thm:bounded}. We cover the remaining part of the first range by the interval $[4.76,5.9]$. We divide this interval and the five intervals of the theorem into $90$ smaller intervals, and for each of them we prove an inequality with a penalty for lost edges. We use the
+We prove Theorem~\ref{thm:small}. Throughout this section $a=\frac45$. For average degree at most $4.77$ the theorem is a case of Theorem~\ref{thm:bounded}. We cover the remaining part of the first range by the interval $[4.76,5.9]$. We divide this interval and the five intervals of the theorem into $90$ smaller intervals, and for each of them we prove an inequality with a penalty for lost edges. We use the
 general form of Section~\ref{sec:general:lost}. Here the size of the penalty is chosen separately for each degree that a vertex can have at the beginning.
 
 \subsection{The inequality with a penalty}\label{sec:general:sS}

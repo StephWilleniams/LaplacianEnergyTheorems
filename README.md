@@ -48,7 +48,7 @@ and uses no computer calculation.
 | [`regular-graphs/`](regular-graphs) | Evidence that the best constant is $\tfrac85$: results on unions of regular graphs, and the search for a smaller ratio |
 | [`vertex-bonus/`](vertex-bonus) | A conjecture for all diagonal matrices, and weaker statements that we can prove. The weaker statement in the paper is in Lean, and the rest is not reviewed |
 | [`superseded/`](superseded) | Earlier and weaker bounds, kept as part of the record |
-| [`paper/`](paper) | The paper: LaTeX source, figure and PDF, and the referee reports on its appendices in `reviews/` |
+| [`paper/`](paper) | The paper (`main.pdf`) and its supplement with the longer proofs (`supplement.pdf`), their LaTeX source (`sh build.sh` compiles both), and the referee reports on the supplement in `reviews/` |
 | [`companion/`](companion) | An interactive page that explains the results. Download `index.html` and open it in a browser |
 | [`scripts/`](scripts) | Exact checks of the examples in the paper. The Python packages that the scripts and checkers use are in [`requirements.txt`](requirements.txt) |
 | [`notes/`](notes) | Reports written by the AI agents, kept as they were |

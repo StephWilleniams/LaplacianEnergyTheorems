@@ -1,0 +1,1 @@
+Referee reports on the text that is now `supplement.tex`. When they were written, the text was in the appendices of the paper, in files called `app-*.tex`, which are now `supp-*.tex`. All corrections have been made.

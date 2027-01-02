@@ -1,7 +1,7 @@
-% Appendices: unions of regular graphs, the inequality for P=I, the search for small counterexamples.
+% Sections: unions of regular graphs, the inequality for P=I, the search for small counterexamples.
 % Sources: regular-graphs/PROOFS.md and lean/Regular.lean, lean/RegularUnion.lean; vertex-bonus/PROOFS.md; connected-graphs/PROOF.md and REVIEW.md.
 \section{Unions of regular graphs}\label{app:regular}
-In this appendix we prove an inequality for the eigenvalues of a regular graph, and we use it to restrict the graphs with $\LE(G)<\tfrac85\tau(G)$ all of whose
+In this section we prove an inequality for the eigenvalues of a regular graph, and we use it to restrict the graphs with $\LE(G)<\tfrac85\tau(G)$ all of whose
 components are regular. Names in brackets are those of the Lean theorems, and the proofs below follow the Lean versions.
 
 \begin{proposition}[\lean{regular\_cubic}]\label{prop:cubic}
@@ -207,7 +207,7 @@ By \ref{fact:minors} $(1-t_u)^2\le\nu_u\nu_v$, so each bracket is at least $(\nu
 \end{proof}
 
 \section{The search for small counterexamples}\label{app:search}
-In this appendix we describe the computation behind the statement that no connected graph with at most $14$ vertices has $\LE<2\tau$. We first prove the lemma on which it rests. The lemma and the two tests derived from it are proved by hand.
+In this section we describe the computation behind the statement that no connected graph with at most $14$ vertices has $\LE<2\tau$. We first prove the lemma on which it rests. The lemma and the two tests derived from it are proved by hand.
 The enumeration uses floating-point arithmetic, and its result is not a theorem.
 
 \subsection{Building up a counterexample one vertex at a time}
@@ -327,4 +327,4 @@ $\tfrac12x(3-x^2)$ several times. This polynomial maps $[-1,1]$ into itself. The
 In these parts the repeat found the same graphs with $\LE<2\tau$ and the same connected graphs with $\LE=2\tau$. Its tests kept some graphs that the first run had discarded, and for each of them a better matrix $U$ showed that it had been discarded correctly. The same was shown for a random sample of $2000$ graphs that the first stage had discarded, with
 matrices $U$ in exact rational arithmetic, and for all $14{,}953{,}900$ graphs that the first test had discarded in $26$ of the $2000$ parts, in double precision for all but $263$ of them and in exact arithmetic for those. About two thirds of the first stage, and $97\%$ to $98\%$ of the two earlier steps for $n=14$, have not been repeated.
 
-The programs, the logs and most of the lists are in the folder \texttt{connected-graphs} of the repository. The result also relies on the compiler, the processor and the nauty programs. The lemmas of this appendix have not been formalised in Lean.
+The programs, the logs and most of the lists are in the folder \texttt{connected-graphs} of the repository. The result also relies on the compiler, the processor and the nauty programs. The lemmas of this section have not been formalised in Lean.

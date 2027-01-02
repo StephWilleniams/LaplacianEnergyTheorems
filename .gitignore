@@ -7,3 +7,5 @@
 *.toc
 .DS_Store
 __pycache__/
+!main-labels.aux
+!supplement-labels.aux

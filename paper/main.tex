@@ -12,7 +12,10 @@
 \usepackage{enumitem}
 \usepackage{xcolor}
 \usepackage[pdftex,color]{changebar}
+\usepackage{xr-hyper}
 \usepackage[colorlinks=true]{hyperref}
+% Labels of supplement.tex.  The file is written by build.sh, so that each document can also be compiled alone.
+\externaldocument{supplement-labels}[supplement.pdf]
 
 % ---------------------------------------------------------------------------
 % Who drafted what.  Orange with a margin line = first drafted by the author.
@@ -21,7 +24,7 @@
 % ---------------------------------------------------------------------------
 \definecolor{authorink}{HTML}{A8482A}   % dark orange, readable on white
 \definecolor{todoink}{HTML}{1F5FA8}
-\hypersetup{linkcolor=todoink,citecolor=todoink,urlcolor=todoink}
+\hypersetup{linkcolor=todoink,citecolor=todoink,urlcolor=todoink,filecolor=todoink}
 \setlength{\changebarwidth}{1.6pt}
 \setlength{\changebarsep}{10pt}
 \cbcolor{authorink}
@@ -204,7 +207,7 @@ We conjecture that $\tfrac85$ is the best constant for all graphs, and Section~\
 \begin{theorem}\label{thm:universal}
 For every finite simple graph, $\LE(G)\ge\tfrac{28}{19}\,\tau(G)$.
 \end{theorem}
-The proof is in Appendix~\ref{app:universal}. Like the proof
+The proof is in Section~\ref{app:universal} of the supplement. Like the proof
 of Theorem~\ref{thm:main}, it is an induction in which we delete a vertex $v$ and its neighbours. Two steps come from the proof of Kumar and Pragada~\cite{KumarPragada} for $\nuc A$:
 we add up the inequality for a single deletion over all vertices~$v$, and we then reduce the sum to one inequality for each edge. The rest of the argument differs in
 three ways.
@@ -230,7 +233,7 @@ We can prove the conjectured bound for many of the graphs whose average degree i
 Let $f$ be the fractional part of the average degree of $G$. If $\tfrac9{32}\le f\le\tfrac12$, then $\LE(G)\ge\tfrac85\,\tau(G)$. If $\tfrac12\le f\le\tfrac{23}{32}$, then
 $\QE(G)\ge\tfrac85\,\tau(G)$.
 \end{theorem}
-The proof is in Appendix~\ref{app:fractional}. Let $c$ be the average degree. The graphs that limit the constant in
+The proof is in Section~\ref{app:fractional} of the supplement. Let $c$ be the average degree. The graphs that limit the constant in
 Theorem~\ref{thm:main} are complete graphs with $W=\pm I$, and the diagonal entries $d_u-c$ of $L-cI$ cannot be $\pm1$ when $c$ is not an integer. This property concerns only the
 diagonal entries and not the degrees, so it is unchanged when vertices are deleted, and no penalty for lost edges is needed. The rest of the proof is similar to that of
 Theorem~\ref{thm:universal}. A separate AI agent refereed it and found no error, and it proved the inequality for an edge with its own program in exact arithmetic. The theorem was then proved in Lean, including the
@@ -246,7 +249,7 @@ If the average degree of $G$ is at most $5.9$, or lies in one of the intervals
 \]
 then $\LE(G)\ge\tfrac85\,\tau(G)$.
 \end{theorem}
-For average degree at most $4.77$ this is part of Theorem~\ref{thm:bounded}. The proof for larger values is in Appendix~\ref{app:small}. It is again an induction in which we delete a vertex and its neighbours.
+For average degree at most $4.77$ this is part of Theorem~\ref{thm:bounded}. The proof for larger values is in Section~\ref{app:small} of the supplement. It is again an induction in which we delete a vertex and its neighbours.
 For an average degree close to an integer, the inequality that we used for Theorem~\ref{thm:fractional} is false, because complete graphs and single edges need different values of one of its constants. We avoid this by subtracting
 a small penalty for each edge that has been lost, as in the proof of Theorem~\ref{thm:universal}. Here we choose the size of the penalty separately for each value of the original degree. In all cases there remains an inequality for an edge, which we
 check by computer in exact arithmetic on $66322$ boxes. At average degree $5$ the complete graph $K_5$ gives equality in this inequality, and a neighbourhood of this case is treated by hand. The theorem was then proved in Lean, including the computer check.
@@ -274,7 +277,7 @@ For equality let $G$ be the disjoint union of $t\ge1$ copies of $K_2$ and $s$ is
 \end{proof}
 
 \subsection{Particular classes of graphs}
-For some classes of graphs we can prove more. The precise statements are in Appendix~\ref{app:classes}, and the proofs are in Appendices~\ref{app:maxdeg} and~\ref{app:classproofs}.
+For some classes of graphs we can prove more. The precise statements are in Appendix~\ref{app:classes}, and the proofs are in Sections~\ref{app:maxdeg} and~\ref{app:classproofs} of the supplement.
 \begin{itemize}[leftmargin=1.6em]
 \item The original bound $\LE(G)\ge2\tau(G)$ is true if every component of $G$ is a split graph, or if every component has at most one cycle and none is a $5$-cycle.
 \item For cographs the best constant is exactly $\tfrac{12}7$.
@@ -432,10 +435,10 @@ can be arbitrarily large, while by Corollary~\ref{cor:energies} it is at most $\
 
 We also searched for smaller examples by computer. A complete enumeration found no connected graph with at most $14$ vertices and $\LE<2\tau$, so
 the smallest connected counterexample for the Laplacian energy has between $15$ and $18$ vertices. Ke reports the same for $10$ vertices. The search relies on a lemma, proved
-in Appendix~\ref{app:search}, by which every counterexample can be built up from a graph with $11$ vertices one vertex at a time, so that every
+in Section~\ref{app:search} of the supplement, by which every counterexample can be built up from a graph with $11$ vertices one vertex at a time, so that every
 step satisfies an inequality that can be tested. It started from all $1{,}018{,}997{,}864$ graphs with $11$ vertices. This is a computation in floating-point arithmetic and not a proof. The rounding error was measured, at
 most $1.6\times10^{-4}$ against a safety margin of $10^{-2}$, but not bounded. A separate AI agent repeated about a third of the first stage with a different
-algorithm, and all of the later stages for $12$ and $13$ vertices. For $14$ vertices it repeated the last stage and random samples of the two stages before it. It found the same graphs. Appendix~\ref{app:search} gives the details.
+algorithm, and all of the later stages for $12$ and $13$ vertices. For $14$ vertices it repeated the last stage and random samples of the two stages before it. It found the same graphs. The supplement gives the details.
 
 If we do not require the graph to be connected, then the smallest counterexample has $11$ vertices: the disjoint union of a $5$-cycle and three copies of $K_2$ has
 $\LE=\tfrac{82}{11}+2\sqrt5\approx11.93$ and $2\tau=12$. For the signless Laplacian energy we checked, also in floating-point arithmetic, that $\QE\ge2\tau$ for
@@ -485,7 +488,7 @@ $H=-A(K_4)$ with $W=I$ has $\nuc{H-W}=4$, whereas \eqref{eq:main} would require 
 
 \section{What Lean checks}\label{sec:lean}
 Every theorem, proposition and corollary in this paper has been proved in Lean, with one exception: Mathlib does not define planar graphs, so Lean proves the statements about them for all graphs with at most
-$2n$ edges (outerplanar graphs, and planar graphs without triangles) or $3n$ edges (planar graphs). These include the classes in question, as explained in the proof of Corollary~\ref{cor:classes} and after Theorem~\ref{thm:classes}. The numerical searches and experiments that we mention are not proofs, and they are not in Lean. Where the text gives the energy of an example as a decimal, Lean proves an upper bound for it. For the chordal example and the connected example with $1064$ vertices Lean proves only upper bounds for the energy. Appendix~\ref{app:classproofs} also proves a lower bound for the first. That the ratio of the second is larger than $\tfrac85$ comes from a separate computation.
+$2n$ edges (outerplanar graphs, and planar graphs without triangles) or $3n$ edges (planar graphs). These include the classes in question, as explained in the proof of Corollary~\ref{cor:classes} and after Theorem~\ref{thm:classes}. The numerical searches and experiments that we mention are not proofs, and they are not in Lean. Where the text gives the energy of an example as a decimal, Lean proves an upper bound for it. For the chordal example and the connected example with $1064$ vertices Lean proves only upper bounds for the energy. Section~\ref{app:classproofs} of the supplement also proves a lower bound for the first. That the ratio of the second is larger than $\tfrac85$ comes from a separate computation.
 Appendix~\ref{app:lean} lists the theorems.
 
 The files use Lean~4.36.0 and Mathlib, contain no \texttt{sorry}, and depend only on Lean's three standard axioms. The Laplacian, the independence number, the eigenvalues, and the notions of bipartite, triangle-free, complete multipartite and connected
@@ -525,7 +528,7 @@ ratio below $\tfrac85$ by simulated annealing, on up to $42$ vertices in general
 certain symmetries. The smallest ratio was $\tfrac85$, and the only graph that gave it was that of
 Proposition~\ref{prop:eightfifths}.
 
-Appendix~\ref{app:regular} has some results for the case where every component of $G$ is regular.
+Section~\ref{app:regular} of the supplement treats the case where every component of $G$ is regular. We prove there an inequality for the eigenvalues of a regular graph, which contains a theorem of Balla~\cite{Balla} and is an equality for the collinearity graph of $GQ(2,4)$, and we use it to restrict the possible counterexamples of this kind.
 
 \begin{question}\label{q:bonus}
 Is it true that, for every graph with $n$ vertices and every real diagonal matrix $P$,
@@ -535,7 +538,7 @@ Is it true that, for every graph with $n$ vertices and every real diagonal matri
 Equality holds for $K_2$ and for the collinearity graph of $GQ(2,4)$, both with $P=I$. We tested the inequality numerically on all connected graphs with
 at most $9$ vertices, and on strongly regular graphs and their subgraphs, and found no counterexample. It would not
 imply that $\lambda^*=\tfrac85$, but it would restrict the possible counterexamples further. For $P=I$ we can prove the following inequality, which is weaker if $\alpha(G)<\tfrac n2$ (for $\alpha(G)\ge\tfrac n2$ both are trivial, because the left side is at least $n$):
-$\tr(I-A)^+\ge\tfrac32n-\alpha(G)$, which says that $\sum_i\max(\lambda_i-1,0)\ge\tfrac n2-\alpha(G)$ for the eigenvalues $\lambda_i$ of $A$. The proof is in Appendix~\ref{app:bonus}, and it has been checked in Lean.
+$\tr(I-A)^+\ge\tfrac32n-\alpha(G)$, which says that $\sum_i\max(\lambda_i-1,0)\ge\tfrac n2-\alpha(G)$ for the eigenvalues $\lambda_i$ of $A$. The proof is in Section~\ref{app:bonus} of the supplement, and it has been checked in Lean.
 \end{question}
 
 \begin{question}
@@ -595,7 +598,7 @@ method, and it advised us to move most of the smaller results out of the main te
 written proofs. In the morning of 31~December the same agent proved Theorem~\ref{thm:limit} in Lean and simplified the argument while doing so. It also proved Theorem~\ref{thm:bounded} in Lean.
 \item The author then asked for every result in the paper to be proved in Lean. The first proof of Theorem~\ref{thm:small} was not suitable for this. While the agent looked for a simpler one, it noticed that an elementary argument might cover
 more. A second agent developed this into the present proof, which covers longer intervals. During the same work the proofs of Proposition~\ref{prop:fractional}, Theorem~\ref{thm:limit} and several parts of Theorem~\ref{thm:classes} became shorter. The Lean proofs were finished on 1~January 2027.
-\item On 1~January 2027 three agents wrote the proofs that were until then only in the repository as Appendices~\ref{app:tools} to~\ref{app:search}, and two other agents refereed the new text.
+\item On 1~January 2027 three agents wrote the proofs that were until then only in the repository as appendices, and two other agents refereed the new text. Google's Gemini Neon then reviewed the full draft. After that we moved these appendices into the supplement.
 \end{itemize}
 At each stage the author chose what to work on next. Most runs had a time limit until the evening of 29~December, when the author removed the limits because he suspected that they were making the agents stop early.
 
@@ -654,7 +657,7 @@ Claude produced the theorem, its proof, the counterexample, the Lean code, the f
 text in black. We used Claude Fable~5.2 to find the counterexample, the first proof of Theorem~\ref{thm:main} and the first
 improvement on $\tfrac43$, and Claude Opus to review most of the proofs, find the short proof, prove Theorems~\ref{thm:universal}, \ref{thm:fractional}, \ref{thm:small}, \ref{thm:bounded}, \ref{thm:maxdeg}, \ref{thm:classes} and~\ref{thm:limit}, and write
 the Lean files. Claude Fable~5.2 also refereed Theorem~\ref{thm:universal}, the results of Appendix~\ref{app:classes} and the present proof of Theorem~\ref{thm:small}, and did one of the two audits of the Lean statements in each round. From 29~December on, the Opus model was Claude Opus~5.6. Google's Gemini reviewed the statement of our first
-counterexample in Lean. The appendices with the longer proofs were written by three agents running Claude Opus~5.6 and refereed by two others. All reviews were carried out by separate AI agents, and no human expert has reviewed the proofs. The author directed the work and takes responsibility for the
+counterexample in Lean. The supplement was written by three agents running Claude Opus~5.6 and refereed by two others. All reviews were carried out by separate AI agents, and no human expert has reviewed the proofs. The author directed the work and takes responsibility for the
 paper.
 
 We did not record usage throughout the project. Some of the runs on 29~December reported their totals. These were about
@@ -663,9 +666,9 @@ and $674{,}000$ for the proof of $\LE\ge\tfrac75\tau$. On 30~December the proof 
 review $214{,}000$. These numbers come from the conversations and are not recorded in the repository.
 
 
-After the first full draft, Google's Gemini reviewed the paper and the repository. It checked the proof of Theorem~\ref{thm:main}, read the main Lean files without compiling them, and ran one of the certificate checkers and the calculations of the companion page. It found no error in the proofs.
+After the first full draft, Google's Gemini Neon reviewed the paper and the repository. It checked the proof of Theorem~\ref{thm:main}, read the main Lean files without compiling them, and ran one of the certificate checkers and the calculations of the companion page. It found no error in the proofs.
 It asked for a more careful account of the test with strongly regular graphs in Section~\ref{sec:questions}, and it suggested that we include Proposition~\ref{prop:low}, which was in our notes. One of its remarks was wrong: it said that the uniqueness of the strongly regular graph with parameters $(112,30,2,10)$ is an open problem.
-Its report and our answers are in the repository. \todo{Steve: which version of Gemini was it?}
+Its report and our answers are in the repository.
 
 
 \appendix
@@ -704,7 +707,7 @@ apply induction to $G[S]$. \qed
 \input{limit-proof}
 
 \section{Graphs of small degree and particular classes}\label{app:classes}
-This appendix states our results for graphs of small degree and for particular classes of graphs. The proofs are in Appendices~\ref{app:bounded}, \ref{app:maxdeg} and~\ref{app:classproofs}. The results have been checked in Lean, except for the bounds on the number of edges of a planar graph.
+This appendix states our results for graphs of small degree and for particular classes of graphs. The proofs are in Sections~\ref{app:bounded}, \ref{app:maxdeg} and~\ref{app:classproofs} of the supplement. The results have been checked in Lean, except for the bounds on the number of edges of a planar graph.
 
 The bound for all graphs can be improved when the average degree is small.
 
@@ -777,7 +780,7 @@ $\LE(G)\ge\tfrac{12}7\,\tau(G)$. This includes all planar triangle-free graphs.
 \end{theorem}
 A split graph is one whose vertices can be divided into a clique and an independent set. A cograph is a graph that has no induced path on four
 vertices, and it is trivially perfect if it also has no induced $4$-cycle. In (d), a planar triangle-free graph with $n\ge3$ vertices has at most $2n-4$ edges. To see this we may assume that the graph is connected, because an edge between two components creates no triangle and can be added in the plane. A tree has $n-1\le2n-4$ edges. Otherwise the boundary of every face contains a cycle, which has at least four edges, and every edge is on the boundary of at most two faces. So the number $f$ of faces satisfies $4f\le2m$, and Euler's formula $n-m+f=2$~\cite[Theorem~4.2.9]{Diestel} gives $m\le2n-4$. Part (d) relies on a computer
-check like that of Theorem~\ref{thm:bounded}, and part (b) on a small finite check. The other parts are by hand. A separate AI agent refereed our first proofs. It found a mistake in the proof of (e) and repaired it, and it checked the certificates for (d) with its own program. A second referee, which was a different model, found a step without proof in a lemma behind (b), and supplied the argument. The proofs of (a), (b) and (e) in Appendix~\ref{app:classproofs} are different and shorter. They were found during the work in Lean, and they are the ones that Lean has checked. For the ordinary graph energy,
+check like that of Theorem~\ref{thm:bounded}, and part (b) on a small finite check. The other parts are by hand. A separate AI agent refereed our first proofs. It found a mistake in the proof of (e) and repaired it, and it checked the certificates for (d) with its own program. A second referee, which was a different model, found a step without proof in a lemma behind (b), and supplied the argument. The proofs of (a), (b) and (e) in Section~\ref{app:classproofs} of the supplement are different and shorter. They were found during the work in Lean, and they are the ones that Lean has checked. For the ordinary graph energy,
 Samanta~\cite{SamantaCover} proved the bound $2\tau$ for bipartite graphs, split graphs and some other classes.
 
 Part (a) does not extend to chordal graphs, although split graphs and trivially perfect graphs are both chordal. Replace the vertices of a path on five
@@ -785,14 +788,6 @@ vertices by cliques of sizes $900$, $1140$, $13$, $1140$ and $900$, and join con
 resulting graph together with $48139$ copies of $K_{2000}$ form a chordal graph with average degree $2000$, $\tau=98274861$ and
 $\LE\approx2\tau-966.3$. The ratio is smaller than $2$ by about $10^{-5}$.
 
-
-\input{app-tools}
-
-\input{app-general}
-
-\input{app-classes}
-
-\input{app-other}
 
 \section{The theorems in Lean}\label{app:lean}
 The table lists the main Lean theorems. The file \texttt{lean/COVERAGE.md} in the repository lists every claim of the paper.
@@ -848,7 +843,7 @@ File & Lean name & Statement\\
 \texttt{FracCover} & \texttt{traceNorm\_ge\_two\_fracCover}, \texttt{two\_fracCover\_ge} & Proposition~\ref{prop:fractional}\\
 \texttt{Hermitian} & \texttt{traceNorm\_ge\_hermitian} & Hermitian matrices, after Proposition~\ref{prop:fractional}\\
 \texttt{Regular} & \texttt{regular\_cubic} & Proposition~\ref{prop:cubic}\\
-\texttt{UnionsRegular} & \texttt{unions\_of\_regular} & unions of regular graphs, Appendix~\ref{app:regular}\\
+\texttt{UnionsRegular} & \texttt{unions\_of\_regular} & unions of regular graphs, supplement\\
 \midrule
 \texttt{Chordal} & \texttt{chordal\_example} & the chordal graph in Appendix~\ref{app:classes}\\
 \texttt{Connected1064} & \texttt{connected\_example} & the connected graph with $1064$ vertices\\

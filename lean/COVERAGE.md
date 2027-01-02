@@ -25,7 +25,7 @@ Every result that the paper presents as proved should be in Lean, or the paper m
 | 19 | Theorem `thm:classes` (a) to (e) | (b): `lapEnergy_gt_lam2_of_oneCycle`, `lapEnergy_ge_two_tau_of_oneCycle`, `lam2_best`. (a): `lapEnergy_ge_two_tau_of_components`. (c): `lapEnergy_ge_of_cograph`, `cograph_best`. (e): `lapEnergy_gt_two_tau_of_sparse`. (d): `lapEnergy_ge_of_triangleFree`, `signlessEnergy_ge_of_triangleFree`, `lapEnergy_ge_of_triangleFree_meanDegree_le_four`; planar triangle-free graphs only as graphs with m <= 2n |
 | 20 | The chordal example after `thm:classes` | `chordal_example` (LE < 2 tau - 966) |
 | 21 | Proposition `prop:cubic` | `regular_cubic`, `regular_cubic_eq` |
-| 22 | Unions of regular graphs: the statement in the text of Appendix `app:regular` | `unions_of_regular` |
+| 22 | Unions of regular graphs: the statement in Section `app:regular` of the supplement | `unions_of_regular` |
 | 23 | Enumeration of connected graphs (n <= 14 for LE, n <= 10 for QE) and the lemma behind it | a computation, cannot be done in Lean at this size; the lemma could be |
 | 24 | After `thm:fractional`: 41/25 for f in [11/32, 13/32], 3/2 for f in [9/32, 43/64] | `lapEnergy_ge_41_25_of_fract`, `lapEnergy_ge_3_2_of_fract` (and, for the signless energy, `signlessEnergy_ge_41_25_of_fract`, `signlessEnergy_ge_3_2_of_fract`) |
 | 25 | The example with QE = (312/199) tau | `graphQ_signlessEnergy` |

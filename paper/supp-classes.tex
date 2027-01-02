@@ -1,8 +1,8 @@
-% Appendices: proofs of Theorem \ref{thm:maxdeg} and Theorem \ref{thm:classes}, and of the chordal example.
+% Sections: proofs of Theorem \ref{thm:maxdeg} and Theorem \ref{thm:classes}, and of the chordal example.
 % Sources: graph-classes/PROOF-SHORT.md, graph-classes/PROOF.md, bounded-max-degree/PROOF.md and the Lean files.
 \section{Proofs for graphs of small maximum degree}\label{app:maxdeg}
 We prove Theorem~\ref{thm:maxdeg}. A graph of maximum degree at most $2$ is a disjoint union of paths and cycles, so each of its components has at most one cycle. Part (a) is therefore contained in
-Theorem~\ref{thm:classes}~(b), which we prove in Appendix~\ref{app:classproofs}. That proof uses a small finite check by computer. The graphs that show that the constant is best possible are disjoint unions of copies of $C_5$ and $K_2$, and they have maximum degree $2$.
+Theorem~\ref{thm:classes}~(b), which we prove in Section~\ref{app:classproofs}. That proof uses a small finite check by computer. The graphs that show that the constant is best possible are disjoint unions of copies of $C_5$ and $K_2$, and they have maximum degree $2$.
 [\lean{lapEnergy\_gt\_maxDegree\_two}]
 
 The rest of this section proves parts (b) and (c). The argument is an induction that deletes a vertex and its neighbours. It leaves one inequality for the two ends of an edge, which we check by computer in exact arithmetic.
@@ -16,7 +16,7 @@ If vertices are deleted from $H$, the remaining vertices keep their labels, and 
 If this holds for a given $c$, with any $b$, then $\LE(G)\ge2a\,\tau(G)$ for every graph $G$ with maximum degree at most $\Delta$ and average degree $c$. To see this we take $k_v=d_G(v)$. Then $P-A_G=L-cI$ has trace zero, so
 $\sum_vp_v=0$ and $\LE(G)=2\Phi(G,P)$. The number $b$ may depend on $c$. We divide the range of $c$ into intervals, which we call cells, and on each cell $b$ is an affine function of $c$.
 
-We use the notation of Appendix~\ref{app:tools} for $X=P-A_H=M-N$. In particular $t=t_{uv}=-M_{uv}$ for an edge $uv$, and
+We use the notation of Section~\ref{app:tools} for $X=P-A_H=M-N$. In particular $t=t_{uv}=-M_{uv}$ for an edge $uv$, and
 \[
  \gamma_u=\mu_u-bp_u=\begin{cases}m_u+(1-b)p_u&\text{if }p_u\ge0,\\ m_u+b|p_u|&\text{if }p_u\le0.\end{cases}
 \]
@@ -616,7 +616,7 @@ The rest of this subsection proves Proposition~\ref{prop:classes:tf}. We treat b
 \[
  (a,b)=(\tfrac45,\tfrac25)\ \text{in (i)},\qquad(a,b)=(\tfrac67,\tfrac37)\ \text{in (ii)},\qquad\varpi=\frac a{1-b},
 \]
-so that $a=2b$, $b<\frac12$, and $\varpi=\frac43$ in (i) and $\varpi=\frac32$ in (ii). We use the notation of Appendix~\ref{app:tools} for $X=P-A=M-N$, with $\gamma_u=\mu_u-bp_u=(1-b)\mu_u+b\nu_u$.
+so that $a=2b$, $b<\frac12$, and $\varpi=\frac43$ in (i) and $\varpi=\frac32$ in (ii). We use the notation of Section~\ref{app:tools} for $X=P-A=M-N$, with $\gamma_u=\mu_u-bp_u=(1-b)\mu_u+b\nu_u$.
 
 \paragraph{Induction.} We use induction on the number of vertices. The hypotheses pass to induced subgraphs, because degrees only become smaller. By Lemma~\ref{lem:common:reduce}~(i) and~(ii) the induction step is finished if there is an isolated vertex or a vertex with $\gamma_x\ge a$. If $v$ has degree $1$ and
 its neighbour is $u$, we delete both. Then $\tau$ decreases by at most $1$. By \ref{fact:min} and the induction hypothesis the step is finished if $\gamma_u+\gamma_v\ge a$, and by \ref{fact:minors} and $b\le1-b$
