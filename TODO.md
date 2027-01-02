@@ -17,7 +17,6 @@
 - [x] Have the new text of Appendix B read against the Lean files by a separate reviewer (`large-degree/REVIEW-SHORT.md`)
 - [ ] Read the older papers that are cited from records only
 - [ ] Contact Cazenave and Ke
-- [ ] Steve: check with UC Merced what the footnote about the University should say
 - [ ] Hexagon: TeX source, Lean file as an ancillary file
 
 ## Open mathematics
